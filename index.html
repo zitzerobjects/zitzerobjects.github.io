@@ -40,7 +40,7 @@ a{color:inherit}
 .nav a:hover,.nav a:focus-visible{background:var(--c,var(--lilac));color:#0b0a0a;outline:none}
 /* category bands */
 .cat{padding:clamp(28px,4vw,56px) 0 8px}
-.cat-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:16px}
+.cat-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:16px}
 .cat h2{margin:0;font-size:clamp(28px,4.4vw,40px);line-height:1.05;font-weight:800}
 .cat h2::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--c);margin-inline-end:.3em;vertical-align:.08em}
 .cat .note{color:var(--mute);font-size:15px}
@@ -103,6 +103,8 @@ footer img{width:44px}
 @media(max-width:600px){.fam-l{padding:4px;padding-inline-end:12px;gap:7px;margin-top:-24px}.fam-l i{width:32px;height:32px}.fam-l b{font-size:14px}.fam-l small{font-size:11px}}
 .nav .back{background:var(--ink);color:var(--bg)}
 .nav a[aria-current]{background:var(--c);color:#0b0a0a}
+body:not([data-view=cat]) .nav{display:none}
+.cat-ic{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 3px var(--c);display:block}.cat-ic img{width:100%;height:100%;object-fit:cover;display:block}
 body[data-view=cat] .hero{padding:14px 0}
 body[data-view=cat] .hero h1{font-size:clamp(20px,2.6vw,24px)}body[data-view=cat] .hero .wrap{flex-direction:row;justify-content:center}
 body[data-view=cat] .hero img{width:64px}
@@ -202,7 +204,7 @@ function home(){
 function cat(c){
  document.getElementById('chips').innerHTML=`<a href="#" class="back">כל המוצרים ›</a>`+shown.map(x=>`<a href="#${x.id}" style="--c:${x.c}"${x===c?' aria-current="page"':''}>${esc(x.name)}</a>`).join('');
  document.getElementById('main').innerHTML=`<section class="cat" style="--c:${c.c}">
- <div class="cat-head"><h2>${esc(c.name)}</h2>${c.note?`<span class="note">${esc(c.note)}</span>`:''}</div>
+ <div class="cat-head">${c.ic?`<i class="cat-ic"><img src="img/ic/${c.id}.webp" alt=""></i>`:''}<h2>${esc(c.name)}</h2>${c.note?`<span class="note">${esc(c.note)}</span>`:''}</div>
  <div class="grid">${c.shown.map(card).join('')}</div>
  ${c.addons?`<div class="addons">${c.addons.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`:''}</section>`+(c.id==='home-objects'?CUSTOM:'')+
  `<nav class="more" aria-label="עוד משפחות"><h3>עוד אובג׳קטס</h3><div>${shown.filter(x=>x!==c).map(x=>`<a href="#${x.id}" style="--c:${x.c}">${esc(x.name)}</a>`).join('')}</div></nav>`;
