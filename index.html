@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>זיצר אובג׳קטס | קטלוג</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, confident, shop-window for small designed objects; short Hebrew lines.
+   IDEA: a printed product catalog made web: category bands like the PDF pages, cards like price tags.
+   PICTURE: the products themselves, large, tappable to full size.
+   COLOUR and TYPE: brand lime, lilac, mint, pink, peach on warm off-white; Rubik bold for names.
+   LAYOUT: logo hero, sticky category chips, one band per category, 2-4 column grid, full-image viewer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf5,#141311);--card:light-dark(#ffffff,#1f1d1a);--ink:light-dark(#0b0a0a,#f4f2ec);--mute:light-dark(#6b6864,#a9a59d);
+--line:light-dark(#ece8de,#2c2a26);--shade:light-dark(#f1eee6,#24221e);
+--lime:#effb8d;--lilac:#ac9afc;--mint:#60eda8;--pink:#fe9fbe;--peach:#ffbaa2;--red:#ff2e2d;--orange:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+/* hero */
+.hero{background:var(--lime);color:#0b0a0a;padding:clamp(28px,5vw,56px) 0 clamp(22px,4vw,40px)}
+.hero .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,32px);align-items:center}
+.hero img{width:clamp(84px,14vw,140px)}
+.hero h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+.hero p{margin:8px 0 0;font-size:17px;max-width:46ch}
+/* chips */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navw{display:flex;align-items:center;gap:10px;padding-block:10px}.hl{flex:none;display:flex}.hl img{width:40px;height:40px}
+:root:not([data-theme=light]) .hl img{filter:light-dark(none,invert(1))}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;font-weight:500;font-size:15px;padding:9px 16px;border-radius:999px;background:var(--shade);min-height:40px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--c,var(--lilac));color:#0b0a0a;outline:none}
+/* category bands */
+.cat{padding:clamp(28px,4vw,56px) 0 8px}
+.cat-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:16px}
+.cat h2{margin:0;font-size:clamp(28px,4.4vw,40px);line-height:1.05;font-weight:800}
+.cat h2::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--c);margin-inline-end:.3em;vertical-align:.08em}
+.cat .note{color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:clamp(10px,1.6vw,18px)}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.card button.pic{all:unset;cursor:zoom-in;display:block;aspect-ratio:4/5;background:var(--shade);position:relative}
+.card button.pic:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.card 
+.card:hover .pic img{transform:scale(1.03)}
+.badge{position:absolute;top:10px;inset-inline-start:10px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px}
+.name{font-weight:700;font-size:17px;line-height:1.25}
+.price{font-weight:800;font-size:17px;white-space:nowrap}
+.price s{font-weight:400;color:var(--mute);font-size:14px;margin-inline-end:4px}
+.sub{font-size:14px;color:var(--mute);margin-top:-6px}
+.cta{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:12px;background:var(--c);color:#0b0a0a;font-weight:700;text-decoration:none}
+.cta:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.addons{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.addons span{background:var(--shade);border-radius:999px;padding:6px 14px;font-size:15px}
+.custom{margin:clamp(36px,5vw,64px) 0;background:var(--lilac);color:#0b0a0a;border-radius:28px;padding:clamp(24px,4vw,44px);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.custom h2{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.1;font-weight:800}
+.custom p{margin:6px 0 0}
+.custom a{background:#0b0a0a;color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:999px;min-height:48px;display:flex;align-items:center}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+footer img{width:44px}
+:root[data-theme=dark] footer img,:root:not([data-theme=light]) footer img{filter:light-dark(none,invert(1))}
+/* viewer */
+.view{position:fixed;inset:0;z-index:20;background:rgba(10,9,8,.92);display:none;color:#fff}
+.view.open{display:grid;grid-template-rows:1fr auto}
+.view figure{margin:0;display:flex;align-items:center;justify-content:center;padding:56px 12px 8px;overflow:hidden}
+.view figure img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
+.view .bar{background:var(--card);color:var(--ink);padding:16px max(4vw,16px) 22px;border-radius:22px 22px 0 0;display:grid;gap:10px;max-width:720px;width:100%;margin:0 auto}
+.view .bar .cta{max-width:none}
+.vbtn{position:absolute;border:0;background:rgba(255,255,255,.32);color:#fff;width:48px;height:48px;border-radius:50%;font:700 22px Rubik,sans-serif;cursor:pointer}
+.vbtn:focus-visible{outline:3px solid #fff}
+.vclose{top:12px;inset-inline-end:12px}
+.vprev{top:45%;inset-inline-start:10px}.vnext{top:45%;inset-inline-end:10px}
+.thumbs{display:flex;gap:8px;overflow-x:auto}
+.thumbs button{all:unset;cursor:pointer;flex:none;width:52px;height:64px;border-radius:8px;overflow:hidden;background:var(--shade);border:2px solid transparent}
+.thumbs button[aria-current=true]{border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.lead{margin:clamp(24px,4vw,40px) 0 14px;font-size:clamp(24px,3.4vw,32px);font-weight:800}
+.fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(10px,1.6vw,18px)}
+@media(max-width:600px){.fams{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fam{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#0b0a0a}
+.fam-img{display:block;position:relative;aspect-ratio:1;border-radius:22px;overflow:hidden;background:var(--shade)}
+.fam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.fam:hover img{transform:scale(1.04)}
+.fam:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:22px}
+.fam-l{background:var(--c);border-radius:22px;padding:9px 16px;display:flex;flex-wrap:wrap;row-gap:0;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.fam-l b{font-size:clamp(15px,2vw,18px);line-height:1.2}.fam-l small{font-size:13px;white-space:nowrap}
+.nav .back{background:var(--ink);color:var(--bg)}
+.nav a[aria-current]{background:var(--c);color:#0b0a0a}
+body[data-view=cat] .hero{padding:14px 0}
+body[data-view=cat] .hero h1{font-size:clamp(22px,3vw,28px)}body[data-view=cat] .hero p{display:none}
+body[data-view=cat] .hero img{width:64px}
+.more{margin:clamp(32px,5vw,56px) 0}.more h3{margin:0 0 12px;font-size:20px}
+.more div{display:flex;flex-wrap:wrap;gap:8px}.more a{text-decoration:none;font-weight:500;padding:10px 16px;border-radius:999px;background:var(--c);color:#0b0a0a;min-height:44px;display:flex;align-items:center}
+.preview{background:var(--red);color:#fff;text-align:center;font-size:14px;padding:6px}
+</style>
+</head>
+<body>
+<div class="preview" id="pv" hidden>קטלוג מלא: מוצרים עם תווית "בקרוב" עוד לא פורסמו באינסטגרם</div>
+<header class="hero"><div class="wrap"><a href="#" aria-label="דף הבית" style="display:contents">
+  <img src="img/logotype.webp" alt="זיצר אובג׳קטס"></a>
+  <div><h1>אובג׳קטס עם אופי.</h1><p>בחרו קטגוריה, וקפצו ישר למוצרים.</p></div>
+</div></header>
+<nav class="nav" aria-label="ניווט"><div class="wrap navw"><a class="hl" href="#" aria-label="דף הבית"><img src="img/logo.webp" alt=""></a><div class="chips" id="chips"></div></div></nav>
+<main class="wrap" id="main"></main>
+<footer><div class="wrap"><img src="img/logo.webp" alt=""><span>זיצר אובג׳קטס · התמונות להמחשה · המחירים בש״ח</span></div></footer>
+
+<div class="view" id="view" role="dialog" aria-modal="true" aria-label="תמונת מוצר">
+  <figure><img id="vimg" alt=""></figure>
+  <div class="bar" id="vbar"></div>
+  <button class="vbtn vclose" id="vclose" aria-label="סגירה">✕</button>
+  <button class="vbtn vprev" id="vprev" aria-label="המוצר הקודם">›</button>
+  <button class="vbtn vnext" id="vnext" aria-label="המוצר הבא">‹</button>
+</div>
+
+<script>
+{
+const PHONE='972507442704';
+const wa=(item,extra)=>`https://api.whatsapp.com/send?phone=${PHONE}&text=`+encodeURIComponent(`היי זיצר! ראיתי את הקטלוג ובא לי להזמין ${item}.\nצבע: ______\n${extra?extra+'\n':''}כמות: ______\nתודה!`);
+const LIT='תוספת שם (+5 ₪): כן / לא\nלולאת מחזיק מפתחות (+5 ₪): כן / לא';
+// מקור: לשונית "מחירון מוצרים" · תמונות: 06 - קטלוג מוצרים
+const CATS=[
+ {id:'lighters',cover:'lighters',name:'לייטרס',c:'var(--mint)',note:'המחיר לכיסוי בלבד — המצית אינה כלולה',addons:['תוספת שם +5 ₪','תוספת לולאה +5 ₪'],items:[
+  {n:'טוויסט',p:15,img:'lit-twist',o:'לייטר טוויסט',x:LIT},{n:'ספין',p:15,img:'lit-spin',o:'לייטר ספין',x:LIT},
+  {n:'ספייק',p:15,img:'lit-spike',o:'לייטר ספייק',x:LIT},{n:'קליק',p:15,img:'lit-click',o:'לייטר קליק',x:LIT},
+  {n:'פאף',p:15,img:'lit-puff',o:'לייטר פאף',x:LIT},{n:'אדג׳',p:15,img:'lit-edge',o:'לייטר אדג׳',x:LIT},
+  {n:'מגה פאף',p:15,img:'lit-megapuff',o:'לייטר מגה פאף',x:LIT},{n:'בלוב',p:15,img:'lit-blob',o:'לייטר בלוב',x:LIT},
+  {n:'ספיישל קוי',p:25,img:'special-koi',o:'לייטר ספיישל קוי',x:LIT,from:'2026-12-25'},
+  {n:'ספיישל אנובי',p:25,img:'special-anubi',o:'לייטר ספיישל אנובי',x:LIT,from:'2026-12-25'}]},
+ {id:'monstera',cover:'set-monstera',name:'מונסטרה קלאב',c:'var(--lime)',items:[
+  {n:'מקום למפיות',p:40,img:'napkins'},{n:'מקום לכוס',p:50,img:'cup'},{n:'מקום לדברים',p:45,img:'things'},
+  {n:'סט מונסטרה קלאב',p:120,was:135,img:'set-monstera',sub:'מקום למפיות + מקום לכוס + מקום לדברים'}]},
+ {id:'home',cover:'hs-classic',name:'הום סטיישן',c:'var(--lilac)',items:[
+  {n:'קלאסיק',p:65,img:'hs-classic',o:'הום סטיישן קלאסיק'},{n:'מיני',p:45,img:'hs-mini',o:'הום סטיישן מיני'},
+  {n:'בוקס',p:85,img:'hs-box',o:'הום סטיישן בוקס'},{n:'משושה',p:75,img:'hs-hex',o:'הום סטיישן משושה'},
+  {n:'טריו',p:70,img:'hs-trio',o:'הום סטיישן טריו'},{n:'קשת',p:70,img:'hs-arch',o:'הום סטיישן קשת'},
+  {n:'קשת מיני',p:55,img:'hs-archmini',o:'הום סטיישן קשת מיני'}]},
+ {id:'planti',cover:'planti-arch',name:'פלאנטיז',c:'var(--mint)',note:'המחיר לעציץ בלבד — ללא צמח',items:[
+  {n:'פלאנטי קשת',p:60,img:'planti-arch'},{n:'פלאנטי גלי',p:55,img:'planti-gali'}]},
+ {id:'phone',cover:'phone-heart',name:'פון הולדרס',c:'var(--pink)',items:[
+  {n:'פון הולדר לב',p:25,img:'phone-heart'},{n:'פון הולדר מונסטרה',p:25,img:'phone-monstera'}]},
+ {id:'keychains',cover:'keychains',name:'קיצ׳יינז',c:'var(--peach)',addons:['טלפון מאחור +5 ₪','אימוג׳י / סמל +5 ₪'],items:[
+  {n:'מחזיק מפתחות עם שם',p:20,img:'keychains',o:'קיצ׳יין עם שם',x:'שם: ______\nטלפון מאחור (+5 ₪): כן / לא\nאימוג׳י / סמל (+5 ₪): ______'}]},
+ {id:'signs',cover:'sign-trio',name:'שלטונים',c:'var(--pink)',items:[
+  {n:'שלטון דואו',p:40,img:'sign-duo'},{n:'שלטון דואו סטיקי',p:40,img:'sign-sticky'},{n:'שלטון טריו',p:40,img:'sign-trio'}]},
+ {id:'home-objects',cover:'mountain',name:'אובג׳קטס לבית',c:'var(--orange)',items:[
+  {n:'מנורת מאונטיין',p:80,img:'mountain',sub:'כולל יחידת תאורה'},{n:'מנורת פלואו',p:80,img:'flow',from:'2026-12-11'},
+  {n:'מגש ענן',p:45,img:'cloud',sub:'תוספת שם +10 ₪',x:'תוספת שם (+10 ₪): כן / לא'},
+  {n:'הארטי',p:60,img:'hearty'},{n:'ריינבו מחזיק מפיות',p:40,img:'rainbow'}]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const preview=true;
+const today=new Date().toISOString().slice(0,10);
+const live=it=>!it.from||it.from<=today;
+const list=[];
+CATS.forEach(c=>{c.shown=c.items.filter(it=>preview||live(it));c.shown.forEach(it=>{it.cat=c;it.i=list.length;list.push(it)})});
+if(preview)document.getElementById('pv').hidden=false;
+const shown=CATS.filter(c=>c.shown.length);
+const CUSTOM=`<section class="custom"><div><h2>יש לכם רעיון אחר?</h2><p>מוצר בהתאמה אישית, בצבעים ובגודל שלכם.</p></div>
+ <a href="https://api.whatsapp.com/send?phone=${PHONE}&text=${encodeURIComponent('היי זיצר! יש לי רעיון למוצר בהתאמה אישית.\nמה הייתי רוצה להכין: ______\nצבעים: ______\nכמות: ______\nפרטים נוספים: ______\nאשמח לשמוע אם אפשר ומה העלות.')}" target="_blank" rel="noopener">בואו נכין משהו משלכם ‹</a></section>`;
+const card=it=>`<article class="card" style="--c:${it.cat.c}">
+ <button class="pic" data-i="${it.i}" aria-label="תמונה מלאה: ${esc(it.n)}"><img loading="lazy" src="img/${it.img}.webp" alt="${esc(it.n)}">${!live(it)?`<span class="badge">בקרוב · ${it.from.slice(8)}.${it.from.slice(5,7)}</span>`:''}</button>
+ <div class="meta"><div class="row"><span class="name">${esc(it.n)}</span><span class="price">${it.was?`<s>${it.was} ₪</s>`:''}${it.p} ₪</span></div>
+ ${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}
+ <a class="cta" href="${wa(it.o||it.n,it.x)}" target="_blank" rel="noopener">בא לי כזה ‹</a></div></article>`;
+const fromPrice=c=>Math.min(...c.shown.map(i=>i.p));
+function home(){
+ document.getElementById('chips').innerHTML=shown.map(c=>`<a href="#${c.id}" style="--c:${c.c}">${esc(c.name)}</a>`).join('');
+ document.getElementById('main').innerHTML=`<h2 class="lead">בחרו משפחה</h2><div class="fams">${shown.map(c=>`<a class="fam" href="#${c.id}" style="--c:${c.c}">
+  <span class="fam-img"><img loading="lazy" src="img/${c.cover}.webp" alt=""></span><span class="fam-l"><b>${esc(c.name)} ‹</b><small>מ־${fromPrice(c)} ₪</small></span></a>`).join('')}</div>`+CUSTOM;
+ document.body.dataset.view='home';}
+function cat(c){
+ document.getElementById('chips').innerHTML=`<a href="#" class="back">כל המוצרים ›</a>`+shown.map(x=>`<a href="#${x.id}" style="--c:${x.c}"${x===c?' aria-current="page"':''}>${esc(x.name)}</a>`).join('');
+ document.getElementById('main').innerHTML=`<section class="cat" style="--c:${c.c}">
+ <div class="cat-head"><h2>${esc(c.name)}</h2>${c.note?`<span class="note">${esc(c.note)}</span>`:''}</div>
+ <div class="grid">${c.shown.map(card).join('')}</div>
+ ${c.addons?`<div class="addons">${c.addons.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`:''}</section>`+(c.id==='home-objects'?CUSTOM:'')+
+ `<nav class="more" aria-label="עוד משפחות"><h3>עוד אובג׳קטס</h3><div>${shown.filter(x=>x!==c).map(x=>`<a href="#${x.id}" style="--c:${x.c}">${esc(x.name)}</a>`).join('')}</div></nav>`;
+ document.body.dataset.view='cat';}
+function route(){if(V.classList.contains('open'))close(true);
+ const id=location.hash.slice(1),c=shown.find(x=>x.id===id);c?cat(c):home();
+ const a=document.querySelector('.nav [aria-current]');a&&a.scrollIntoView({inline:'center',block:'nearest'});
+ window.scrollTo(0,0);}
+// viewer
+var V=document.getElementById('view'),VI=document.getElementById('vimg'),VB=document.getElementById('vbar');
+let cur=-1,pic=0,last=null;
+const pics=it=>[it.img,...(it.more||[])];
+function show(i,p=0){cur=(i+list.length)%list.length;pic=p;const it=list[cur],ps=pics(it);
+ VI.src=`img/${ps[pic]}.webp`;VI.alt=it.n;
+ VB.style.setProperty('--c',it.cat.c);
+ VB.innerHTML=`<div class="row"><span class="name">${esc(it.cat.id==='lighters'?'לייטרס '+it.n:it.n)}</span><span class="price">${it.was?`<s>${it.was} ₪</s>`:''}${it.p} ₪</span></div>
+ ${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}${it.cat.note?`<div class="sub">${esc(it.cat.note)}</div>`:''}
+ ${ps.length>1?`<div class="thumbs">${ps.map((s,k)=>`<button data-p="${k}" aria-current="${k===pic}" aria-label="תמונה ${k+1}"><img src="img/${s}.webp" alt=""></button>`).join('')}</div>`:''}
+ <a class="cta" href="${wa(it.o||it.n,it.x)}" target="_blank" rel="noopener">בא לי כזה ‹</a>`;
+ if(!V.classList.contains('open')){last=document.activeElement;V.classList.add('open');document.body.style.overflow='hidden';document.getElementById('vclose').focus()}}
+function close(nf){V.classList.remove('open');document.body.style.overflow='';if(!nf&&last)last.focus()}
+document.getElementById('main').addEventListener('click',e=>{const b=e.target.closest('button.pic');if(b)show(+b.dataset.i)});
+VB.addEventListener('click',e=>{const t=e.target.closest('[data-p]');if(t)show(cur,+t.dataset.p)});
+document.getElementById('vclose').onclick=close;
+document.getElementById('vprev').onclick=()=>show(cur-1);
+document.getElementById('vnext').onclick=()=>show(cur+1);
+V.addEventListener('click',e=>{if(e.target===V||e.target.tagName==='FIGURE')close()});
+document.addEventListener('keydown',e=>{if(!V.classList.contains('open'))return;
+ if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(cur+1);else if(e.key==='ArrowRight')show(cur-1)});
+window.addEventListener('hashchange',route);route();
+let sx=null;V.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+V.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d>0?1:-1));sx=null});
+}
+</script>
+</body>
+</html>
