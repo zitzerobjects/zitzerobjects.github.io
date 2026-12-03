@@ -1,0 +1,11 @@
+[
+ {"id":"orange","name":"כתום","hex":"#ff7a1a","stock":true},
+ {"id":"lime","name":"ליים","hex":"#effb8d","stock":true},
+ {"id":"lilac","name":"לילך","hex":"#ac9afc","stock":true},
+ {"id":"mint","name":"מנטה","hex":"#60eda8","stock":true},
+ {"id":"pink","name":"ורוד","hex":"#fe9fbe","stock":true},
+ {"id":"peach","name":"אפרסק","hex":"#ffbaa2","stock":true},
+ {"id":"red","name":"אדום","hex":"#ff2e2d","stock":true},
+ {"id":"white","name":"לבן","hex":"#f4f1ea","stock":true},
+ {"id":"black","name":"שחור","hex":"#2a2a2a","stock":true}
+]
