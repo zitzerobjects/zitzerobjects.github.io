@@ -72,16 +72,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-con
 footer img{width:44px}
 :root[data-theme=dark] footer img,:root:not([data-theme=light]) footer img{filter:light-dark(none,invert(1))}
 /* viewer */
-.view{position:fixed;inset:0;z-index:20;background:rgba(10,9,8,.92);display:none;color:#fff}
-.view.open{display:grid;grid-template-rows:1fr auto}
-.view figure{margin:0;display:flex;align-items:center;justify-content:center;padding:56px 12px 8px;overflow:hidden}
-.view figure img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
-.view .bar{background:var(--card);color:var(--ink);padding:16px max(4vw,16px) 22px;border-radius:22px 22px 0 0;display:grid;gap:10px;max-width:720px;width:100%;margin:0 auto}
-.view .bar .cta{max-width:none}
 .vbtn{position:absolute;border:0;background:rgba(255,255,255,.32);color:#fff;width:48px;height:48px;border-radius:50%;font:700 22px Rubik,sans-serif;cursor:pointer}
 .vbtn:focus-visible{outline:3px solid #fff}
-.vclose{top:12px;inset-inline-end:12px}
-.vprev{top:45%;inset-inline-start:10px}.vnext{top:45%;inset-inline-end:10px}
 .thumbs{display:flex;gap:8px;overflow-x:auto}
 .thumbs button{all:unset;cursor:pointer;flex:none;width:52px;height:64px;border-radius:8px;overflow:hidden;background:var(--shade);border:2px solid transparent}
 .thumbs button[aria-current=true]{border-color:var(--ink)}
@@ -112,28 +104,42 @@ body[data-view=cat] .hero img{width:64px}
 .more div{display:flex;flex-wrap:wrap;gap:8px}.more a{text-decoration:none;font-weight:500;padding:10px 16px;border-radius:999px;background:var(--c);color:#0b0a0a;min-height:44px;display:flex;align-items:center}
 .dimbtn{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:2px solid var(--ink);font-weight:700}
 .dimbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.d3btn{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:var(--c);border:2px solid var(--ink);font-weight:700}
-.d3btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.d3v{position:fixed;inset:0;z-index:30;background:rgba(10,9,8,.7);display:none;align-items:center;justify-content:center;padding:16px}.d3v.open{display:flex}
-.d3box{position:relative;background:#fff;color:#0b0a0a;border-radius:22px;max-width:560px;width:100%;max-height:94vh;overflow:auto;padding:18px;text-align:center}
-.d3box h3{margin:4px 0 10px;margin-inline-end:52px;font-size:20px;text-align:start}
-.d3box model-viewer{width:100%;height:min(70vw,420px);background:#f1ede4;border-radius:16px;--poster-color:transparent}
-.d3sw{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
-.d3sw button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #bbb;cursor:pointer;padding:0;position:relative}
-.d3sw button.on{box-shadow:0 0 0 3px #0b0a0a}.d3sw button.out{opacity:.35}.d3sw button.out::after{content:"";position:absolute;inset:50% 3px auto;border-top:2px solid #0b0a0a;transform:rotate(-45deg)}
-#d3n{min-height:22px;font-size:15px}.d3hint{font-size:13px;opacity:.7}
 .dimv{position:fixed;inset:0;z-index:30;background:rgba(10,9,8,.7);display:none;align-items:center;justify-content:center;padding:16px}
 .dimv.open{display:flex}
 .dimbox{position:relative;background:#fff;color:#0b0a0a;border-radius:22px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:18px}
 .dimbox h3{margin:4px 0 12px;margin-inline-end:52px;font-size:20px}
 .dimbox img{width:100%;border-radius:12px;margin-bottom:10px}
 .dclose{top:10px;inset-inline-end:10px;background:#0b0a0a}
+
+/* product page */
+.view{position:fixed;inset:0;z-index:20;background:#fff;color:var(--ink);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.view.open{display:block}
+.vtop{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:10px max(4vw,14px);background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}
+.vtop button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--shade);font-weight:600;font-size:15px}
+.vtop button:focus-visible{outline:3px solid var(--ink)}
+.vnav{display:flex;gap:8px}.vnav button{width:44px;padding:0;font-size:22px}
+.vstage{position:relative;max-width:640px;margin:4px auto 0;padding:0 max(4vw,14px)}
+.vmedia{position:relative;aspect-ratio:4/5;max-height:62vh;width:100%;border-radius:22px;overflow:hidden;background:#f6f3ec;display:flex;align-items:center;justify-content:center}
+.vmedia img{width:100%;height:100%;object-fit:cover;cursor:pointer}
+.vmedia model-viewer{width:100%;height:100%;--poster-color:transparent}
+#vimg.soon{filter:blur(16px);transform:scale(1.08)}
+.garr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);box-shadow:0 2px 10px rgba(0,0,0,.18);font:700 22px Rubik,sans-serif;cursor:pointer;z-index:2}
+.garr:focus-visible{outline:3px solid var(--ink)}
+#gprev{inset-inline-start:calc(max(4vw,14px) + 10px)}#gnext{inset-inline-end:calc(max(4vw,14px) + 10px)}
+.vmode{position:absolute;bottom:14px;inset-inline-start:calc(max(4vw,14px) + 12px);display:flex;gap:6px;background:rgba(255,255,255,.9);padding:5px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.15);z-index:2}
+.vmode button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.vmode button[aria-pressed=true]{background:var(--ink);color:#fff}.vmode button:focus-visible{outline:3px solid var(--ink)}
+.vmode svg{width:22px;height:22px}
+.view .bar{background:#fff;color:var(--ink);padding:14px max(4vw,16px) 40px;display:grid;gap:12px;max-width:640px;width:100%;margin:0 auto}
+.view .bar .cta{max-width:none}
+.vcols{display:flex;gap:10px;flex-wrap:wrap}.vcols button{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #bbb;cursor:pointer;padding:0;position:relative}
+.vcols button.on{box-shadow:0 0 0 3px var(--ink)}.vcols button.out{opacity:.35}.vcols button.out::after{content:"";position:absolute;inset:50% 4px auto;border-top:2px solid var(--ink);transform:rotate(-45deg)}
+.vcoln{font-size:15px;min-height:22px}.vhint{font-size:13px;opacity:.65}
 .thumbs{padding-top:2px}
 #vimg{cursor:pointer}
 .gal{position:absolute;bottom:10px;inset-inline-end:10px;background:rgba(11,10,10,.72);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
 .soon img,#vimg.soon{filter:blur(16px);transform:scale(1.08)}
 .card:hover .pic.soon img{transform:scale(1.08)}
-.view figure{overflow:hidden}
 .preview{background:var(--red);color:#fff;text-align:center;font-size:14px;padding:6px}
 </style>
 </head>
@@ -145,14 +151,13 @@ body[data-view=cat] .hero img{width:64px}
 <main class="wrap" id="main"></main>
 <footer><div class="wrap"><img src="img/logo.webp" alt=""><span>זיצר אובג׳קטס · התמונות להמחשה · המחירים בש״ח</span></div></footer>
 
-<div class="d3v" id="d3v" role="dialog" aria-modal="true" aria-label="תלת־ממד"><div class="d3box"><button class="vbtn dclose" id="d3close" aria-label="סגירה">✕</button><h3 id="d3t"></h3><div id="d3m"></div><div class="d3sw" id="d3sw"></div><div id="d3n"></div><div class="d3hint">גררו כדי לסובב · הצבעים להמחשה בלבד</div></div></div>
 <div class="dimv" id="dimv" role="dialog" aria-modal="true" aria-label="מידות מוצר"><div class="dimbox"><button class="vbtn dclose" id="dclose" aria-label="סגירה">✕</button><h3 id="dtitle"></h3><div id="dimgs"></div></div></div>
-<div class="view" id="view" role="dialog" aria-modal="true" aria-label="תמונת מוצר">
-  <figure><img id="vimg" alt=""></figure>
+<div class="view" id="view" role="dialog" aria-modal="true" aria-label="עמוד מוצר">
+  <div class="vtop"><button id="vclose" type="button">‹ חזרה</button><div class="vnav"><button id="vprev" type="button" aria-label="המוצר הקודם">›</button><button id="vnext" type="button" aria-label="המוצר הבא">‹</button></div></div>
+  <div class="vstage"><div class="vmedia" id="vmedia"><img id="vimg" alt=""></div>
+   <button class="garr" id="gprev" type="button" aria-label="תמונה קודמת">›</button><button class="garr" id="gnext" type="button" aria-label="תמונה הבאה">‹</button>
+   <div class="vmode" id="vmode"><button id="mimg" type="button" aria-label="תמונות" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></button><button id="m3d" type="button" aria-label="תלת־ממד" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12l8.5-4.7M12 12L3.5 7.3M12 12v9.5"/></svg></button></div></div>
   <div class="bar" id="vbar"></div>
-  <button class="vbtn vclose" id="vclose" aria-label="סגירה">✕</button>
-  <button class="vbtn vprev" id="vprev" aria-label="המוצר הקודם">›</button>
-  <button class="vbtn vnext" id="vnext" aria-label="המוצר הבא">‹</button>
 </div>
 
 <script>
@@ -180,7 +185,7 @@ const CATS=[
  {id:'planti',ic:1,cover:'planti-arch',name:'פלאנטיז',c:'var(--mint)',note:'המחיר לעציץ בלבד — ללא צמח',items:[
   {n:'פלאנטי קשת',p:60,img:'planti-arch',more:['planti-arch-studio']},{n:'פלאנטי גלי',p:55,img:'planti-gali'}]},
  {id:'phone',cover:'phone-heart',name:'פון הולדרס',c:'var(--pink)',ic:1,items:[
-  {n:'פון הולדר לב',p:25,img:'phone-heart'},{n:'פון הולדר מונסטרה',p:25,img:'phone-monstera',glb:'phone-monstera'}]},
+  {n:'פון הולדר לב',p:25,img:'phone-heart'},{n:'פון הולדר מונסטרה',p:25,img:'phone-monstera'}]},
  {id:'keychains',cover:'keychains',name:'קיצ׳יינז',c:'var(--mint)',ic:1,addons:['טלפון מאחור +5 ₪','אימוג׳י / סמל +5 ₪'],items:[
   {n:'מחזיק מפתחות עם שם',p:20,img:'keychains',o:'קיצ׳יין עם שם',x:'שם: ______\nטלפון מאחור (+5 ₪): כן / לא\nאימוג׳י / סמל (+5 ₪): ______'}]},
  {id:'signs',ic:1,cover:'sign-trio',name:'שלטונים',c:'var(--pink)',items:[
@@ -191,6 +196,7 @@ const CATS=[
   {n:'הארטי',p:60,img:'hearty'},{n:'ריינבו מחזיק מפיות',p:40,img:'rainbow',more:['rainbow-2','rainbow-3','rainbow-4']}]}
 ];
 const DIMS=new Set(['phone-monstera','mountain','cloud','phone-heart','napkins','cup','things','hs-classic','hs-mini','hs-box','hs-hex','hs-trio','hs-arch','hs-archmini','planti-gali','planti-arch','hearty','rainbow']);
+const GLB=new Set(['cloud', 'cup', 'flow-day', 'hearty', 'hs-arch', 'hs-archmini', 'hs-box', 'hs-classic', 'hs-hex', 'hs-mini', 'hs-trio', 'keychains', 'lit-blob', 'lit-click', 'lit-edge', 'lit-megapuff', 'lit-puff', 'lit-spike', 'lit-spin', 'lit-twist', 'mountain', 'napkins', 'phone-heart', 'phone-monstera', 'planti-arch', 'planti-gali', 'rainbow', 'sign-duo', 'sign-sticky', 'sign-trio', 'special-anubi', 'special-koi', 'things']);
 const dimsOf=it=>!live(it)?[]:(it.dim||(DIMS.has(it.img)?[it.img]:[]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const preview=true;
@@ -224,21 +230,38 @@ function route(){if(V.classList.contains('open'))close(true);
  const id=location.hash.slice(1),c=shown.find(x=>x.id===id);c?cat(c):home();
  const a=document.querySelector('.nav [aria-current]');a&&a.scrollIntoView({inline:'center',block:'nearest'});
  window.scrollTo(0,0);}
-// viewer
-var V=document.getElementById('view'),VI=document.getElementById('vimg'),VB=document.getElementById('vbar');
-let cur=-1,pic=0,last=null;
+// viewer (full product page)
+var V=document.getElementById('view'),VI=document.getElementById('vimg'),VB=document.getElementById('vbar'),VM=document.getElementById('vmedia');
+let cur=-1,pic=0,last=null,mode='img',COLS=null,mvP=null,pick=null;
 const pics=it=>live(it)?[it.img,...(it.more||[])]:[it.img];
-function show(i,p=0){cur=(i+list.length)%list.length;pic=p;const it=list[cur],ps=pics(it);
- VI.src=`img/${ps[pic]}.webp`;VI.classList.toggle('soon',!live(it));VI.alt=it.n;
+const has3d=it=>live(it)&&GLB.has(it.img);
+function loadMV(){return mvP||(mvP=new Promise((r,j)=>{const sc=document.createElement('script');sc.src='js/model-viewer.min.js';sc.onload=r;sc.onerror=j;document.head.appendChild(sc)}))}
+function paint(c){pick=c;const mv=VM.querySelector('model-viewer'),m=mv&&mv.model&&mv.model.materials[0];if(m){const p=m.pbrMetallicRoughness;p.setBaseColorFactor(c.hex);p.setMetallicFactor(0);p.setRoughnessFactor(.55)}
+ const n=document.getElementById('vcoln');if(n)n.textContent=c.name+(c.stock?'':' · אזל זמנית');document.querySelectorAll('.vcols button').forEach(b=>b.classList.toggle('on',b.dataset.id===c.id))}
+function setMode(m){mode=m;show(cur,pic,true)}
+function show(i,p=0,keep){const nm=!keep;if(nm){cur=(i+list.length)%list.length;mode='img'}pic=p;const it=list[cur],ps=pics(it);
+ if(nm){history.state&&history.state.pv||history.pushState({pv:1},'')}
+ const d3=mode==='3d'&&has3d(it);
+ if(d3&&!COLS){fetch('colors.json').then(r=>r.json()).then(j=>{COLS=j;show(cur,pic,true)});return}
+ document.getElementById('mimg').setAttribute('aria-pressed',!d3);document.getElementById('m3d').setAttribute('aria-pressed',d3);
+ document.getElementById('vmode').style.display=has3d(it)?'':'none';
+ document.getElementById('gprev').style.display=document.getElementById('gnext').style.display=(!d3&&ps.length>1)?'':'none';
+ if(d3){VM.innerHTML=`<model-viewer src="models/${it.img}.glb" camera-controls auto-rotate shadow-intensity="1" exposure="1.05" camera-orbit="30deg 70deg auto" interaction-prompt="none" alt="${esc(it.n)}"></model-viewer>`;
+  loadMV().then(()=>{const mv=VM.querySelector('model-viewer');mv&&mv.addEventListener('load',()=>paint(pick||COLS.find(c=>c.stock)||COLS[0]))})}
+ else{VM.innerHTML='<img id="vimg" alt="">';VI=document.getElementById('vimg');VI.src=`img/${ps[pic]}.webp`;VI.classList.toggle('soon',!live(it));VI.alt=it.n;VI.onclick=()=>{if(ps.length>1)show(cur,(pic+1)%ps.length,true)}}
  VB.style.setProperty('--c',it.cat.c);
+ const colsHtml=d3&&COLS?`<div class="vcols">${COLS.map(c=>`<button type="button" data-id="${c.id}" class="${c.stock?'':'out'}" style="background:${c.hex}" aria-label="${esc(c.name)}"></button>`).join('')}</div><div class="vcoln" id="vcoln"></div><div class="vhint">גררו כדי לסובב · הצבעים להמחשה בלבד</div>`:'';
  VB.innerHTML=`<div class="row"><span class="name">${esc(it.cat.id==='lighters'?'לייטרס '+it.n:it.n)}</span><span class="price">${it.was?`<s>${it.was} ₪</s>`:''}${it.p} ₪</span></div>
  ${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}${it.cat.note?`<div class="sub">${esc(it.cat.note)}</div>`:''}
- ${ps.length>1?`<div class="thumbs">${ps.map((s,k)=>`<button data-p="${k}" aria-current="${k===pic}" aria-label="תמונה ${k+1}"><img src="img/${s}.webp" alt=""></button>`).join('')}</div>`:''}
- ${it.glb?`<button class="d3btn" id="d3btn" type="button">צפייה בתלת־ממד ‹</button>`:''}
+ ${colsHtml}
+ ${!d3&&ps.length>1?`<div class="thumbs">${ps.map((s,k)=>`<button data-p="${k}" aria-current="${k===pic}" aria-label="תמונה ${k+1}"><img src="img/${s}.webp" alt=""></button>`).join('')}</div>`:''}
  ${dimsOf(it).length?`<button class="dimbtn" id="dimbtn" type="button">מידות מוצר ‹</button>`:''}
  <a class="cta" href="${wa(it.o||it.n,it.x)}" target="_blank" rel="noopener">בא לי כזה ‹</a>`;
- if(!V.classList.contains('open')){last=document.activeElement;V.classList.add('open');document.body.style.overflow='hidden';document.getElementById('vclose').focus()}}
-function close(nf){V.classList.remove('open');document.body.style.overflow='';if(!nf&&last)last.focus()}
+ if(!V.classList.contains('open')){last=document.activeElement;V.classList.add('open');document.body.style.overflow='hidden';document.getElementById('vclose').focus()}
+ if(nm)V.scrollTop=0}
+function close(nf,fromPop){if(V.classList.contains('open')){V.classList.remove('open');VM.innerHTML='<img id="vimg" alt="">';document.body.style.overflow=''}
+ if(!fromPop&&history.state&&history.state.pv)history.back();if(!nf&&last)last.focus()}
+window.addEventListener('popstate',()=>{if(V.classList.contains('open'))close(true,true)});
 document.getElementById('main').addEventListener('click',e=>{const b=e.target.closest('button.pic');if(b)show(+b.dataset.i)});
 const DV=document.getElementById('dimv');
 function dimOpen(){const it=list[cur];document.getElementById('dtitle').textContent='מידות מוצר · '+it.n;
@@ -246,29 +269,17 @@ function dimOpen(){const it=list[cur];document.getElementById('dtitle').textCont
  DV.classList.add('open');document.getElementById('dclose').focus()}
 function dimClose(){DV.classList.remove('open');const b=document.getElementById('dimbtn');b&&b.focus()}
 
-// 3D
-const D3=document.getElementById('d3v');let COLS=null,mvLoad=null;
-function d3paint(mv,c){const m=mv.model&&mv.model.materials[0];if(!m)return;const p=m.pbrMetallicRoughness;p.setBaseColorFactor(c.hex);p.setMetallicFactor(0);p.setRoughnessFactor(.55);
- document.getElementById('d3n').textContent=c.name+(c.stock?'':' · אזל זמנית');[...document.getElementById('d3sw').children].forEach(b=>b.classList.toggle('on',b.dataset.id===c.id))}
-async function d3open(){const it=list[cur];document.getElementById('d3t').textContent='תלת־ממד · '+it.n;
- D3.classList.add('open');document.getElementById('d3close').focus();
- if(!mvLoad)mvLoad=new Promise((r,j)=>{const sc=document.createElement('script');sc.src='js/model-viewer.min.js';sc.onload=r;sc.onerror=j;document.head.appendChild(sc)});
- if(!COLS)COLS=await fetch('colors.json').then(r=>r.json());await mvLoad;
- const box=document.getElementById('d3m');box.innerHTML=`<model-viewer src="models/${it.glb}.glb" camera-controls auto-rotate shadow-intensity="1" exposure="1.05" camera-orbit="30deg 70deg auto" interaction-prompt="none" alt="${esc(it.n)}"></model-viewer>`;
- const mv=box.firstChild,sw=document.getElementById('d3sw');sw.innerHTML=COLS.map(c=>`<button type="button" data-id="${c.id}" class="${c.stock?'':'out'}" style="background:${c.hex}" aria-label="${esc(c.name)}"></button>`).join('');
- let pick=COLS.find(c=>c.stock)||COLS[0];sw.onclick=e=>{const b=e.target.closest('button');if(b){pick=COLS.find(c=>c.id===b.dataset.id);d3paint(mv,pick)}};
- mv.addEventListener('load',()=>d3paint(mv,pick))}
-function d3close(){D3.classList.remove('open');document.getElementById('d3m').innerHTML='';const b=document.getElementById('d3btn');b&&b.focus()}
-document.getElementById('d3close').onclick=d3close;D3.addEventListener('click',e=>{if(e.target===D3)d3close()});
 document.getElementById('dclose').onclick=dimClose;
 DV.addEventListener('click',e=>{if(e.target===DV)dimClose()});
-VB.addEventListener('click',e=>{if(e.target.closest('#d3btn')){d3open();return}if(e.target.closest('#dimbtn')){dimOpen();return}const t=e.target.closest('[data-p]');if(t)show(cur,+t.dataset.p)});
-document.getElementById('vclose').onclick=close;
+VB.addEventListener('click',e=>{if(e.target.closest('#dimbtn')){dimOpen();return}const t=e.target.closest('[data-p]');if(t){show(cur,+t.dataset.p,true);return}const c=e.target.closest('.vcols button');if(c)paint(COLS.find(x=>x.id===c.dataset.id))});
+document.getElementById('vclose').onclick=()=>close();
 document.getElementById('vprev').onclick=()=>show(cur-1);
 document.getElementById('vnext').onclick=()=>show(cur+1);
-V.addEventListener('click',e=>{if(e.target===V||e.target.tagName==='FIGURE')close()});
-VI.addEventListener('click',()=>{const ps=pics(list[cur]);if(ps.length>1)show(cur,(pic+1)%ps.length)});
-document.addEventListener('keydown',e=>{if(D3.classList.contains('open')){if(e.key==='Escape')d3close();return}if(DV.classList.contains('open')){if(e.key==='Escape')dimClose();return}if(!V.classList.contains('open'))return;
+document.getElementById('gprev').onclick=()=>show(cur,(pic-1+pics(list[cur]).length)%pics(list[cur]).length,true);
+document.getElementById('gnext').onclick=()=>show(cur,(pic+1)%pics(list[cur]).length,true);
+document.getElementById('mimg').onclick=()=>setMode('img');
+document.getElementById('m3d').onclick=()=>setMode('3d');
+document.addEventListener('keydown',e=>{if(DV.classList.contains('open')){if(e.key==='Escape')dimClose();return}if(!V.classList.contains('open'))return;
  if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(cur+1);else if(e.key==='ArrowRight')show(cur-1)});
 window.addEventListener('hashchange',route);route();
 let sx=null;V.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
