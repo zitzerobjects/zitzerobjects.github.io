@@ -102,6 +102,17 @@ body[data-view=cat] .hero h1{font-size:clamp(22px,3vw,28px)}body[data-view=cat] 
 body[data-view=cat] .hero img{width:64px}
 .more{margin:clamp(32px,5vw,56px) 0}.more h3{margin:0 0 12px;font-size:20px}
 .more div{display:flex;flex-wrap:wrap;gap:8px}.more a{text-decoration:none;font-weight:500;padding:10px 16px;border-radius:999px;background:var(--c);color:#0b0a0a;min-height:44px;display:flex;align-items:center}
+.dimbtn{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:2px solid var(--ink);font-weight:700}
+.dimbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.dimv{position:fixed;inset:0;z-index:30;background:rgba(10,9,8,.7);display:none;align-items:center;justify-content:center;padding:16px}
+.dimv.open{display:flex}
+.dimbox{position:relative;background:#fff;color:#0b0a0a;border-radius:22px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:18px}
+.dimbox h3{margin:4px 0 12px;margin-inline-end:52px;font-size:20px}
+.dimbox img{width:100%;border-radius:12px;margin-bottom:10px}
+.dclose{top:10px;inset-inline-end:10px;background:#0b0a0a}
+.thumbs{padding-top:2px}
+#vimg{cursor:pointer}
+.gal{position:absolute;bottom:10px;inset-inline-end:10px;background:rgba(11,10,10,.72);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
 .soon img,#vimg.soon{filter:blur(16px);transform:scale(1.08)}
 .card:hover .pic.soon img{transform:scale(1.08)}
 .view figure{overflow:hidden}
@@ -117,6 +128,7 @@ body[data-view=cat] .hero img{width:64px}
 <main class="wrap" id="main"></main>
 <footer><div class="wrap"><img src="img/logo.webp" alt=""><span>זיצר אובג׳קטס · התמונות להמחשה · המחירים בש״ח</span></div></footer>
 
+<div class="dimv" id="dimv" role="dialog" aria-modal="true" aria-label="מידות מוצר"><div class="dimbox"><button class="vbtn dclose" id="dclose" aria-label="סגירה">✕</button><h3 id="dtitle"></h3><div id="dimgs"></div></div></div>
 <div class="view" id="view" role="dialog" aria-modal="true" aria-label="תמונת מוצר">
   <figure><img id="vimg" alt=""></figure>
   <div class="bar" id="vbar"></div>
@@ -156,10 +168,12 @@ const CATS=[
  {id:'signs',cover:'sign-trio',name:'שלטונים',c:'var(--pink)',items:[
   {n:'שלטון דואו',p:40,img:'sign-duo'},{n:'שלטון דואו סטיקי',p:40,img:'sign-sticky'},{n:'שלטון טריו',p:40,img:'sign-trio'}]},
  {id:'home-objects',cover:'mountain',name:'אובג׳קטס לבית',c:'var(--orange)',items:[
-  {n:'מנורת מאונטיין',p:80,img:'mountain',sub:'כולל יחידת תאורה'},{n:'מנורת פלואו',p:80,img:'flow',from:'2026-12-11'},
+  {n:'מנורת מאונטיין',p:80,img:'mountain',sub:'כולל יחידת תאורה'},{n:'מנורת פלואו',p:80,img:'flow-day',more:['flow-evening','flow'],dim:['flow','flow-spec'],from:'2026-12-11'},
   {n:'מגש ענן',p:45,img:'cloud',sub:'תוספת שם +10 ₪',x:'תוספת שם (+10 ₪): כן / לא'},
-  {n:'הארטי',p:60,img:'hearty'},{n:'ריינבו מחזיק מפיות',p:40,img:'rainbow'}]}
+  {n:'הארטי',p:60,img:'hearty'},{n:'ריינבו מחזיק מפיות',p:40,img:'rainbow',more:['rainbow-2','rainbow-3','rainbow-4']}]}
 ];
+const DIMS=new Set(['phone-monstera','mountain','cloud','phone-heart','napkins','cup','things','hs-classic','hs-mini','hs-box','hs-hex','hs-trio','hs-arch','hs-archmini','planti-gali','planti-arch','hearty','rainbow']);
+const dimsOf=it=>!live(it)?[]:(it.dim||(DIMS.has(it.img)?[it.img]:[]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const preview=true;
 const today=new Date().toISOString().slice(0,10);
@@ -170,7 +184,7 @@ const shown=CATS.filter(c=>c.shown.length);
 const CUSTOM=`<section class="custom"><div><h2>יש לכם רעיון אחר?</h2><p>מוצר בהתאמה אישית, בצבעים ובגודל שלכם.</p></div>
  <a href="https://api.whatsapp.com/send?phone=${PHONE}&text=${encodeURIComponent('היי זיצר! יש לי רעיון למוצר בהתאמה אישית.\nמה הייתי רוצה להכין: ______\nצבעים: ______\nכמות: ______\nפרטים נוספים: ______\nאשמח לשמוע אם אפשר ומה העלות.')}" target="_blank" rel="noopener">בואו נכין משהו משלכם ‹</a></section>`;
 const card=it=>`<article class="card" style="--c:${it.cat.c}">
- <button class="pic${!live(it)?' soon':''}" data-i="${it.i}" aria-label="תמונה מלאה: ${esc(it.n)}"><img loading="lazy" src="img/${it.img}.webp" alt="${esc(it.n)}">${!live(it)?`<span class="badge">בקרוב</span>`:''}</button>
+ <button class="pic${!live(it)?' soon':''}" data-i="${it.i}" aria-label="תמונה מלאה: ${esc(it.n)}"><img loading="lazy" src="img/${it.img}.webp" alt="${esc(it.n)}">${!live(it)?`<span class="badge">בקרוב</span>`:''}${it.more&&live(it)?`<span class="gal">${it.more.length+1} תמונות</span>`:''}</button>
  <div class="meta"><div class="row"><span class="name">${esc(it.n)}</span><span class="price">${it.was?`<s>${it.was} ₪</s>`:''}${it.p} ₪</span></div>
  ${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}
  <a class="cta" href="${wa(it.o||it.n,it.x)}" target="_blank" rel="noopener">בא לי כזה ‹</a></div></article>`;
@@ -195,23 +209,32 @@ function route(){if(V.classList.contains('open'))close(true);
 // viewer
 var V=document.getElementById('view'),VI=document.getElementById('vimg'),VB=document.getElementById('vbar');
 let cur=-1,pic=0,last=null;
-const pics=it=>[it.img,...(it.more||[])];
+const pics=it=>live(it)?[it.img,...(it.more||[])]:[it.img];
 function show(i,p=0){cur=(i+list.length)%list.length;pic=p;const it=list[cur],ps=pics(it);
  VI.src=`img/${ps[pic]}.webp`;VI.classList.toggle('soon',!live(it));VI.alt=it.n;
  VB.style.setProperty('--c',it.cat.c);
  VB.innerHTML=`<div class="row"><span class="name">${esc(it.cat.id==='lighters'?'לייטרס '+it.n:it.n)}</span><span class="price">${it.was?`<s>${it.was} ₪</s>`:''}${it.p} ₪</span></div>
  ${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}${it.cat.note?`<div class="sub">${esc(it.cat.note)}</div>`:''}
  ${ps.length>1?`<div class="thumbs">${ps.map((s,k)=>`<button data-p="${k}" aria-current="${k===pic}" aria-label="תמונה ${k+1}"><img src="img/${s}.webp" alt=""></button>`).join('')}</div>`:''}
+ ${dimsOf(it).length?`<button class="dimbtn" id="dimbtn" type="button">מידות מוצר ‹</button>`:''}
  <a class="cta" href="${wa(it.o||it.n,it.x)}" target="_blank" rel="noopener">בא לי כזה ‹</a>`;
  if(!V.classList.contains('open')){last=document.activeElement;V.classList.add('open');document.body.style.overflow='hidden';document.getElementById('vclose').focus()}}
 function close(nf){V.classList.remove('open');document.body.style.overflow='';if(!nf&&last)last.focus()}
 document.getElementById('main').addEventListener('click',e=>{const b=e.target.closest('button.pic');if(b)show(+b.dataset.i)});
-VB.addEventListener('click',e=>{const t=e.target.closest('[data-p]');if(t)show(cur,+t.dataset.p)});
+const DV=document.getElementById('dimv');
+function dimOpen(){const it=list[cur];document.getElementById('dtitle').textContent='מידות מוצר · '+it.n;
+ document.getElementById('dimgs').innerHTML=dimsOf(it).map(d=>`<img src="img/dim/${d}.webp" alt="שרטוט מידות: ${esc(it.n)}">`).join('');
+ DV.classList.add('open');document.getElementById('dclose').focus()}
+function dimClose(){DV.classList.remove('open');const b=document.getElementById('dimbtn');b&&b.focus()}
+document.getElementById('dclose').onclick=dimClose;
+DV.addEventListener('click',e=>{if(e.target===DV)dimClose()});
+VB.addEventListener('click',e=>{if(e.target.closest('#dimbtn')){dimOpen();return}const t=e.target.closest('[data-p]');if(t)show(cur,+t.dataset.p)});
 document.getElementById('vclose').onclick=close;
 document.getElementById('vprev').onclick=()=>show(cur-1);
 document.getElementById('vnext').onclick=()=>show(cur+1);
 V.addEventListener('click',e=>{if(e.target===V||e.target.tagName==='FIGURE')close()});
-document.addEventListener('keydown',e=>{if(!V.classList.contains('open'))return;
+VI.addEventListener('click',()=>{const ps=pics(list[cur]);if(ps.length>1)show(cur,(pic+1)%ps.length)});
+document.addEventListener('keydown',e=>{if(DV.classList.contains('open')){if(e.key==='Escape')dimClose();return}if(!V.classList.contains('open'))return;
  if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(cur+1);else if(e.key==='ArrowRight')show(cur-1)});
 window.addEventListener('hashchange',route);route();
 let sx=null;V.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
