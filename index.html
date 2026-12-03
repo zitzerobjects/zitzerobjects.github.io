@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>זיצר אובג׳קטס | קטלוג</title>
+<meta name="description" content="קטלוג זיצר אובג׳קטס: אובג׳קטס מודפסים בתלת־ממד עם אופי. לייטרס, מונסטרה קלאב, הום סטיישן, פלאנטיז, פון הולדרס, קיצ׳יינז, שלטונים ואובג׳קטס לבית. הזמנה בוואטסאפ.">
+<link rel="canonical" href="https://zitzerobjects.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="זיצר אובג׳קטס">
+<meta property="og:title" content="זיצר אובג׳קטס | קטלוג">
+<meta property="og:description" content="אובג׳קטס מודפסים בתלת־ממד עם אופי. כל המשפחות, המחירים והזמנה בוואטסאפ.">
+<meta property="og:url" content="https://zitzerobjects.github.io/">
+<meta property="og:image" content="https://zitzerobjects.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 @font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(fonts/rubik-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
@@ -56,9 +67,8 @@ a{color:inherit}
 .card button.pic{all:unset;cursor:zoom-in;display:block;aspect-ratio:4/5;background:var(--shade);position:relative;overflow:hidden}
 .card button.pic:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 .card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
-.card 
 .card:hover .pic img{transform:scale(1.03)}
-.badge{position:absolute;top:10px;inset-inline-start:10px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.badge{position:absolute;top:10px;inset-inline-start:10px;background:#c81e1e;color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
 .meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
 .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px}
 .name{font-weight:700;font-size:17px;line-height:1.25}
@@ -83,6 +93,7 @@ footer img{width:44px}
 .thumbs{display:flex;gap:8px;overflow-x:auto}
 .thumbs button{all:unset;cursor:pointer;flex:none;width:52px;height:64px;border-radius:8px;overflow:hidden;background:var(--shade);border:2px solid transparent}
 .thumbs button[aria-current=true]{border-color:var(--ink)}
+.thumbs button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .lead{margin:clamp(24px,4vw,40px) 0 14px;font-size:clamp(24px,3.4vw,32px);font-weight:800}
 .fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(10px,1.6vw,18px)}
@@ -110,6 +121,8 @@ body[data-view=cat] .hero img{width:64px}
 .more div{display:flex;flex-wrap:wrap;gap:8px}.more a{text-decoration:none;font-weight:500;padding:10px 16px;border-radius:999px;background:var(--c);color:#0b0a0a;min-height:44px;display:flex;align-items:center}
 .dimbtn{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:2px solid var(--ink);font-weight:700}
 .dimbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* product page + dimensions are always light (white page), also when the phone is in dark mode */
+.view,.dimv{color-scheme:light;--ink:#0b0a0a;--mute:#6b6864;--shade:#f1eee6;--line:#ece8de;--card:#fff;--bg:#fbfaf5}
 .dimv{position:fixed;inset:0;z-index:30;background:rgba(10,9,8,.7);display:none;align-items:center;justify-content:center;padding:16px}
 .dimv.open{display:flex}
 .dimbox{position:relative;background:#fff;color:#0b0a0a;border-radius:22px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:18px}
@@ -129,12 +142,12 @@ body[data-view=cat] .hero img{width:64px}
 .vmedia img{width:100%;height:100%;object-fit:cover;cursor:pointer}
 .vmedia model-viewer{width:100%;height:100%;--poster-color:transparent}
 #vimg.soon{filter:blur(16px);transform:scale(1.08)}
-.garr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);box-shadow:0 2px 10px rgba(0,0,0,.18);font:700 22px Rubik,sans-serif;cursor:pointer;z-index:2}
+.garr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);box-shadow:0 2px 10px rgba(0,0,0,.18);color:#0b0a0a;font:700 22px Rubik,sans-serif;cursor:pointer;z-index:2}
 .garr:focus-visible{outline:3px solid var(--ink)}
 #gprev{inset-inline-start:calc(max(4vw,14px) + 10px)}#gnext{inset-inline-end:calc(max(4vw,14px) + 10px)}
 .vmode{position:absolute;bottom:14px;inset-inline-start:calc(max(4vw,14px) + 12px);display:flex;gap:6px;background:rgba(255,255,255,.9);padding:5px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.15);z-index:2}
 .vmode button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.vmode button[aria-pressed=true]{background:var(--ink);color:#fff}.vmode button:focus-visible{outline:3px solid var(--ink)}
+.vmode button{color:#0b0a0a}.vmode button[aria-pressed=true]{background:#0b0a0a;color:#fff}.vmode button:focus-visible{outline:3px solid var(--ink)}
 .vmode svg{width:22px;height:22px}
 .view .bar{background:#fff;color:var(--ink);padding:14px max(4vw,16px) 40px;display:grid;gap:12px;max-width:640px;width:100%;margin:0 auto}
 .view .bar .cta{max-width:none}
@@ -146,7 +159,11 @@ body[data-view=cat] .hero img{width:64px}
 .gal{position:absolute;bottom:10px;inset-inline-end:10px;background:rgba(11,10,10,.72);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
 .soon img,#vimg.soon{filter:blur(16px);transform:scale(1.08)}
 .card:hover .pic.soon img{transform:scale(1.08)}
-.preview{background:var(--red);color:#fff;text-align:center;font-size:14px;padding:6px}
+.view h2.name{margin:0}
+.mvload{position:absolute;inset:auto 0 50%;transform:translateY(50%);text-align:center;font-size:15px;font-weight:500;color:#0b0a0a;pointer-events:none}
+.mvload[hidden]{display:none}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+footer nav a{color:var(--ink);text-underline-offset:3px;display:inline-block;padding:6px 0}
 </style>
 </head>
 <body>
@@ -155,7 +172,7 @@ body[data-view=cat] .hero img{width:64px}
 </div></header>
 <nav class="nav" aria-label="ניווט"><div class="wrap navw"><div class="chips" id="chips"></div></div></nav>
 <main class="wrap" id="main"></main>
-<footer><div class="wrap"><img src="img/logo.webp" alt=""><span>זיצר אובג׳קטס · התמונות להמחשה · המחירים בש״ח</span></div></footer>
+<footer><div class="wrap"><img src="img/logo.webp" alt=""><span>זיצר אובג׳קטס · התמונות להמחשה · המחירים בש״ח</span><nav aria-label="מידע על האתר"><a href="privacy.html">מדיניות פרטיות</a><a href="accessibility.html">הצהרת נגישות</a></nav></div></footer>
 
 <div class="dimv" id="dimv" role="dialog" aria-modal="true" aria-label="מידות מוצר"><div class="dimbox"><button class="vbtn dclose" id="dclose" aria-label="סגירה">✕</button><h3 id="dtitle"></h3><div id="dimgs"></div></div></div>
 <div class="view" id="view" role="dialog" aria-modal="true" aria-label="עמוד מוצר">
@@ -173,7 +190,7 @@ const wa=(item,extra)=>`https://api.whatsapp.com/send?phone=${PHONE}&text=`+enco
 const LIT='תוספת שם (+5 ₪): כן / לא\nלולאת מחזיק מפתחות (+5 ₪): כן / לא';
 // מקור: לשונית "מחירון מוצרים" · תמונות: 06 - קטלוג מוצרים
 const CATS=[
- {id:'lighters',cover:'lighters',name:'לייטרס',c:'var(--orange)',ic:1,note:'המחיר לכיסוי בלבד — המצית אינה כלולה',addons:['תוספת שם +5 ₪','תוספת לולאה +5 ₪'],items:[
+ {id:'lighters',cover:'lit-spike',name:'לייטרס',c:'var(--orange)',ic:1,note:'המחיר לכיסוי בלבד — המצית אינה כלולה',addons:['תוספת שם +5 ₪','תוספת לולאה +5 ₪'],items:[
   {n:'טוויסט',p:15,img:'lit-twist',o:'לייטר טוויסט',x:LIT},{n:'ספין',p:15,img:'lit-spin',o:'לייטר ספין',x:LIT},
   {n:'ספייק',p:15,img:'lit-spike',o:'לייטר ספייק',x:LIT},{n:'קליק',p:15,img:'lit-click',o:'לייטר קליק',x:LIT},
   {n:'פאף',p:15,img:'lit-puff',o:'לייטר פאף',x:LIT},{n:'אדג׳',p:15,img:'lit-edge',o:'לייטר אדג׳',x:LIT},
@@ -192,8 +209,8 @@ const CATS=[
   {n:'פלאנטי קשת',p:60,img:'planti-arch',more:['planti-arch-studio']},{n:'פלאנטי גלי',p:55,img:'planti-gali',more:['planti-gali-life']}]},
  {id:'phone',cover:'phone-heart',name:'פון הולדרס',c:'var(--pink)',ic:1,items:[
   {n:'פון הולדר לב',p:25,img:'phone-heart'},{n:'פון הולדר מונסטרה',p:25,img:'phone-monstera'}]},
- {id:'keychains',cover:'keychains',name:'קיצ׳יינז',c:'var(--mint)',ic:1,addons:['טלפון מאחור +5 ₪','אימוג׳י / סמל +5 ₪'],items:[
-  {n:'מחזיק מפתחות עם שם',p:20,img:'keychains',o:'קיצ׳יין עם שם',x:'שם: ______\nטלפון מאחור (+5 ₪): כן / לא\nאימוג׳י / סמל (+5 ₪): ______'}]},
+ {id:'keychains',cover:'keychains-clean',name:'קיצ׳יינז',c:'var(--mint)',ic:1,addons:['טלפון מאחור +5 ₪','אימוג׳י / סמל +5 ₪'],items:[
+  {n:'מחזיק מפתחות עם שם',p:20,img:'keychains-clean',o:'קיצ׳יין עם שם',x:'שם: ______\nטלפון מאחור (+5 ₪): כן / לא\nאימוג׳י / סמל (+5 ₪): ______'}]},
  {id:'signs',ic:1,cover:'sign-trio',name:'שלטונים',c:'var(--pink)',items:[
   {n:'שלטון דואו',p:40,img:'sign-duo'},{n:'שלטון דואו סטיקי',p:40,img:'sign-sticky'},{n:'שלטון טריו',p:40,img:'sign-trio'}]},
  {id:'home-objects',ic:1,cover:'mountain',name:'אובג׳קטס לבית',c:'var(--peach)',items:[
@@ -223,19 +240,20 @@ function home(){
  document.getElementById('chips').innerHTML=shown.map(c=>`<a href="#${c.id}" style="--c:${c.c}">${esc(c.name)}</a>`).join('');
  document.getElementById('main').innerHTML=`<h2 class="lead">בחרו משפחה</h2><div class="fams">${shown.map(c=>`<a class="fam" href="#${c.id}" style="--c:${c.c}">
   <span class="fam-img"><img loading="lazy" src="img/${c.cover}.webp" alt=""></span><span class="fam-l"><i><img loading="lazy" src="img/${c.ic?'ic/'+c.id:c.cover}.webp" alt=""></i><span><b>${esc(c.name)}</b><small>מ־${fromPrice(c)} ₪</small></span></span></a>`).join('')}</div>`+CUSTOM;
- document.body.dataset.view='home';}
+ document.title='זיצר אובג׳קטס | קטלוג';document.body.dataset.view='home';}
 function cat(c){
  document.getElementById('chips').innerHTML=`<a href="#" class="back">כל המוצרים ›</a>`+shown.map(x=>`<a href="#${x.id}" style="--c:${x.c}"${x===c?' aria-current="page"':''}>${esc(x.name)}</a>`).join('');
  document.getElementById('main').innerHTML=`<section class="cat" style="--c:${c.c}">
  <div class="cat-head">${c.ic?`<i class="cat-ic"><img src="img/ic/${c.id}.webp" alt=""></i>`:''}<h2>${esc(c.name)}</h2>${c.note?`<span class="note">${esc(c.note)}</span>`:''}</div>
  <div class="grid">${c.shown.map(card).join('')}</div>
  ${c.addons?`<div class="addons">${c.addons.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`:''}</section>`+(c.id==='home-objects'?CUSTOM:'');
- document.body.dataset.view='cat';}
+ document.title=c.name+' | זיצר אובג׳קטס';document.body.dataset.view='cat';}
 function route(){if(V.classList.contains('open'))close(true);
  const id=location.hash.slice(1),c=shown.find(x=>x.id===id);c?cat(c):home();
  const a=document.querySelector('.nav [aria-current]');a&&a.scrollIntoView({inline:'center',block:'nearest'});
  window.scrollTo(0,0);}
 // viewer (full product page)
+const BG=[...document.querySelectorAll('body > header, body > nav, body > main, body > footer')];
 var V=document.getElementById('view'),VI=document.getElementById('vimg'),VB=document.getElementById('vbar'),VM=document.getElementById('vmedia');
 let cur=-1,pic=0,last=null,mode='img',COLS=null,mvP=null,pick=null;
 const pics=it=>live(it)?[it.img,...(it.more||[])]:[it.img];
@@ -243,37 +261,38 @@ const g3=it=>it.glb||it.img;
 const has3d=it=>live(it)&&GLB.has(g3(it));
 function loadMV(){return mvP||(mvP=new Promise((r,j)=>{const sc=document.createElement('script');sc.src='js/model-viewer.min.js';sc.onload=r;sc.onerror=j;document.head.appendChild(sc)}))}
 function paint(c){pick=c;const mv=VM.querySelector('model-viewer'),m=mv&&mv.model&&mv.model.materials[0];if(m){const p=m.pbrMetallicRoughness;p.setBaseColorFactor(c.hex);p.setMetallicFactor(0);p.setRoughnessFactor(.55)}
- const n=document.getElementById('vcoln');if(n)n.textContent=c.name+(c.stock?'':' · אזל זמנית');document.querySelectorAll('.vcols button').forEach(b=>b.classList.toggle('on',b.dataset.id===c.id))}
+ const n=document.getElementById('vcoln');if(n)n.textContent=c.name+(c.stock?'':' · אזל זמנית');document.querySelectorAll('.vcols button').forEach(b=>{const on=b.dataset.id===c.id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function setMode(m){mode=m;show(cur,pic,true)}
 function show(i,p=0,keep){const nm=!keep;if(nm){cur=(i+list.length)%list.length;mode='img'}pic=p;const it=list[cur],ps=pics(it);
  if(nm){history.state&&history.state.pv||history.pushState({pv:1},'')}
  const d3=mode==='3d'&&has3d(it);
- if(d3&&!COLS){fetch('colors.json').then(r=>r.json()).then(j=>{COLS=j;show(cur,pic,true)});return}
+ if(d3&&!COLS){fetch('colors.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[{id:'orange',name:'כתום',hex:'#ff7a1a',stock:true}]).then(j=>{COLS=j;show(cur,pic,true)});return}
  document.getElementById('mimg').setAttribute('aria-pressed',!d3);document.getElementById('m3d').setAttribute('aria-pressed',d3);
  document.getElementById('vmode').style.display=has3d(it)?'':'none';
  document.getElementById('gprev').style.display=document.getElementById('gnext').style.display=(!d3&&ps.length>1)?'':'none';
- if(d3){VM.innerHTML=`<model-viewer src="models/${g3(it)}.glb" camera-controls auto-rotate shadow-intensity="1" exposure="1.05" camera-orbit="30deg 70deg auto" interaction-prompt="none" alt="${esc(it.n)}"></model-viewer>`;
-  loadMV().then(()=>{const mv=VM.querySelector('model-viewer');mv&&mv.addEventListener('load',()=>paint(pick||COLS.find(c=>c.stock)||COLS[0]))})}
+ if(d3){VM.innerHTML=`<model-viewer src="models/${g3(it)}.glb" camera-controls auto-rotate shadow-intensity="1" exposure="1.05" camera-orbit="30deg 70deg auto" interaction-prompt="none" alt="${esc(it.n)} בתלת־ממד"></model-viewer><div class="mvload" id="mvload" role="status">טוען תלת־ממד…</div>`;
+  const ld=document.getElementById('mvload');
+  loadMV().then(()=>{const mv=VM.querySelector('model-viewer');if(!mv)return;mv.addEventListener('load',()=>{ld.hidden=true;paint(pick||COLS.find(c=>c.stock)||COLS[0])});mv.addEventListener('error',()=>{ld.textContent='לא הצלחנו לטעון את התלת־ממד. נסו שוב או חזרו לתמונות.'})}).catch(()=>{ld.textContent='לא הצלחנו לטעון את התלת־ממד. נסו שוב או חזרו לתמונות.'})}
  else{VM.innerHTML='<img id="vimg" alt="">';VI=document.getElementById('vimg');VI.src=`img/${ps[pic]}.webp`;VI.classList.toggle('soon',!live(it));VI.alt=it.n;VI.onclick=()=>{if(ps.length>1)show(cur,(pic+1)%ps.length,true)}}
  VB.style.setProperty('--c',it.cat.c);
- const colsHtml=d3&&COLS?`<div class="vcols">${COLS.map(c=>`<button type="button" data-id="${c.id}" class="${c.stock?'':'out'}" style="background:${c.hex}" aria-label="${esc(c.name)}"></button>`).join('')}</div><div class="vcoln" id="vcoln"></div><div class="vhint">גררו כדי לסובב · הצבעים להמחשה בלבד</div>`:'';
- VB.innerHTML=`<div class="row"><span class="name">${esc(it.cat.id==='lighters'?'לייטרס '+it.n:it.n)}</span><span class="price">${it.was?`<s>${it.was} ₪</s>`:''}${it.p} ₪</span></div>
+ const colsHtml=d3&&COLS?`<div class="vcols">${COLS.map(c=>`<button type="button" data-id="${c.id}" class="${c.stock?'':'out'}" style="background:${c.hex}" aria-pressed="false" aria-label="${esc(c.name+(c.stock?'':' · אזל זמנית'))}"></button>`).join('')}</div><div class="vcoln" id="vcoln"></div><div class="vhint">גררו כדי לסובב · הצבעים להמחשה בלבד</div>`:'';
+ VB.innerHTML=`<div class="row"><h2 class="name" id="vname">${esc(it.cat.id==='lighters'?'לייטרס '+it.n:it.n)}</h2><span class="price">${it.was?`<s>${it.was} ₪</s>`:''}${it.p} ₪</span></div>
  ${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}${it.cat.note?`<div class="sub">${esc(it.cat.note)}</div>`:''}
  ${colsHtml}
  ${!d3&&ps.length>1?`<div class="thumbs">${ps.map((s,k)=>`<button data-p="${k}" aria-current="${k===pic}" aria-label="תמונה ${k+1}"><img src="img/${s}.webp" alt=""></button>`).join('')}</div>`:''}
  ${dimsOf(it).length?`<button class="dimbtn" id="dimbtn" type="button">מידות מוצר ‹</button>`:''}
  <a class="cta" href="${wa(it.o||it.n,it.x)}" target="_blank" rel="noopener">בא לי כזה ‹</a>`;
- if(!V.classList.contains('open')){last=document.activeElement;V.classList.add('open');document.body.style.overflow='hidden';document.getElementById('vclose').focus()}
+ if(!V.classList.contains('open')){last=document.activeElement;V.classList.add('open');BG.forEach(e=>e.inert=true);document.body.style.overflow='hidden';document.getElementById('vclose').focus()}
  if(nm)V.scrollTop=0}
-function close(nf,fromPop){if(V.classList.contains('open')){V.classList.remove('open');VM.innerHTML='<img id="vimg" alt="">';document.body.style.overflow=''}
+function close(nf,fromPop){if(V.classList.contains('open')){V.classList.remove('open');BG.forEach(e=>e.inert=false);VM.innerHTML='<img id="vimg" alt="">';document.body.style.overflow=''}
  if(!fromPop&&history.state&&history.state.pv)history.back();if(!nf&&last)last.focus()}
 window.addEventListener('popstate',()=>{if(V.classList.contains('open'))close(true,true)});
 document.getElementById('main').addEventListener('click',e=>{const b=e.target.closest('button.pic');if(b)show(+b.dataset.i)});
 const DV=document.getElementById('dimv');
 function dimOpen(){const it=list[cur];document.getElementById('dtitle').textContent='מידות מוצר · '+it.n;
  document.getElementById('dimgs').innerHTML=dimsOf(it).map(d=>`<img src="img/dim/${d}.webp" alt="שרטוט מידות: ${esc(it.n)}">`).join('');
- DV.classList.add('open');document.getElementById('dclose').focus()}
-function dimClose(){DV.classList.remove('open');const b=document.getElementById('dimbtn');b&&b.focus()}
+ DV.classList.add('open');V.inert=true;document.getElementById('dclose').focus()}
+function dimClose(){DV.classList.remove('open');V.inert=false;const b=document.getElementById('dimbtn');b&&b.focus()}
 
 document.getElementById('dclose').onclick=dimClose;
 DV.addEventListener('click',e=>{if(e.target===DV)dimClose()});
@@ -288,8 +307,12 @@ document.getElementById('m3d').onclick=()=>setMode('3d');
 document.addEventListener('keydown',e=>{if(DV.classList.contains('open')){if(e.key==='Escape')dimClose();return}if(!V.classList.contains('open'))return;
  if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(cur+1);else if(e.key==='ArrowRight')show(cur-1)});
 window.addEventListener('hashchange',route);route();
-let sx=null;V.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-V.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d>0?1:-1));sx=null});
+// swipe: never while rotating the 3D model; on a photo with a gallery it changes the photo, elsewhere the product
+let sx=null,sy=0,st=null;V.addEventListener('touchstart',e=>{st=e.target;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+V.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy,t=st;sx=null;
+ if(Math.abs(dx)<=50||Math.abs(dx)<Math.abs(dy)||!t||t.closest('model-viewer,.vcols,.thumbs'))return;
+ const ps=pics(list[cur]);if(mode!=='3d'&&ps.length>1&&t.closest('.vmedia')){show(cur,(pic+(dx>0?1:-1)+ps.length)%ps.length,true);return}
+ show(cur+(dx>0?1:-1))});
 }
 </script>
 </body>
