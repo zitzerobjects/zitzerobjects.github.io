@@ -46,7 +46,7 @@ a{color:inherit}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:clamp(10px,1.6vw,18px)}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
-.card button.pic{all:unset;cursor:zoom-in;display:block;aspect-ratio:4/5;background:var(--shade);position:relative}
+.card button.pic{all:unset;cursor:zoom-in;display:block;aspect-ratio:4/5;background:var(--shade);position:relative;overflow:hidden}
 .card button.pic:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 .card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
 .card 
@@ -102,11 +102,13 @@ body[data-view=cat] .hero h1{font-size:clamp(22px,3vw,28px)}body[data-view=cat] 
 body[data-view=cat] .hero img{width:64px}
 .more{margin:clamp(32px,5vw,56px) 0}.more h3{margin:0 0 12px;font-size:20px}
 .more div{display:flex;flex-wrap:wrap;gap:8px}.more a{text-decoration:none;font-weight:500;padding:10px 16px;border-radius:999px;background:var(--c);color:#0b0a0a;min-height:44px;display:flex;align-items:center}
+.soon img,#vimg.soon{filter:blur(16px);transform:scale(1.08)}
+.card:hover .pic.soon img{transform:scale(1.08)}
+.view figure{overflow:hidden}
 .preview{background:var(--red);color:#fff;text-align:center;font-size:14px;padding:6px}
 </style>
 </head>
 <body>
-<div class="preview" id="pv" hidden>קטלוג מלא: מוצרים עם תווית "בקרוב" עוד לא פורסמו באינסטגרם</div>
 <header class="hero"><div class="wrap"><a href="#" aria-label="דף הבית" style="display:contents">
   <img src="img/logotype.webp" alt="זיצר אובג׳קטס"></a>
   <div><h1>אובג׳קטס עם אופי.</h1><p>בחרו קטגוריה, וקפצו ישר למוצרים.</p></div>
@@ -164,12 +166,11 @@ const today=new Date().toISOString().slice(0,10);
 const live=it=>!it.from||it.from<=today;
 const list=[];
 CATS.forEach(c=>{c.shown=c.items.filter(it=>preview||live(it));c.shown.forEach(it=>{it.cat=c;it.i=list.length;list.push(it)})});
-if(preview)document.getElementById('pv').hidden=false;
 const shown=CATS.filter(c=>c.shown.length);
 const CUSTOM=`<section class="custom"><div><h2>יש לכם רעיון אחר?</h2><p>מוצר בהתאמה אישית, בצבעים ובגודל שלכם.</p></div>
  <a href="https://api.whatsapp.com/send?phone=${PHONE}&text=${encodeURIComponent('היי זיצר! יש לי רעיון למוצר בהתאמה אישית.\nמה הייתי רוצה להכין: ______\nצבעים: ______\nכמות: ______\nפרטים נוספים: ______\nאשמח לשמוע אם אפשר ומה העלות.')}" target="_blank" rel="noopener">בואו נכין משהו משלכם ‹</a></section>`;
 const card=it=>`<article class="card" style="--c:${it.cat.c}">
- <button class="pic" data-i="${it.i}" aria-label="תמונה מלאה: ${esc(it.n)}"><img loading="lazy" src="img/${it.img}.webp" alt="${esc(it.n)}">${!live(it)?`<span class="badge">בקרוב · ${it.from.slice(8)}.${it.from.slice(5,7)}</span>`:''}</button>
+ <button class="pic${!live(it)?' soon':''}" data-i="${it.i}" aria-label="תמונה מלאה: ${esc(it.n)}"><img loading="lazy" src="img/${it.img}.webp" alt="${esc(it.n)}">${!live(it)?`<span class="badge">בקרוב</span>`:''}</button>
  <div class="meta"><div class="row"><span class="name">${esc(it.n)}</span><span class="price">${it.was?`<s>${it.was} ₪</s>`:''}${it.p} ₪</span></div>
  ${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}
  <a class="cta" href="${wa(it.o||it.n,it.x)}" target="_blank" rel="noopener">בא לי כזה ‹</a></div></article>`;
@@ -196,7 +197,7 @@ var V=document.getElementById('view'),VI=document.getElementById('vimg'),VB=docu
 let cur=-1,pic=0,last=null;
 const pics=it=>[it.img,...(it.more||[])];
 function show(i,p=0){cur=(i+list.length)%list.length;pic=p;const it=list[cur],ps=pics(it);
- VI.src=`img/${ps[pic]}.webp`;VI.alt=it.n;
+ VI.src=`img/${ps[pic]}.webp`;VI.classList.toggle('soon',!live(it));VI.alt=it.n;
  VB.style.setProperty('--c',it.cat.c);
  VB.innerHTML=`<div class="row"><span class="name">${esc(it.cat.id==='lighters'?'לייטרס '+it.n:it.n)}</span><span class="price">${it.was?`<s>${it.was} ₪</s>`:''}${it.p} ₪</span></div>
  ${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}${it.cat.note?`<div class="sub">${esc(it.cat.note)}</div>`:''}
