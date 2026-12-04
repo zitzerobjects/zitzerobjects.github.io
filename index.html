@@ -213,7 +213,7 @@ const CATS=[
  {id:'phone',cover:'phone-heart',name:'פון הולדרס',c:'var(--pink)',ic:1,items:[
   {n:'פון הולדר לב',p:25,img:'phone-heart',more:['phone-heart-life']},{n:'פון הולדר מונסטרה',p:25,img:'phone-monstera'}]},
  {id:'keychains',cover:'keychains-clean',name:'קיצ׳יינז',c:'var(--mint)',ic:1,addons:['טלפון מאחור +5 ₪','אימוג׳י / סמל +5 ₪'],items:[
-  {n:'מחזיק מפתחות עם שם',p:20,img:'keychains-clean',more:['keychains-colors','keychains-bag'],o:'קיצ׳יין עם שם',x:'שם: ______\nטלפון מאחור (+5 ₪): כן / לא\nאימוג׳י / סמל (+5 ₪): ______'}]},
+  {n:'מחזיק מפתחות עם שם',p:20,img:'keychains-clean',build:'keychains.html',more:['keychains-colors','keychains-bag'],o:'קיצ׳יין עם שם',x:'שם: ______\nטלפון מאחור (+5 ₪): כן / לא\nאימוג׳י / סמל (+5 ₪): ______'}]},
  {id:'signs',ic:1,cover:'sign-trio',name:'שלטונים',c:'var(--pink)',items:[
   {n:'שלטון דואו',p:40,img:'sign-duo',more:['sign-duo-life']},{n:'שלטון דואו סטיקי',p:40,img:'sign-sticky',more:['sign-sticky-life']},{n:'שלטון טריו',p:40,img:'sign-trio'}]},
  {id:'home-objects',ic:1,cover:'mountain',name:'אובג׳קטס לבית',c:'var(--peach)',items:[
@@ -237,7 +237,7 @@ const card=it=>`<article class="card" style="--c:${it.cat.c}">
  <button class="pic${!live(it)?' soon':''}" data-i="${it.i}" aria-label="תמונה מלאה: ${esc(it.n)}"><img loading="lazy" src="img/${it.img}.webp" alt="${esc(it.n)}">${!live(it)?`<span class="badge">בקרוב</span>`:''}${it.more&&live(it)?`<span class="gal" aria-hidden="true">${'<i></i>'.repeat(it.more.length+1)}</span>`:''}</button>
  <div class="meta"><div class="row"><span class="name">${esc(it.n)}</span><span class="price">${it.was?`<s>${it.was} ₪</s>`:''}${it.p} ₪</span></div>
  ${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}
- <a class="cta" href="${wa(it.o||it.n,it.x)}" target="_blank" rel="noopener">בא לי כזה ‹</a></div></article>`;
+ <a class="cta" href="${it.build||wa(it.o||it.n,it.x)}"${it.build?'':' target="_blank" rel="noopener"'}>${it.build?'בונים קיצ׳יין ‹':'בא לי כזה ‹'}</a></div></article>`;
 const fromPrice=c=>Math.min(...c.shown.map(i=>i.p));
 function home(){
  document.getElementById('chips').innerHTML=shown.map(c=>`<a href="#${c.id}" style="--c:${c.c}">${esc(c.name)}</a>`).join('');
@@ -283,7 +283,7 @@ function show(i,p=0,keep){const nm=!keep;if(nm){cur=(i+list.length)%list.length;
  ${colsHtml}
  ${!d3&&ps.length>1?`<div class="thumbs">${ps.map((s,k)=>`<button data-p="${k}" aria-current="${k===pic}" aria-label="תמונה ${k+1}"><img src="img/${s}.webp" alt=""></button>`).join('')}</div>`:''}
  ${dimsOf(it).length?`<button class="dimbtn" id="dimbtn" type="button">מידות מוצר ‹</button>`:''}
- <a class="cta" href="${wa(it.o||it.n,it.x)}" target="_blank" rel="noopener">בא לי כזה ‹</a>`;
+ <a class="cta" href="${it.build||wa(it.o||it.n,it.x)}"${it.build?'':' target="_blank" rel="noopener"'}>${it.build?'בונים קיצ׳יין ‹':'בא לי כזה ‹'}</a>`;
  if(!V.classList.contains('open')){last=document.activeElement;V.classList.add('open');BG.forEach(e=>e.inert=true);document.body.style.overflow='hidden';document.getElementById('vclose').focus()}
  if(nm)V.scrollTop=0}
 function close(nf,fromPop){if(V.classList.contains('open')){V.classList.remove('open');BG.forEach(e=>e.inert=false);VM.innerHTML='<img id="vimg" alt="">';document.body.style.overflow=''}
