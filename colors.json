@@ -1,11 +1,140 @@
 [
- {"id":"orange","name":"כתום","hex":"#ff7a1a","stock":true},
- {"id":"lime","name":"ליים","hex":"#effb8d","stock":true},
- {"id":"lilac","name":"לילך","hex":"#ac9afc","stock":true},
- {"id":"mint","name":"מנטה","hex":"#60eda8","stock":true},
- {"id":"pink","name":"ורוד","hex":"#fe9fbe","stock":true},
- {"id":"peach","name":"אפרסק","hex":"#ffbaa2","stock":true},
- {"id":"red","name":"אדום","hex":"#ff2e2d","stock":true},
- {"id":"white","name":"לבן","hex":"#f4f1ea","stock":true},
- {"id":"black","name":"שחור","hex":"#2a2a2a","stock":true}
+ {
+  "id": "white-cool",
+  "name": "לבן קר",
+  "hex": "#f3f7fa",
+  "stock": true
+ },
+ {
+  "id": "white-warm",
+  "name": "לבן חם",
+  "hex": "#f6f1e7",
+  "stock": true
+ },
+ {
+  "id": "sky",
+  "name": "תכלת",
+  "hex": "#6eb4e8",
+  "stock": true
+ },
+ {
+  "id": "blue",
+  "name": "כחול",
+  "hex": "#2f6fd6",
+  "stock": true
+ },
+ {
+  "id": "turquoise",
+  "name": "טורקיז",
+  "hex": "#2bb8a8",
+  "stock": true
+ },
+ {
+  "id": "light-green",
+  "name": "ירוק בהיר",
+  "hex": "#7bc47f",
+  "stock": true
+ },
+ {
+  "id": "army",
+  "name": "ירוק צבאי",
+  "hex": "#5c6b4a",
+  "stock": true
+ },
+ {
+  "id": "pink",
+  "name": "ורוד",
+  "hex": "#e88fb4",
+  "stock": true
+ },
+ {
+  "id": "purple",
+  "name": "סגול",
+  "hex": "#8b5cc9",
+  "stock": true
+ },
+ {
+  "id": "dark-purple",
+  "name": "סגול כהה",
+  "hex": "#2e2a8c",
+  "stock": true
+ },
+ {
+  "id": "light-red",
+  "name": "אדום בהיר",
+  "hex": "#d83a3a",
+  "stock": true
+ },
+ {
+  "id": "burgundy",
+  "name": "בורדו",
+  "hex": "#7a1e2b",
+  "stock": true
+ },
+ {
+  "id": "cream",
+  "name": "צהוב קרם",
+  "hex": "#f1e6a6",
+  "stock": true
+ },
+ {
+  "id": "neon",
+  "name": "צהוב-ירוק זרחני",
+  "hex": "#d4f03c",
+  "stock": true
+ },
+ {
+  "id": "brown-dark",
+  "name": "חום כהה",
+  "hex": "#4b3426",
+  "stock": true
+ },
+ {
+  "id": "brown",
+  "name": "חום",
+  "hex": "#8a5a3b",
+  "stock": true
+ },
+ {
+  "id": "brown-light",
+  "name": "חום בהיר",
+  "hex": "#c4a27a",
+  "stock": true
+ },
+ {
+  "id": "peach",
+  "name": "אפרסק",
+  "hex": "#f2b79b",
+  "stock": true
+ },
+ {
+  "id": "grey",
+  "name": "אפור בהיר",
+  "hex": "#a9adb1",
+  "stock": true
+ },
+ {
+  "id": "black",
+  "name": "שחור",
+  "hex": "#1a1a1a",
+  "stock": true
+ },
+ {
+  "id": "orange",
+  "name": "כתום",
+  "hex": "#f28c28",
+  "stock": true
+ },
+ {
+  "id": "yellow",
+  "name": "צהוב",
+  "hex": "#f6d743",
+  "stock": true
+ },
+ {
+  "id": "green",
+  "name": "ירוק",
+  "hex": "#2e9b4a",
+  "stock": true
+ }
 ]
