@@ -614,7 +614,7 @@ $('nm').oninput=up;$('ph').onclick=()=>{st.ph=st.ph?0:1;if(!st.ph)st.bk='';$('bk
 const _up=up;up=function(){_up();ig.querySelectorAll('.ib').forEach(b=>{const id=b.querySelector('use').getAttribute('href').slice(1);b.classList.toggle('on',id==st.i)})};
 
 const NS='http://www.w3.org/2000/svg';
-function render(n,hasI){const rot=$('rot');const s=document.createElementNS(NS,'svg');const ff='kc'+st.f+',Rubik,sans-serif';const body=COL[st.c],tx=COL[st.t];const FS=56,P=20,IS=60;
+function render(n,hasI){const rot=$('rot');const s=document.createElementNS(NS,'svg');const ff='kc'+st.f+',Rubik,sans-serif';const body=COL[st.c],tx=COL[st.t];const FS=76,P=5,IS=84;
 rot.innerHTML='';rot.appendChild(s);s.innerHTML='';const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);s.appendChild(e);return e};
 const g=mk('g',{});const gb=document.createElementNS(NS,'g');const gf=document.createElementNS(NS,'g');g.appendChild(gb);g.appendChild(gf);
 const text=(par,fill,stroke)=>{const e=document.createElementNS(NS,'text');e.setAttribute('font-family',ff);e.setAttribute('font-size',FS);e.setAttribute('direction','rtl');e.setAttribute('unicode-bidi','plaintext');e.setAttribute('x',0);e.setAttribute('y',0);e.setAttribute('fill',fill);if(!stroke){e.setAttribute('stroke',tx);e.setAttribute('stroke-width',3);e.setAttribute('stroke-linejoin','round')}if(stroke){e.setAttribute('stroke',body);e.setAttribute('stroke-width',P*2);e.setAttribute('stroke-linejoin','round');e.setAttribute('stroke-linecap','round')}e.textContent=n;par.appendChild(e);return e};
@@ -625,7 +625,7 @@ const items=[];
 let cx=0;
 if(hasI){items.push(['i',cx]);cx+=IS+14}
 items.push(['t',cx]);cx+=wText;
-const holeX=cx+P+30,holeY=-FS*0.3;
+const holeX=cx+P+26,holeY=-FS*0.3;
 const cy=-FS*0.3;
 items.forEach(([k,xx])=>{
  if(k==='t'){const a=text(gb,body,1);a.setAttribute('transform','translate('+(xx-bb.x)+',0)');const b=text(gf,tx,0);b.setAttribute('transform','translate('+(xx-bb.x)+',0)')}
@@ -633,8 +633,8 @@ items.forEach(([k,xx])=>{
  const mkI=(par,fill,stroke)=>{const sv=document.createElementNS(NS,'svg');sv.setAttribute('x',xx);sv.setAttribute('y',cy-IS/2);sv.setAttribute('width',IS);sv.setAttribute('height',IS);sv.setAttribute('viewBox',vb.join(' '));sv.setAttribute('overflow','visible');const u=document.createElementNS(NS,'use');u.setAttribute('href','#'+st.i);u.setAttribute('fill',fill);if(stroke){u.setAttribute('stroke',body);u.setAttribute('stroke-width',2*P/sc);u.setAttribute('stroke-linejoin','round')}sv.appendChild(u);par.appendChild(sv)};
  mkI(gb,body,1);mkI(gf,tx,0)}
 });
-const c1=document.createElementNS(NS,'circle');c1.setAttribute('cx',holeX);c1.setAttribute('cy',cy);c1.setAttribute('r',38);c1.setAttribute('fill',body);gb.appendChild(c1);
-const rail=document.createElementNS(NS,'rect');rail.setAttribute('x',cx-6);rail.setAttribute('y',cy-24);rail.setAttribute('width',holeX-cx+8);rail.setAttribute('height',48);rail.setAttribute('fill',body);gb.appendChild(rail);
+const c1=document.createElementNS(NS,'circle');c1.setAttribute('cx',holeX);c1.setAttribute('cy',cy);c1.setAttribute("r",30);c1.setAttribute('fill',body);gb.appendChild(c1);
+const rail=document.createElementNS(NS,'rect');rail.setAttribute('x',cx-6);rail.setAttribute("y",cy-15);rail.setAttribute('width',holeX-cx+8);rail.setAttribute("height",30);rail.setAttribute('fill',body);gb.appendChild(rail);
 const h=document.createElementNS(NS,'circle');h.setAttribute('cx',holeX);h.setAttribute('cy',cy);h.setAttribute('r',11);h.setAttribute('fill','#fff');gf.appendChild(h);
 const bx=g.getBBox();s.setAttribute('viewBox',(bx.x-4)+' '+(bx.y-4)+' '+(bx.width+8)+' '+(bx.height+8));rot.innerHTML='';const D=14;for(let i=D;i>=1;i--){const c=s.cloneNode(true);c.setAttribute('class','ly');c.style.transform='translateZ(-'+i*1.6+'px)';c.style.filter='brightness('+(0.55+0.03*(D-i))+')';rot.appendChild(c)}rot.appendChild(s)}
 const stg=$('stage'),rt=$('rot');stg.addEventListener('pointermove',e=>{const r=stg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;rt.style.transform='rotateY('+(x*40)+'deg) rotateX('+(-y*24)+'deg)'});stg.addEventListener('pointerleave',()=>{rt.style.transform='rotateY(-16deg) rotateX(8deg)'});rt.style.transform='rotateY(-16deg) rotateX(8deg)';
