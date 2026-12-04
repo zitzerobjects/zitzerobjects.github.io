@@ -40,6 +40,7 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%}
+img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select:none}model-viewer{-webkit-touch-callout:none;user-select:none}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 /* hero */
@@ -386,6 +387,8 @@ document.getElementById('vnext').onclick=()=>show(cur+1);
 let mx=null;m.addEventListener('mousedown',e=>{mx=e.clientX});m.addEventListener('mouseup',e=>{if(mx===null)return;const dx=e.clientX-mx;mx=null;const it=list[cur],ps=pics(it);if(mode!=='img'||ps.length<2||Math.abs(dx)<50)return;show(cur,(pic+(dx>0?1:-1)+ps.length)%ps.length,true)})})();
 document.getElementById('mimg').onclick=()=>setMode('img');
 document.getElementById('m3d').onclick=()=>setMode('3d');
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('img,model-viewer,.vmedia,.pic'))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
 document.addEventListener('keydown',e=>{if(DV.classList.contains('open')){if(e.key==='Escape')dimClose();return}if(!V.classList.contains('open'))return;
  if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(cur+1);else if(e.key==='ArrowRight')show(cur-1)});
 window.addEventListener('hashchange',route);route();
