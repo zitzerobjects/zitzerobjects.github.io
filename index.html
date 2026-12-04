@@ -153,7 +153,7 @@ body[data-view=cat] .hero img{width:64px}
 .vmode svg{width:22px;height:22px}
 .view .bar{background:#fff;color:var(--ink);padding:14px max(4vw,16px) 40px;display:grid;gap:12px;max-width:640px;width:100%;margin:0 auto}
 .view .bar .cta{max-width:none}
-.vcols{display:flex;gap:10px;flex-wrap:wrap}.vcols button{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #bbb;cursor:pointer;padding:0;position:relative}
+.vpart{font-size:14px;font-weight:500;margin:12px 0 6px}.vcols{display:flex;gap:10px;flex-wrap:wrap}.vcols button{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #bbb;cursor:pointer;padding:0;position:relative}
 .vcols button.on{box-shadow:0 0 0 3px var(--ink)}.vcols button.out{opacity:.35}.vcols button.out::after{content:"";position:absolute;inset:50% 4px auto;border-top:2px solid var(--ink);transform:rotate(-45deg)}
 .vcoln{font-size:15px;min-height:22px}.vhint{font-size:13px;opacity:.65}
 .thumbs{padding-top:2px}
@@ -189,7 +189,7 @@ footer nav a{color:var(--ink);text-underline-offset:3px;display:inline-block;pad
 <script>
 {
 const PHONE='972507442704';
-const wa=(item,extra)=>`https://api.whatsapp.com/send?phone=${PHONE}&text=`+encodeURIComponent(`היי זיצר! ראיתי את הקטלוג ובא לי להזמין ${item}.\nצבע: ______\n${extra?extra+'\n':''}כמות: ______\nתודה!`);
+const wa=(item,extra)=>`https://api.whatsapp.com/send?phone=${PHONE}&text=`+encodeURIComponent(`היי זיצר! ראיתי את הקטלוג ובא לי להזמין ${item}.\n${extra&&extra.includes('צבע')?'':'צבע: ______\n'}${extra?extra+'\n':''}כמות: ______\nתודה!`);
 const LIT='תוספת שם (+5 ₪): כן / לא\nלולאת מחזיק מפתחות (+5 ₪): כן / לא';
 // מקור: לשונית "מחירון מוצרים" · תמונות: 06 - קטלוג מוצרים
 const CATS=[
@@ -201,7 +201,7 @@ const CATS=[
   {n:'ספיישל קוי',p:25,img:'special-koi',o:'לייטר ספיישל קוי',x:LIT,from:'2026-12-25'},
   {n:'ספיישל אנובי',p:25,img:'special-anubi',o:'לייטר ספיישל אנובי',x:LIT,from:'2026-12-25'}]},
  {id:'monstera',cover:'set-monstera',name:'מונסטרה קלאב',c:'var(--lime)',ic:1,items:[
-  {n:'מקום למפיות',p:40,img:'napkins',more:['napkins-life']},{n:'מקום לכוס',p:50,img:'cup-life',more:['cup-studio'],dim:['cup'],glb:'cup'},{n:'מקום לדברים',p:45,img:'things',more:['things-life','things-studio'],dim:['things']},
+  {n:'מקום למפיות',p:40,img:'napkins',more:['napkins-life']},{n:'מקום לכוס',p:50,img:'cup-life',more:['cup-studio'],dim:['cup'],glb:'cup',parts:['מעמד','תחתיות'],x:'צבע המעמד: ______\nצבע התחתיות: ______'},{n:'מקום לדברים',p:45,img:'things',more:['things-life','things-studio'],dim:['things']},
   {n:'סט מונסטרה קלאב',p:120,was:135,img:'set-monstera',sub:'מקום למפיות + מקום לכוס + מקום לדברים'}]},
  {id:'home',cover:'hs-classic',name:'הום סטיישן',c:'var(--lilac)',ic:1,items:[
   {n:'הום סטיישן קלאסיק',p:65,img:'hs-classic',o:'הום סטיישן קלאסיק'},{n:'הום סטיישן מיני',p:45,img:'hs-mini',o:'הום סטיישן מיני'},
@@ -258,13 +258,13 @@ function route(){if(V.classList.contains('open'))close(true);
 // viewer (full product page)
 const BG=[...document.querySelectorAll('body > header, body > nav, body > main, body > footer')];
 var V=document.getElementById('view'),VI=document.getElementById('vimg'),VB=document.getElementById('vbar'),VM=document.getElementById('vmedia');
-let cur=-1,pic=0,last=null,mode='img',COLS=null,mvP=null,pick=null;
+let cur=-1,pic=0,last=null,mode='img',COLS=null,mvP=null,pick=null,pick2=null;
 const pics=it=>live(it)?[it.img,...(it.more||[])]:[it.img];
 const g3=it=>it.glb||it.img;
 const has3d=it=>live(it)&&GLB.has(g3(it));
 function loadMV(){return mvP||(mvP=new Promise((r,j)=>{const sc=document.createElement('script');sc.src='js/model-viewer.min.js';sc.onload=r;sc.onerror=j;document.head.appendChild(sc)}))}
-function paint(c){pick=c;const mv=VM.querySelector('model-viewer'),m=mv&&mv.model&&mv.model.materials[0];if(m){const p=m.pbrMetallicRoughness;p.setBaseColorFactor(c.hex);p.setMetallicFactor(0);p.setRoughnessFactor(.55)}
- const n=document.getElementById('vcoln');if(n)n.textContent=c.name+(c.stock?'':' · אזל זמנית');document.querySelectorAll('.vcols button').forEach(b=>{const on=b.dataset.id===c.id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function paint(c,k=0){if(k)pick2=c;else pick=c;const mv=VM.querySelector('model-viewer'),ms=mv&&mv.model&&mv.model.materials,m=ms&&(ms[k]||(k?null:ms[0]));if(m){const p=m.pbrMetallicRoughness;p.setBaseColorFactor(c.hex);p.setMetallicFactor(0);p.setRoughnessFactor(.55)}
+ const n=document.getElementById('vcoln'+k);if(n)n.textContent=c.name+(c.stock?'':' · אזל זמנית');document.querySelectorAll('.vcols[data-k="'+k+'"] button').forEach(b=>{const on=b.dataset.id===c.id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const it=list[cur];if(it&&it.parts&&pick&&pick2){const cta=VB.querySelector('.cta');if(cta)cta.href=wa(it.o||it.n,'צבע '+it.parts[0]+': '+pick.name+'\nצבע '+it.parts[1]+': '+pick2.name)}}
 function setMode(m){mode=m;show(cur,pic,true)}
 function show(i,p=0,keep){const nm=!keep;if(nm){cur=(i+list.length)%list.length;mode='img'}pic=p;const it=list[cur],ps=pics(it);
  if(nm){history.state&&history.state.pv||history.pushState({pv:1},'')}
@@ -274,10 +274,10 @@ function show(i,p=0,keep){const nm=!keep;if(nm){cur=(i+list.length)%list.length;
  document.getElementById('vmode').style.display=has3d(it)?'':'none';
   if(d3){VM.innerHTML=`<model-viewer src="models/${g3(it)}.glb" camera-controls auto-rotate shadow-intensity="1" exposure="1.05" camera-orbit="30deg 70deg auto" interaction-prompt="none" alt="${esc(it.n)} בתלת־ממד"></model-viewer><div class="mvload" id="mvload" role="status">טוען תלת־ממד…</div>`;
   const ld=document.getElementById('mvload');
-  loadMV().then(()=>{const mv=VM.querySelector('model-viewer');if(!mv)return;mv.addEventListener('load',()=>{ld.hidden=true;paint(pick||COLS.find(c=>c.stock)||COLS[0])});mv.addEventListener('error',()=>{ld.textContent='לא הצלחנו לטעון את התלת־ממד. נסו שוב או חזרו לתמונות.'})}).catch(()=>{ld.textContent='לא הצלחנו לטעון את התלת־ממד. נסו שוב או חזרו לתמונות.'})}
+  loadMV().then(()=>{const mv=VM.querySelector('model-viewer');if(!mv)return;mv.addEventListener('load',()=>{ld.hidden=true;const d0=COLS.find(c=>c.stock)||COLS[0];paint(pick||d0);if(it.parts)paint(pick2||COLS.filter(c=>c.stock)[1]||d0,1)});mv.addEventListener('error',()=>{ld.textContent='לא הצלחנו לטעון את התלת־ממד. נסו שוב או חזרו לתמונות.'})}).catch(()=>{ld.textContent='לא הצלחנו לטעון את התלת־ממד. נסו שוב או חזרו לתמונות.'})}
  else{VM.innerHTML='<img id="vimg" alt="">';VI=document.getElementById('vimg');VI.src=`img/${ps[pic]}.webp`;VI.classList.toggle('soon',!live(it));VI.alt=it.n;}
  VB.style.setProperty('--c',it.cat.c);
- const colsHtml=d3&&COLS?`<div class="vcols">${COLS.map(c=>`<button type="button" data-id="${c.id}" class="${c.stock?'':'out'}" style="background:${c.hex}" aria-pressed="false" aria-label="${esc(c.name+(c.stock?'':' · אזל זמנית'))}"></button>`).join('')}</div><div class="vcoln" id="vcoln"></div><div class="vhint">גררו כדי לסובב · הצבעים להמחשה בלבד</div>`:'';
+ const colsHtml=d3&&COLS?`${(it.parts||[null]).map((pn,k)=>`${pn?`<div class="vpart">${esc(pn)}</div>`:''}<div class="vcols" data-k="${k}">${COLS.map(c=>`<button type="button" data-id="${c.id}" class="${c.stock?'':'out'}" style="background:${c.hex}" aria-pressed="false" aria-label="${esc((pn?pn+': ':'')+c.name+(c.stock?'':' · אזל זמנית'))}"></button>`).join('')}</div><div class="vcoln" id="vcoln${k}"></div>`).join('')}<div class="vhint">גררו כדי לסובב · הצבעים להמחשה בלבד</div>`:'';
  VB.innerHTML=`<div class="row"><h2 class="name" id="vname">${esc(it.cat.id==='lighters'?'לייטרס '+it.n:it.n)}</h2><span class="price">${it.was?`<s>${it.was} ₪</s>`:''}${it.p} ₪</span></div>
  ${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}${it.cat.note?`<div class="sub">${esc(it.cat.note)}</div>`:''}
  ${colsHtml}
@@ -298,7 +298,7 @@ function dimClose(){DV.classList.remove('open');V.inert=false;const b=document.g
 
 document.getElementById('dclose').onclick=dimClose;
 DV.addEventListener('click',e=>{if(e.target===DV)dimClose()});
-VB.addEventListener('click',e=>{if(e.target.closest('#dimbtn')){dimOpen();return}const t=e.target.closest('[data-p]');if(t){show(cur,+t.dataset.p,true);return}const c=e.target.closest('.vcols button');if(c)paint(COLS.find(x=>x.id===c.dataset.id))});
+VB.addEventListener('click',e=>{if(e.target.closest('#dimbtn')){dimOpen();return}const t=e.target.closest('[data-p]');if(t){show(cur,+t.dataset.p,true);return}const c=e.target.closest('.vcols button');if(c)paint(COLS.find(x=>x.id===c.dataset.id),+c.parentNode.dataset.k||0)});
 document.getElementById('vclose').onclick=()=>close();
 document.getElementById('vprev').onclick=()=>show(cur-1);
 document.getElementById('vnext').onclick=()=>show(cur+1);
