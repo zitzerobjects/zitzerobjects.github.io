@@ -167,12 +167,6 @@ body[data-view=cat] .hero img{width:64px}
 footer nav{display:flex;flex-wrap:wrap;gap:4px 14px}
 footer nav a{color:var(--ink);text-underline-offset:3px;display:inline-block;padding:6px 0}
 
-.reel{overflow:hidden;margin:6px 0 22px;border-radius:20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.reel-t{display:flex;gap:12px;width:max-content;animation:reel 70s linear infinite;direction:ltr}
-.reel:hover .reel-t{animation-play-state:paused}
-.reel-t img{height:230px;width:auto;border-radius:16px;display:block;flex:none}
-@keyframes reel{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.reel-t{animation:none}.reel{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -250,12 +244,11 @@ function home(){
  document.getElementById('main').innerHTML=`<div class="fams">${shown.map(c=>`<a class="fam" href="#${c.id}" style="--c:${c.c}">
   <span class="fam-img"><img loading="lazy" src="img/${c.cover}.webp" alt=""></span><span class="fam-l"><i><img loading="lazy" src="img/${c.ic?'ic/'+c.id:c.cover}.webp" alt=""></i><span><b>${esc(c.name)}</b><small>מ־${fromPrice(c)} ₪</small></span></span></a>`).join('')}</div>`+CUSTOM;
  document.title='זיצר אובג׳קטס | קטלוג';document.body.dataset.view='home';}
-const REEL=c=>c.id==='keychains'?`<div class="reel" aria-label="דוגמאות לקיצ׳יינז בהתאמה אישית"><div class="reel-t">${[...['keychains-clean', 'keychains-colors', 'keychains-bag', 'kc-0', 'kc-1', 'kc-2', 'kc-3', 'kc-4', 'kc-5', 'kc-6', 'kc-11', 'kc-12', 'kc-15'],...['keychains-clean', 'keychains-colors', 'keychains-bag', 'kc-0', 'kc-1', 'kc-2', 'kc-3', 'kc-4', 'kc-5', 'kc-6', 'kc-11', 'kc-12', 'kc-15']].map(k=>`<img loading="lazy" src="img/${k}.webp" alt="">`).join('')}</div></div>`:'';
 function cat(c){
  document.getElementById('chips').innerHTML=`<a href="#" class="back">כל המוצרים ›</a>`+shown.map(x=>`<a href="#${x.id}" style="--c:${x.c}"${x===c?' aria-current="page"':''}>${esc(x.name)}</a>`).join('');
  document.getElementById('main').innerHTML=`<section class="cat" style="--c:${c.c}">
  <div class="cat-head">${c.ic?`<i class="cat-ic"><img src="img/ic/${c.id}.webp" alt=""></i>`:''}<h2>${esc(c.name)}</h2>${c.note?`<span class="note">${esc(c.note)}</span>`:''}</div>
- ${REEL(c)}<div class="grid">${c.shown.map(card).join('')}</div>
+ <div class="grid">${c.shown.map(card).join('')}</div>
  ${c.addons?`<div class="addons">${c.addons.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`:''}</section>`+(c.id==='home-objects'?CUSTOM:'');
  document.title=c.name+' | זיצר אובג׳קטס';document.body.dataset.view='cat';}
 function route(){if(V.classList.contains('open'))close(true);
