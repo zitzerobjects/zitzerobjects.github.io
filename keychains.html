@@ -35,9 +35,9 @@ input[type=text]{font:inherit;font-size:20px;padding:10px 14px;border:1.5px soli
 .pv{display:flex;flex-direction:column;align-items:center;gap:8px}
 .kc{min-width:150px;max-width:230px;height:74px;border-radius:37px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 26px 0 18px;color:#fff;background:#1D9E75;position:relative;transition:background .2s}
 .kc:before{content:"";position:absolute;inset-inline-start:11px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
-.kc .nm{font-size:30px;line-height:1.1;white-space:nowrap;overflow:hidden;max-width:150px;text-overflow:clip}
+
 .kc svg{width:34px;height:34px;fill:currentColor;flex:none}
-.price{font-size:22px;font-weight:500}.pn{font-size:13px;color:var(--mut)}
+symbol{overflow:visible}.kcs{width:100%;max-width:240px;height:auto;overflow:visible}.price{font-size:22px;font-weight:500}.pn{font-size:13px;color:var(--mut)}
 .fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .fc{border:1.5px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;font-size:28px;cursor:pointer;background:#fff;color:var(--ink);min-height:74px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
 .fc.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
@@ -578,10 +578,10 @@ input[type=text]{font:inherit;font-size:20px;padding:10px 14px;border:1.5px soli
 <div class="stick">
 <div class="ctl">
 <input type="text" id="nm" value="נועה" maxlength="14" aria-label="השם על הקיצ׳יין" autocomplete="off">
-<div class="row" id="cs" aria-label="צבע"></div>
+<div class="row"><span class="pn">רקע</span><span class="row" id="cs"></span></div><div class="row"><span class="pn">כתב</span><span class="row" id="ct"></span></div>
 <div class="row"><button class="tg" id="ph" type="button">טלפון מאחור (+5 ₪)</button><button class="tg" id="ic0" type="button">בלי אייקון</button></div>
 </div>
-<div class="pv"><div class="kc" id="kc"><span class="nm" id="pn">נועה</span><svg id="pi" style="display:none"><use id="pu" href="" width="100%" height="100%"/></svg></div><div class="price" id="pp">20 ₪</div><div class="pn" id="pd">שם בלבד</div></div>
+<div class="pv"><svg id="kcs" class="kcs" aria-label="תצוגה מקדימה"></svg><div class="price" id="pp">20 ₪</div><div class="pn" id="pd">שם בלבד</div></div>
 </div>
 <h2>פונט</h2><p class="sub" style="margin-top:-6px">כל הפונטים מציגים את השם שלכם. לוחצים על זה שאהבתם.</p>
 <div class="fg" id="fg"></div>
@@ -593,29 +593,53 @@ input[type=text]{font:inherit;font-size:20px;padding:10px 14px;border:1.5px soli
 </main>
 <script>
 const FONTS=[['secular','סקולר'],['suez','סואץ'],['frank','פרנק'],['karantina','קרנטינה'],['amatic','אמטיק'],['playpen','כתב יד'],['varela','עגול'],['alef','אלף'],['david','דוד'],['miriam','מרים']];
-const COL=['#1D9E75','#378ADD','#D4537E','#7F77DD','#EF9F27','#E24B4A','#161616','#B4B2A9'];
+const COL=['#1D9E75','#378ADD','#D4537E','#7F77DD','#EF9F27','#E24B4A','#161616','#F4F1EA'];
 const META={"names": ["חיות", "טבע וטיולים", "אוכל ושתייה", "תחביבים", "סמלים"], "icons": [["icon-13", 0, "397.4 64.8 55.2 55.2"], ["icon-9", 0, "39.1 66.6 51.8 51.8"], ["icon-10", 0, "128.1 65.6 53.9 53.9"], ["icon-12", 0, "305.5 63.0 59.1 59.1"], ["icon-109", 0, "485.3 62.8 59.5 59.5"], ["icon-124", 0, "668.8 66.3 52.3 52.3"], ["icon-125", 0, "753.9 61.4 62.2 62.2"], ["icon-126", 0, "848.8 66.3 52.4 52.4"], ["icon-11", 0, "213.6 61.2 62.7 62.7"], ["icon-46", 0, "33.2 145.7 63.6 63.6"], ["icon-47", 0, "127.2 149.7 55.5 55.5"], ["icon-111", 0, "306.4 148.9 57.2 57.2"], ["icon-112", 0, "396.2 148.7 57.6 57.6"], ["icon-113", 0, "486.7 149.2 56.7 56.7"], ["icon-114", 0, "575.8 148.3 58.4 58.4"], ["icon-115", 0, "668.0 150.5 54.1 54.1"], ["icon-116", 0, "754.3 146.8 61.4 61.4"], ["icon-117", 0, "844.2 146.7 61.7 61.7"], ["icon-110", 0, "215.3 147.9 59.4 59.4"], ["icon-119", 0, "121.4 228.9 67.2 67.2"], ["icon-118", 0, "37.4 234.9 55.1 55.1"], ["icon-121", 0, "307.9 235.4 54.3 54.3"], ["icon-122", 0, "396.7 234.2 56.6 56.6"], ["icon-127", 0, "480.5 228.0 69.1 69.1"], ["icon-128", 0, "579.5 237.0 51.0 51.0"], ["icon-129", 0, "658.7 226.2 72.6 72.6"], ["icon-130", 0, "753.7 231.2 62.6 62.6"], ["icon-131", 0, "848.2 235.6 53.8 53.8"], ["icon-120", 0, "215.3 232.8 59.5 59.5"], ["icon-123", 0, "852.7 320.2 49.5 49.5"], ["icon-134", 0, "308.4 318.3 58.2 58.2"], ["icon-133", 0, "125.9 318.4 58.1 58.1"], ["icon-48", 0, "219.0 319.0 57.0 57.0"], ["icon-135", 0, "399.7 319.8 55.4 55.4"], ["icon-136", 0, "492.6 322.6 49.7 49.7"], ["icon-137", 0, "577.9 317.9 59.3 59.3"], ["icon-138", 0, "674.5 324.5 46.0 46.0"], ["icon-139", 0, "755.5 315.5 64.1 64.1"], ["icon-132", 0, "35.0 317.6 59.9 59.9"], ["icon-142", 0, "216.1 400.6 57.8 57.8"], ["icon-141", 0, "125.3 402.8 59.4 59.4"], ["icon-140", 0, "33.9 401.4 62.2 62.2"], ["icon-144", 0, "396.5 404.0 57.0 57.0"], ["icon-145", 0, "488.9 406.4 52.2 52.2"], ["icon-147", 0, "668.8 406.3 52.4 52.4"], ["icon-148", 0, "756.7 404.3 56.5 56.5"], ["icon-149", 0, "847.4 404.9 55.1 55.1"], ["icon-146", 0, "579.2 406.8 51.6 51.6"], ["icon-143", 0, "309.6 407.1 50.9 50.9"], ["icon-2", 1, "35.6 538.1 58.9 58.9"], ["icon-4", 1, "217.0 539.5 56.0 56.0"], ["icon-28", 1, "306.8 539.3 56.5 56.5"], ["icon-29", 1, "397.2 539.7 55.5 55.5"], ["icon-43", 1, "488.1 540.6 53.9 53.9"], ["icon-44", 1, "577.6 540.1 54.7 54.7"], ["icon-58", 1, "667.9 540.4 54.3 54.3"], ["icon-99", 1, "759.5 538.4 58.2 58.2"], ["icon-3", 1, "126.9 539.4 56.3 56.3"], ["icon-98", 1, "838.3 531.9 73.4 73.4"], ["icon-105", 1, "42.8 628.0 48.6 48.6"], ["icon-5", 1, "126.6 624.1 56.8 56.8"], ["icon-6", 1, "217.3 624.8 55.3 55.3"], ["icon-7", 1, "306.8 624.3 56.4 56.4"], ["icon-8", 1, "394.1 621.6 61.8 61.8"], ["icon-60", 1, "480.7 618.2 68.6 68.6"], ["icon-61", 1, "576.4 623.9 57.2 57.2"], ["icon-62", 1, "670.2 627.7 49.5 49.5"], ["icon-63", 1, "754.3 621.8 61.5 61.5"], ["icon-64", 1, "849.6 627.1 50.8 50.8"], ["icon-73", 1, "129.2 711.7 51.6 51.6"], ["icon-74", 1, "216.6 709.1 56.8 56.8"], ["icon-75", 1, "302.9 705.4 64.3 64.3"], ["icon-76", 1, "402.2 714.7 45.6 45.6"], ["icon-81", 1, "494.5 716.9 41.2 41.2"], ["icon-95", 1, "575.3 707.8 59.5 59.5"], ["icon-96", 1, "664.9 707.5 60.0 60.0"], ["icon-97", 1, "753.3 705.8 63.4 63.4"], ["icon-72", 1, "37.6 710.2 54.7 54.7"], ["icon-84", 1, "481.6 779.2 68.1 68.1"], ["icon-45", 1, "398.3 789.3 55.0 55.0"], ["icon-103", 1, "36.3 793.8 57.4 57.4"], ["icon-108", 1, "301.3 788.8 67.4 67.4"], ["icon-104", 1, "121.3 788.9 67.4 67.4"], ["icon-106", 1, "207.8 785.3 74.5 74.5"], ["icon-15", 2, "35.4 927.9 59.3 59.3"], ["icon-16", 2, "126.1 928.6 57.8 57.8"], ["icon-17", 2, "212.0 924.5 65.9 65.9"], ["icon-18", 2, "305.8 928.2 58.6 58.6"], ["icon-19", 2, "393.9 926.4 62.2 62.2"], ["icon-20", 2, "483.1 925.6 63.9 63.9"], ["icon-37", 2, "576.8 929.3 56.4 56.4"], ["icon-38", 2, "666.6 929.1 56.8 56.8"], ["icon-39", 2, "756.8 929.3 56.4 56.4"], ["icon-40", 2, "845.4 927.9 59.3 59.3"], ["icon-41", 2, "35.4 1012.9 59.3 59.3"], ["icon-42", 2, "127.0 1014.5 56.0 56.0"], ["icon-80", 2, "222.7 1020.2 44.6 44.6"], ["icon-82", 2, "310.6 1018.1 48.9 48.9"], ["icon-100", 2, "399.7 1017.2 50.5 50.5"], ["icon-107", 2, "490.1 1017.6 49.7 49.7"], ["icon-34", 3, "127.1 1149.6 55.7 55.7"], ["icon-70", 3, "222.5 1155.0 44.9 44.9"], ["icon-71", 3, "311.9 1154.5 46.1 46.1"], ["icon-101", 3, "390.0 1142.5 70.1 70.1"], ["icon-21", 3, "487.0 1149.5 56.0 56.0"], ["icon-22", 3, "575.6 1148.0 59.0 59.0"], ["icon-23", 3, "661.7 1144.2 66.6 66.6"], ["icon-24", 3, "753.4 1145.9 63.2 63.2"], ["icon-14", 3, "33.6 1146.1 62.8 62.8"], ["icon-26", 3, "846.9 1149.5 56.1 56.1"], ["icon-51", 3, "306.9 1234.4 56.2 56.2"], ["icon-33", 3, "34.8 1232.3 60.3 60.3"], ["icon-49", 3, "128.4 1235.9 53.1 53.1"], ["icon-50", 3, "216.7 1234.2 56.6 56.6"], ["icon-77", 3, "399.2 1236.7 51.6 51.6"], ["icon-78", 3, "493.6 1241.1 42.8 42.8"], ["icon-86", 3, "574.5 1232.0 60.9 60.9"], ["icon-87", 3, "666.5 1234.0 57.0 57.0"], ["icon-25", 3, "754.8 1232.4 60.2 60.2"], ["icon-52", 3, "850.7 1238.2 48.7 48.7"], ["icon-36", 3, "394.8 1316.3 59.8 59.8"], ["icon-67", 3, "34.6 1317.2 60.6 60.6"], ["icon-68", 3, "130.2 1322.7 49.5 49.5"], ["icon-69", 3, "214.3 1316.9 61.3 61.3"], ["icon-83", 3, "299.1 1311.6 71.8 71.8"], ["icon-1", 4, "35.8 1588.3 58.4 58.4"], ["icon-27", 4, "127.2 1589.6 55.7 55.7"], ["icon-30", 4, "217.1 1589.6 55.7 55.7"], ["icon-53", 4, "307.5 1589.9 55.1 55.1"], ["icon-54", 4, "397.9 1590.4 54.3 54.3"], ["icon-55", 4, "486.3 1588.8 57.4 57.4"], ["icon-57", 4, "669.6 1592.1 50.8 50.8"], ["icon-59", 4, "761.4 1593.9 47.2 47.2"], ["icon-65", 4, "851.2 1593.7 47.6 47.6"], ["icon-56", 4, "579.9 1592.4 50.2 50.2"], ["icon-31", 4, "757.4 1669.3 56.9 56.9"], ["icon-32", 4, "851.1 1672.7 57.6 57.6"], ["icon-66", 4, "40.8 1678.3 48.5 48.5"], ["icon-88", 4, "130.2 1677.7 49.5 49.5"], ["icon-89", 4, "216.4 1673.9 57.2 57.2"], ["icon-91", 4, "305.0 1672.5 60.0 60.0"], ["icon-92", 4, "395.5 1673.0 59.0 59.0"], ["icon-94", 4, "576.9 1674.4 56.2 56.2"], ["icon-93", 4, "479.3 1666.9 71.3 71.3"], ["icon-102", 4, "662.3 1669.8 65.4 65.4"]]};
 const PHONE='972507442704';
-let st={f:0,i:-1,c:0,ph:0,cat:0};
+let st={f:0,i:-1,c:0,t:7,ph:0,cat:0};
 const $=id=>document.getElementById(id);
-const fg=$('fg'),ig=$('ig'),cats=$('cats'),cs=$('cs');
+const fg=$('fg'),ig=$('ig'),cats=$('cats'),cs=$('cs'),ct=$('ct');
 FONTS.forEach((f,k)=>{const d=document.createElement('div');d.className='fc';d.dataset.k=k;d.style.fontFamily='kc'+k+',Rubik,sans-serif';d.onclick=()=>{st.f=k;up()};fg.appendChild(d)});
-COL.forEach((c,k)=>{const b=document.createElement('button');b.className='sw';b.type='button';b.style.background=c;b.setAttribute('aria-label','צבע '+(k+1));b.onclick=()=>{st.c=k;up()};cs.appendChild(b)});
+[[cs,'c'],[ct,'t']].forEach(([box,key])=>COL.forEach((c,k)=>{const b=document.createElement('button');b.className='sw';b.type='button';b.style.background=c;b.setAttribute('aria-label','צבע '+(k+1));b.onclick=()=>{st[key]=k;up()};box.appendChild(b)}));
 META.names.forEach((n,k)=>{const b=document.createElement('button');b.type='button';b.className='tg';b.textContent=n;b.onclick=()=>{st.cat=k;draw()};cats.appendChild(b)});
 function draw(){[...cats.children].forEach((b,k)=>b.classList.toggle('on',k==st.cat));ig.innerHTML='';META.icons.filter(x=>x[1]==st.cat).forEach(x=>{const b=document.createElement('button');b.type='button';b.className='ib'+(st.i==x[0]?' on':'');b.innerHTML='<svg><use href="#'+x[0]+'" width="100%" height="100%"/></svg>';b.onclick=()=>{st.i=st.i==x[0]?-1:x[0];up()};ig.appendChild(b)})}
 function up(){const n=($('nm').value||'שם').trim()||'שם';
 [...fg.children].forEach(d=>{d.textContent=n;d.classList.toggle('on',+d.dataset.k==st.f)});
-[...cs.children].forEach((b,k)=>b.classList.toggle('on',k==st.c));
-$('kc').style.background=COL[st.c];const p=$('pn');p.textContent=n;p.style.fontFamily='kc'+st.f+',Rubik,sans-serif';
-const hasI=st.i!==-1;$('pi').style.display=hasI?'block':'none';if(hasI){$('pu').setAttribute('href','#'+st.i)}
+[...cs.children].forEach((b,k)=>b.classList.toggle('on',k==st.c));[...ct.children].forEach((b,k)=>b.classList.toggle('on',k==st.t));
+const hasI=st.i!==-1;render(n,hasI);
 $('ph').classList.toggle('on',!!st.ph);$('ic0').classList.toggle('on',!hasI);
 const price=20+(hasI?5:0)+(st.ph?5:0);$('pp').textContent=price+' ₪';
 const d=['שם'];if(hasI)d.push('אייקון');if(st.ph)d.push('טלפון מאחור');$('pd').textContent=d.join(' + ');
 [...ig.children].forEach(()=>{});draw0();
-const msg='היי זיצר! אשמח להזמין קיצ׳יין.\nשם: '+n+'\nפונט: '+FONTS[st.f][1]+'\nאייקון: '+(hasI?st.i.replace('icon-','#'):'בלי')+'\nצבע: '+(st.c+1)+' מתוך '+COL.length+' (בהתאם לדוגמה באתר)\nטלפון מאחור: '+(st.ph?'כן':'לא')+'\nמחיר: '+price+' ₪\nכמות: ______\nתודה!';
+const msg='היי זיצר! אשמח להזמין קיצ׳יין.\nשם: '+n+'\nפונט: '+FONTS[st.f][1]+'\nאייקון: '+(hasI?st.i.replace('icon-','#'):'בלי')+'\nצבע רקע: '+(st.c+1)+', צבע כתב: '+(st.t+1)+' (לפי הצבעים באתר)\nטלפון מאחור: '+(st.ph?'כן':'לא')+'\nמחיר: '+price+' ₪\nכמות: ______\nתודה!';
 $('go').href='https://api.whatsapp.com/send?phone='+PHONE+'&text='+encodeURIComponent(msg)}
 function draw0(){[...ig.children].forEach((b,k)=>{})}
 $('nm').oninput=up;$('ph').onclick=()=>{st.ph=st.ph?0:1;up()};$('ic0').onclick=()=>{st.i=-1;up();draw()};
 const _up=up;up=function(){_up();ig.querySelectorAll('.ib').forEach(b=>{const id=b.querySelector('use').getAttribute('href').slice(1);b.classList.toggle('on',id==st.i)})};
+
+const NS='http://www.w3.org/2000/svg';
+function render(n,hasI){const s=$('kcs');const ff='kc'+st.f+',Rubik,sans-serif';const body=COL[st.c],tx=COL[st.t];const FS=56,P=13,IS=60;
+s.innerHTML='';const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);s.appendChild(e);return e};
+const g=mk('g',{});const gb=document.createElementNS(NS,'g');const gf=document.createElementNS(NS,'g');g.appendChild(gb);g.appendChild(gf);
+const text=(par,fill,stroke)=>{const e=document.createElementNS(NS,'text');e.setAttribute('font-family',ff);e.setAttribute('font-size',FS);e.setAttribute('direction','rtl');e.setAttribute('unicode-bidi','plaintext');e.setAttribute('x',0);e.setAttribute('y',0);e.setAttribute('fill',fill);if(stroke){e.setAttribute('stroke',body);e.setAttribute('stroke-width',P*2);e.setAttribute('stroke-linejoin','round');e.setAttribute('stroke-linecap','round')}e.textContent=n;par.appendChild(e);return e};
+const probe=text(gf,'#000',0);const bb=probe.getBBox();gf.removeChild(probe);
+let x=0;const wText=bb.width||40;
+const hx=wText+(hasI?IS+14:0)+P+22;
+const items=[];
+let cx=0;
+if(hasI){items.push(['i',cx]);cx+=IS+14}
+items.push(['t',cx]);cx+=wText;
+const holeX=cx+P+22,holeY=-FS*0.3;
+const cy=-FS*0.3;
+items.forEach(([k,xx])=>{
+ if(k==='t'){const a=text(gb,body,1);a.setAttribute('transform','translate('+(xx-bb.x)+',0)');const b=text(gf,tx,0);b.setAttribute('transform','translate('+(xx-bb.x)+',0)')}
+ else{const u1=document.createElementNS(NS,'use');u1.setAttribute('href','#'+st.i);u1.setAttribute('x',xx);u1.setAttribute('y',cy-IS/2);u1.setAttribute('width',IS);u1.setAttribute('height',IS);u1.setAttribute('fill',body);u1.setAttribute('stroke',body);u1.setAttribute('stroke-width',P*2*(IS/55));u1.setAttribute('stroke-linejoin','round');gb.appendChild(u1);
+  const u2=document.createElementNS(NS,'use');u2.setAttribute('href','#'+st.i);u2.setAttribute('x',xx);u2.setAttribute('y',cy-IS/2);u2.setAttribute('width',IS);u2.setAttribute('height',IS);u2.setAttribute('fill',tx);gf.appendChild(u2)}
+});
+const c1=document.createElementNS(NS,'circle');c1.setAttribute('cx',holeX);c1.setAttribute('cy',cy);c1.setAttribute('r',30);c1.setAttribute('fill',body);gb.appendChild(c1);
+const rail=document.createElementNS(NS,'rect');rail.setAttribute('x',cx-6);rail.setAttribute('y',cy-16);rail.setAttribute('width',holeX-cx+8);rail.setAttribute('height',32);rail.setAttribute('fill',body);gb.appendChild(rail);
+const h=document.createElementNS(NS,'circle');h.setAttribute('cx',holeX);h.setAttribute('cy',cy);h.setAttribute('r',9);h.setAttribute('fill','#fff');gf.appendChild(h);
+const bx=g.getBBox();s.setAttribute('viewBox',(bx.x-4)+' '+(bx.y-4)+' '+(bx.width+8)+' '+(bx.height+8))}
+if(document.fonts)document.fonts.addEventListener('loadingdone',()=>up());
 draw();up();
 </script></body></html>
