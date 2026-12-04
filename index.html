@@ -119,6 +119,7 @@ body[data-view=cat] .hero h1{font-size:clamp(20px,2.6vw,24px)}body[data-view=cat
 body[data-view=cat] .hero img{width:64px}
 .more{margin:clamp(32px,5vw,56px) 0}.more h3{margin:0 0 12px;font-size:20px}
 .more div{display:flex;flex-wrap:wrap;gap:8px}.more a{text-decoration:none;font-weight:500;padding:10px 16px;border-radius:999px;background:var(--c);color:#0b0a0a;min-height:44px;display:flex;align-items:center}
+.qty{display:flex;align-items:center;gap:12px;justify-content:center}.qty button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:12px;border:2px solid var(--ink);text-align:center;font:700 22px/40px inherit}.qty button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.qty span{min-width:28px;text-align:center;font-weight:700}.qtl{font-weight:400!important;opacity:.7}
 .dimbtn{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:2px solid var(--ink);font-weight:700}
 .dimbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 /* product page + dimensions are always light (white page), also when the phone is in dark mode */
@@ -189,7 +190,7 @@ footer nav a{color:var(--ink);text-underline-offset:3px;display:inline-block;pad
 <script>
 {
 const PHONE='972507442704';
-const wa=(item,extra)=>`https://api.whatsapp.com/send?phone=${PHONE}&text=`+encodeURIComponent(`היי זיצר! ראיתי את הקטלוג ובא לי להזמין ${item}.\n${extra&&extra.includes('צבע')?'':'צבע: ______\n'}${extra?extra+'\n':''}כמות: ______\nתודה!`);
+const wa=(item,extra,q)=>`https://api.whatsapp.com/send?phone=${PHONE}&text=`+encodeURIComponent(`היי זיצר! ראיתי את הקטלוג ובא לי להזמין ${item}.\n${extra&&extra.includes('צבע')?'':'צבע: ______\n'}${extra?extra+'\n':''}כמות: ${q||'______'}\nתודה!`);
 const LIT='תוספת שם (+5 ₪): כן / לא\nלולאת מחזיק מפתחות (+5 ₪): כן / לא';
 // מקור: לשונית "מחירון מוצרים" · תמונות: 06 - קטלוג מוצרים
 const CATS=[
@@ -258,15 +259,17 @@ function route(){if(V.classList.contains('open'))close(true);
 // viewer (full product page)
 const BG=[...document.querySelectorAll('body > header, body > nav, body > main, body > footer')];
 var V=document.getElementById('view'),VI=document.getElementById('vimg'),VB=document.getElementById('vbar'),VM=document.getElementById('vmedia');
-let cur=-1,pic=0,last=null,mode='img',COLS=null,mvP=null,pick=null,pick2=null;
+let cur=-1,pic=0,last=null,mode='img',COLS=null,mvP=null,pick=null,pick2=null,qty=1;
 const pics=it=>live(it)?[it.img,...(it.more||[])]:[it.img];
 const g3=it=>it.glb||it.img;
 const has3d=it=>live(it)&&GLB.has(g3(it));
 function loadMV(){return mvP||(mvP=new Promise((r,j)=>{const sc=document.createElement('script');sc.src='js/model-viewer.min.js';sc.onload=r;sc.onerror=j;document.head.appendChild(sc)}))}
 function paint(c,k=0){if(k)pick2=c;else pick=c;const mv=VM.querySelector('model-viewer'),ms=mv&&mv.model&&mv.model.materials,m=ms&&(ms[k]||(k?null:ms[0]));if(m){const p=m.pbrMetallicRoughness;p.setBaseColorFactor(c.hex);p.setMetallicFactor(0);p.setRoughnessFactor(.55)}
- const n=document.getElementById('vcoln'+k);if(n)n.textContent=c.name+(c.stock?'':' · אזל זמנית');document.querySelectorAll('.vcols[data-k="'+k+'"] button').forEach(b=>{const on=b.dataset.id===c.id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const it=list[cur];if(it&&it.parts&&pick&&pick2){const cta=VB.querySelector('.cta');if(cta)cta.href=wa(it.o||it.n,'צבע '+it.parts[0]+': '+pick.name+'\nצבע '+it.parts[1]+': '+pick2.name)}}
+ const n=document.getElementById('vcoln'+k);if(n)n.textContent=c.name+(c.stock?'':' · אזל זמנית');document.querySelectorAll('.vcols[data-k="'+k+'"] button').forEach(b=>{const on=b.dataset.id===c.id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});refreshCta()}
+function refreshCta(){const it=list[cur],cta=VB.querySelector('.cta');if(!it||!cta||it.build)return;let ex=it.x;if(mode==='3d'&&has3d(it)&&pick){ex=it.parts&&pick2?'צבע '+it.parts[0]+': '+pick.name+'\nצבע '+it.parts[1]+': '+pick2.name:'צבע: '+pick.name}cta.href=wa(it.o||it.n,ex,qty)}
+function setQty(d){qty=Math.min(99,Math.max(1,qty+d));const o=document.getElementById('qtyn');if(o)o.textContent=qty;refreshCta()}
 function setMode(m){mode=m;show(cur,pic,true)}
-function show(i,p=0,keep){const nm=!keep;if(nm){cur=(i+list.length)%list.length;mode='img'}pic=p;const it=list[cur],ps=pics(it);
+function show(i,p=0,keep){const nm=!keep;if(nm){cur=(i+list.length)%list.length;mode='img';qty=1}pic=p;const it=list[cur],ps=pics(it);
  if(nm){history.state&&history.state.pv||history.pushState({pv:1},'')}
  const d3=mode==='3d'&&has3d(it);
  if(d3&&!COLS){fetch('colors.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[{id:'orange',name:'כתום',hex:'#ff7a1a',stock:true}]).then(j=>{COLS=j;show(cur,pic,true)});return}
@@ -283,7 +286,8 @@ function show(i,p=0,keep){const nm=!keep;if(nm){cur=(i+list.length)%list.length;
  ${colsHtml}
  ${!d3&&ps.length>1?`<div class="thumbs">${ps.map((s,k)=>`<button data-p="${k}" aria-current="${k===pic}" aria-label="תמונה ${k+1}"><img src="img/${s}.webp" alt=""></button>`).join('')}</div>`:''}
  ${dimsOf(it).length?`<button class="dimbtn" id="dimbtn" type="button">מידות מוצר ‹</button>`:''}
- <a class="cta" href="${it.build||wa(it.o||it.n,it.x)}"${it.build?'':' target="_blank" rel="noopener"'}>${it.build?'בונים קיצ׳יין ‹':'בא לי כזה ‹'}</a>`;
+ ${it.build?'':`<div class="qty" role="group" aria-label="כמות"><button type="button" data-q="-1" aria-label="פחות">−</button><span id="qtyn" aria-live="polite">${qty}</span><button type="button" data-q="1" aria-label="יותר">+</button><span class="qtl">כמות</span></div>`}
+ <a class="cta" href="${it.build||wa(it.o||it.n,it.x,qty)}"${it.build?'':' target="_blank" rel="noopener"'}>${it.build?'בונים קיצ׳יין ‹':'בא לי כזה ‹'}</a>`;
  if(!V.classList.contains('open')){last=document.activeElement;V.classList.add('open');BG.forEach(e=>e.inert=true);document.body.style.overflow='hidden';document.getElementById('vclose').focus()}
  if(nm)V.scrollTop=0}
 function close(nf,fromPop){if(V.classList.contains('open')){V.classList.remove('open');BG.forEach(e=>e.inert=false);VM.innerHTML='<img id="vimg" alt="">';document.body.style.overflow=''}
@@ -298,7 +302,7 @@ function dimClose(){DV.classList.remove('open');V.inert=false;const b=document.g
 
 document.getElementById('dclose').onclick=dimClose;
 DV.addEventListener('click',e=>{if(e.target===DV)dimClose()});
-VB.addEventListener('click',e=>{if(e.target.closest('#dimbtn')){dimOpen();return}const t=e.target.closest('[data-p]');if(t){show(cur,+t.dataset.p,true);return}const c=e.target.closest('.vcols button');if(c)paint(COLS.find(x=>x.id===c.dataset.id),+c.parentNode.dataset.k||0)});
+VB.addEventListener('click',e=>{const qb=e.target.closest('[data-q]');if(qb){setQty(+qb.dataset.q);return}if(e.target.closest('#dimbtn')){dimOpen();return}const t=e.target.closest('[data-p]');if(t){show(cur,+t.dataset.p,true);return}const c=e.target.closest('.vcols button');if(c)paint(COLS.find(x=>x.id===c.dataset.id),+c.parentNode.dataset.k||0)});
 document.getElementById('vclose').onclick=()=>close();
 document.getElementById('vprev').onclick=()=>show(cur-1);
 document.getElementById('vnext').onclick=()=>show(cur+1);
