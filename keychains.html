@@ -432,7 +432,8 @@ let st={f:0,i:-1,c:4,t:1,ph:0,cat:0,bk:''};
 const $=id=>document.getElementById(id);
 const fg=$('fg'),ig=$('ig'),cats=$('cats'),cs=$('cs'),ct=$('ct');
 FONTS.forEach((f,k)=>{const d=document.createElement('div');d.className='fc';d.dataset.k=k;d.style.fontFamily='kc'+k+',Rubik,sans-serif';d.onclick=()=>{st.f=k;up()};fg.appendChild(d)});
-[[cs,'c'],[ct,'t']].forEach(([box,key])=>COL.forEach((c,k)=>{const b=document.createElement('button');b.className='sw';b.type='button';b.style.background=c;b.setAttribute('aria-label',CC[k][0]);b.title=CC[k][0];b.onclick=()=>{st[key]=k;up()};box.appendChild(b)}));
+function buildSw(){cs.innerHTML='';ct.innerHTML='';[[cs,'c'],[ct,'t']].forEach(([box,key])=>COL.forEach((c,k)=>{const b=document.createElement('button');b.className='sw';b.type='button';b.style.background=c;b.setAttribute('aria-label',CC[k][0]);b.title=CC[k][0];b.onclick=()=>{st[key]=k;up()};box.appendChild(b)}));}
+buildSw();fetch('colors.json').then(r=>r.json()).then(j=>{const L=j.filter(c=>c.stock);if(!L.length)return;CC.length=0;COL.length=0;L.forEach(c=>{CC.push([c.name,c.hex]);COL.push(c.hex)});st.c=Math.min(st.c,COL.length-1);st.t=Math.min(st.t,COL.length-1);const w=CC.findIndex(x=>x[0]==='לבן חם'),tq=CC.findIndex(x=>x[0]==='טורקיז');if(tq>=0)st.c=tq;if(w>=0)st.t=w;buildSw();up()}).catch(()=>{});
 META.names.forEach((n,k)=>{const b=document.createElement('button');b.type='button';b.className='tg';b.textContent=n;b.onclick=()=>{st.cat=k;draw()};cats.appendChild(b)});
 function draw(){[...cats.children].forEach((b,k)=>b.classList.toggle('on',k==st.cat));ig.innerHTML='';META.icons.filter(x=>x[1]==st.cat).forEach(x=>{const b=document.createElement('button');b.type='button';b.className='ib'+(st.i==x[0]?' on':'');b.innerHTML='<svg viewBox="'+x[2]+'"><use href="#'+x[0]+'"/></svg>';b.onclick=()=>{st.i=st.i==x[0]?-1:x[0];up()};ig.appendChild(b)})}
 function up(){const n=($('nm').value||'שם').trim()||'שם';
