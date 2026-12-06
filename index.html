@@ -205,6 +205,7 @@ footer nav a{color:var(--ink);text-underline-offset:3px;display:inline-block;pad
 .kcb:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media(max-width:520px){.kcb{flex-wrap:wrap}.kcb-go{margin-inline-start:0;width:100%;justify-content:center}.kcb-t{flex:1}}
 @media (prefers-reduced-motion:no-preference){
+.stamp .ring,.stamp .core{position:absolute;display:block;background-color:var(--lc,var(--ink,#0b0a0a));-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}.stamp .ring{--m:url(img/logo-ring.webp)}.stamp .core{--m:url(img/logo.webp);aspect-ratio:586/600;height:auto}
 .stamp .ring{animation:spin 36s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .fl1{animation:bob 5s ease-in-out infinite}.fl2{animation:bob 4s ease-in-out -1.5s infinite reverse}
@@ -219,13 +220,13 @@ footer nav a{color:var(--ink);text-underline-offset:3px;display:inline-block;pad
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style>
-<link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="fx.css?v=2">
 <script>window.goatcounter={no_onload:true};window.gcq=[];window.gc=function(path,title,ev){var o={path:path,title:title||document.title,event:!!ev};if(window.goatcounter.count)try{window.goatcounter.count(o)}catch(e){}else gcq.push(o)};</script>
 <script data-goatcounter="https://zitzerobjects.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="gcq.forEach(function(o){try{goatcounter.count(o)}catch(e){}});gcq=[]"></script>
 </head>
 <body>
 <nav class="menu" aria-label="תפריט ראשי"><ul><li><a href="#" aria-current="page">קטלוג</a></li><li><a href="about.html">מי אנחנו</a></li><li><a href="faq.html"><span class="long">שאלות ותשובות</span><span class="short">שאלות</span></a></li><li class="mt"><a class="talk" href="https://api.whatsapp.com/send?phone=972507442704&amp;text=%D7%94%D7%99%D7%99%20%D7%96%D7%99%D7%A6%D7%A8!%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%3A%20" target="_blank" rel="noopener">דברו איתנו</a></li></ul></nav>
-<header class="hero"><video class="hbg" src="img/bg/hero.mp4" autoplay muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><div class="wrap"><a href="#" aria-label="דף הבית" class="stamp"><span class="ring"></span><span class="core"></span></a><img class="fl fl1" src="img/sh/spiral.webp" alt=""><img class="fl fl2" src="img/sh/star.webp" alt="">
+<header class="hero"><video class="hbg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.1;pointer-events:none" src="img/bg/hero.mp4" autoplay muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><div class="wrap"><a href="#" aria-label="דף הבית" class="stamp"><span class="ring"></span><span class="core"></span></a><img class="fl fl1" src="img/sh/spiral.webp" alt=""><img class="fl fl2" src="img/sh/star.webp" alt="">
   <h1>אובג׳קטס עם אופי.</h1>
   <p class="steps">בוחרים <b class="hl hl-m">מוצר</b> <span aria-hidden="true">·</span> בוחרים <b class="hl hl-c">צבע</b> <span aria-hidden="true">·</span> שולחים <b class="hl hl-w">בוואטסאפ</b></p>
 </div></header>
@@ -396,6 +397,6 @@ V.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[
 }
 </script>
 <button type="button" class="totop" id="totop" aria-label="חזרה למעלה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><script>(function(){var b=document.getElementById('totop');if(!b)return;var t=0;function f(){b.classList.toggle('on',(window.scrollY||document.documentElement.scrollTop)>500)}addEventListener('scroll',function(){if(!t){t=1;requestAnimationFrame(function(){t=0;f()})}},{passive:true});b.addEventListener('click',function(){var r=matchMedia('(prefers-reduced-motion:reduce)').matches;scrollTo({top:0,behavior:r?'auto':'smooth'})});f()})()</script>
-<script src="fx.js" defer></script>
+<script src="fx.js?v=2" defer></script>
 </body>
 </html>
