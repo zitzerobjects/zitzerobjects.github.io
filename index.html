@@ -293,7 +293,7 @@ function show(i,p=0,keep){const nm=!keep;if(nm){cur=(i+list.length)%list.length;
  ${dimsOf(it).length?`<button class="dimbtn" id="dimbtn" type="button">מידות מוצר ‹</button>`:''}
  ${it.build?'':`<div class="qty" role="group" aria-label="כמות"><button type="button" data-q="-1" aria-label="פחות">−</button><span id="qtyn" aria-live="polite">${qty}</span><button type="button" data-q="1" aria-label="יותר">+</button><span class="qtl">כמות</span></div><div class="pk" role="group" aria-label="נקודת איסוף"><span class="qtl">איפה תאספו?</span>${PKS.map(x=>`<button type="button" data-pk="${x}" aria-pressed="${PK===x}">${x}</button>`).join('')}</div>`}
  <a class="cta" href="${it.build||wa(it.o||it.n,it.x,qty)}"${it.build?'':' target="_blank" rel="noopener"'}>${it.build?'בונים קיצ׳יין ‹':'בא לי כזה ‹'}</a>
- <p class="vinfo">הצבעים בתמונות להמחשה בלבד, ועשויים להיות שונים מעט במוצר עצמו.</p>
+ <p class="vinfo" style="margin-bottom:8px">הצבעים בתמונות להמחשה בלבד, ועשויים להיות שונים מעט במוצר עצמו.</p>
  <p class="vinfo">איסוף עצמי בתיאום · מוכן תוך עד 5 ימים · <a href="shipping.html">איסוף, תשלום והחזרות</a></p>`;
  if(!V.classList.contains('open')){last=document.activeElement;V.classList.add('open');BG.forEach(e=>e.inert=true);document.body.style.overflow='hidden';document.getElementById('vclose').focus()}
  if(nm)V.scrollTop=0}
