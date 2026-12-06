@@ -423,10 +423,8 @@ input[type=text]{font:inherit;font-size:20px;padding:10px 14px;border:1.5px soli
 <h2>אייקון (+5 ₪)</h2>
 <div class="cats" id="cats"></div>
 <div class="ig" id="ig"></div>
-<h2>איפה תאספו?</h2>
-<div class="row ctr" id="pk" role="group" aria-label="נקודת איסוף"></div>
 <a class="cta" id="go" href="#" target="_blank" rel="noopener">להזמנה בוואטסאפ</a>
-<p class="sub" style="text-align:center;margin-top:10px">איסוף עצמי בתיאום · מוכן תוך עד 5 ימים · תשלום לפני הייצור · קיצ׳יין עם שם הוא מוצר אישי ואינו ניתן להחזרה · <a href="shipping.html">איסוף, תשלום והחזרות</a></p>
+<p class="sub" style="text-align:center;margin-top:10px">איסוף עצמי, בתיאום בוואטסאפ · מוכן תוך עד 5 ימים · תשלום לפני הייצור · קיצ׳יין עם שם הוא מוצר אישי ואינו ניתן להחזרה · <a href="shipping.html">איסוף, תשלום והחזרות</a></p>
 <div class="sum" id="sum"></div>
 </main>
 <script>
@@ -450,10 +448,9 @@ $('ph').classList.toggle('on',!!st.ph);$('bk').textContent=st.ph&&st.bk?'מאח�
 const price=20+(hasI?5:0)+(st.ph?5:0);$('pp').textContent=price+' ₪';
 const d=['שם'];if(hasI)d.push('אייקון');if(st.ph)d.push('טלפון מאחור');$('pd').textContent=d.join(' + ');
 [...ig.children].forEach(()=>{});draw0();
-const msg='היי זיצר! אשמח להזמין קיצ׳יין.\nשם: '+n+'\nפונט: '+FONTS[st.f][1]+'\nאייקון: '+(hasI?st.i.replace('icon-','#'):'בלי')+'\nצבע רקע: '+CC[st.c][0]+'\nצבע כתב: '+CC[st.t][0]+'\nכיתוב/טלפון מאחור: '+(st.ph?(st.bk||'______'):'לא')+'\nמחיר: '+price+' ₪\nכמות: ______\nאיסוף מ: '+(st.pk||'______')+'\nתודה!';
+const msg='היי זיצר! אשמח להזמין קיצ׳יין.\nשם: '+n+'\nפונט: '+FONTS[st.f][1]+'\nאייקון: '+(hasI?st.i.replace('icon-','#'):'בלי')+'\nצבע רקע: '+CC[st.c][0]+'\nצבע כתב: '+CC[st.t][0]+'\nכיתוב/טלפון מאחור: '+(st.ph?(st.bk||'______'):'לא')+'\nמחיר: '+price+' ₪\nכמות: ______\nתודה!';
 $('go').href='https://api.whatsapp.com/send?phone='+PHONE+'&text='+encodeURIComponent(msg)}
 function draw0(){[...ig.children].forEach((b,k)=>{})}
-['קריית אתא','קדימה־צורן','הרצליה'].forEach(x=>{const b=document.createElement('button');b.type='button';b.className='tg';b.textContent=x;b.setAttribute('aria-pressed','false');b.onclick=()=>{st.pk=x;[...$('pk').children].forEach(y=>{y.classList.toggle('on',y===b);y.setAttribute('aria-pressed',y===b)});up()};$('pk').appendChild(b)});
 gc('/keychains','בונה קיצ׳יינז');$('go').addEventListener('click',()=>gc('/לחיצה/הזמנה/keychain','הזמנה: קיצ׳יין עם שם',true));
 $('nm').oninput=up;$('ph').onclick=()=>{st.ph=st.ph?0:1;if(!st.ph)st.bk='';$('bkrow').style.display=st.ph?'flex':'none';up()};$('bkgo').onclick=()=>{st.bk=$('bkin').value.trim();up()};$('bkin').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('bkgo').click()}};$('ic0').onclick=()=>{st.i=-1;up();draw()};
 const _up=up;up=function(){_up();ig.querySelectorAll('.ib').forEach(b=>{const id=b.querySelector('use').getAttribute('href').slice(1);b.classList.toggle('on',id==st.i);b.setAttribute('aria-pressed',id==st.i)})};

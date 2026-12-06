@@ -81,11 +81,20 @@ img.deco{height:auto}
 .menu a[aria-current=page]{font-weight:800;text-decoration:underline wavy #ff2e2d;text-decoration-thickness:2px;text-underline-offset:7px;text-decoration-skip-ink:none}
 .menu .long{display:none}
 @media(min-width:640px){.menu .long{display:inline}.menu .short{display:none}}
+.menu .mt{margin-inline-start:auto}
+.menu a.talk{background:var(--mint,#60eda8);color:#0b0a0a;font-weight:700;padding:9px 16px;border-radius:999px;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.menu a.talk:hover{text-decoration:none;transform:scale(1.06) rotate(-2deg)}
+.totop{position:fixed;inset-inline-end:16px;bottom:16px;z-index:39;width:48px;height:48px;border-radius:50%;border:2px solid #0b0a0a;background:#60eda8;color:#0b0a0a;display:grid;place-items:center;cursor:pointer;padding:0;opacity:0;visibility:hidden;transform:translateY(14px) scale(.8);transition:opacity .25s,transform .35s cubic-bezier(.34,1.56,.64,1),visibility .25s}
+.totop.on{opacity:1;visibility:visible;transform:none}
+.totop:hover{transform:translateY(-3px) scale(1.06)}
+.totop:focus-visible{outline:3px solid #0b0a0a;outline-offset:3px}
+.totop svg{width:22px;height:22px}
+@media (prefers-reduced-motion:reduce){.totop,.menu a.talk{transition:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="fl" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="50.0" cy="23.0" r="21"/><circle cx="71.1" cy="33.2" r="21"/><circle cx="76.3" cy="56.0" r="21"/><circle cx="61.7" cy="74.3" r="21"/><circle cx="38.3" cy="74.3" r="21"/><circle cx="23.7" cy="56.0" r="21"/><circle cx="28.9" cy="33.2" r="21"/><circle cx="50" cy="50" r="30"/></g></symbol><symbol id="face" viewBox="0 0 100 100"><g fill="none" stroke="#0b0a0a" stroke-width="5.5" stroke-linecap="round"><path d="M38 52c3 12 20 16 27-1 2-5 2-10 0-15"/><path d="M38 40l1 4"/><path d="M50 33l5-3"/></g></symbol></svg>
-<nav class="menu" aria-label="תפריט ראשי"><ul><li><a class="mlogo" href="./" aria-label="זיצר אובג׳קטס, לקטלוג"><img src="img/logo.webp" alt=""></a></li><li><a href="./">קטלוג</a></li><li><a href="about.html" aria-current="page">מי אנחנו</a></li><li><a href="faq.html">שאלות ותשובות</a></li></ul></nav>
+<nav class="menu" aria-label="תפריט ראשי"><ul><li><a class="mlogo" href="./" aria-label="זיצר אובג׳קטס, לקטלוג"><img src="img/logo.webp" alt=""></a></li><li><a href="./">קטלוג</a></li><li><a href="about.html" aria-current="page">מי אנחנו</a></li><li><a href="faq.html"><span class="long">שאלות ותשובות</span><span class="short">שאלות</span></a></li><li class="mt"><a class="talk" href="https://api.whatsapp.com/send?phone=972507442704&amp;text=%D7%94%D7%99%D7%99%20%D7%96%D7%99%D7%A6%D7%A8!%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%3A%20" target="_blank" rel="noopener">דברו איתנו</a></li></ul></nav>
 <header class="hero">
 
 
@@ -108,5 +117,6 @@ img.deco{height:auto}
 </div>
 </main>
 <footer><a href="shipping.html">איסוף, תשלום והחזרות</a><a href="privacy.html">מדיניות פרטיות</a></footer>
+<button type="button" class="totop" id="totop" aria-label="חזרה למעלה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><script>(function(){var b=document.getElementById('totop');if(!b)return;var t=0;function f(){b.classList.toggle('on',(window.scrollY||document.documentElement.scrollTop)>500)}addEventListener('scroll',function(){if(!t){t=1;requestAnimationFrame(function(){t=0;f()})}},{passive:true});b.addEventListener('click',function(){var r=matchMedia('(prefers-reduced-motion:reduce)').matches;scrollTo({top:0,behavior:r?'auto':'smooth'})});f()})()</script>
 </body>
 </html>
