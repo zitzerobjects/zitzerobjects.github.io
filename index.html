@@ -215,7 +215,7 @@ footer nav a{color:var(--ink);text-underline-offset:3px;display:inline-block;pad
 .kcb{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}.kcb:hover{transform:scale(1.015) rotate(-.6deg)}
 .rv{opacity:0;transform:translateY(24px) scale(.96)}
 .rv.in{opacity:1;transform:none;transition:opacity .5s ease var(--d,0s),transform .65s cubic-bezier(.34,1.56,.64,1) var(--d,0s)}
-.fam-img{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}.fam:hover .fam-img{transform:rotate(-2deg) scale(1.03)}
+.fam-img{isolation:isolate;transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}.fam:hover .fam-img{transform:rotate(-2deg) scale(1.03);box-shadow:0 3px 0 #0b0a0a,0 6px 0 rgba(11,10,10,.35),0 16px 26px -12px rgba(0,0,0,.45)}
 .card{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}.card:hover{transform:translateY(-5px) rotate(-.7deg);box-shadow:0 14px 26px -14px rgba(0,0,0,.4)}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
@@ -282,6 +282,7 @@ const CATS=[
   {n:'הארטי',p:60,img:'hearty',more:['hearty-life']},{n:'ריינבו מחזיק מפיות',p:40,img:'rainbow',more:['rainbow-2','rainbow-3','rainbow-4']}]}
 ];
 const DIMS=new Set(['phone-monstera','mountain','cloud','phone-heart','napkins','cup','things','hs-classic','hs-mini','hs-box','hs-hex','hs-trio','hs-arch','hs-archmini','planti-gali','planti-arch','planti-holy','hearty','rainbow','sign-duo','sign-sticky','sign-trio']);
+const DEFC={'lit-twist':'purple','lit-spin':'sky','lit-spike':'turquoise','lit-click':'brown-light','lit-puff':'light-red','lit-edge':'yellow','lit-megapuff':'yellow','lit-blob':'light-red','special-koi':'burgundy','special-anubi':'brown','napkins':'army','napkins-life':'purple','cup-life':['brown','army'],'cup-studio':['brown','army'],'things':'army','things-life':'brown-light','things-studio':'brown-light','hs-classic':'brown-light','hs-mini':'grey','hs-box':'blue','hs-hex':'light-green','hs-trio':'brown-light','hs-arch':'grey','hs-archmini':'blue','planti-arch-life':'white-warm','planti-arch-studio':'peach','planti-gali':'green','planti-gali-life':'army','planti-holy':'pink','planti-holy-pink':'pink','planti-holy-clay':'brown','planti-holy-olive':'light-green','phone-heart':'pink','phone-heart-life':'light-green','phone-monstera':'green','sign-duo':'purple','sign-duo-life':'blue','sign-sticky':'cream','sign-sticky-life':'light-green','sign-trio':'white-cool','mountain':'orange','mountain-life':'brown-dark','flow-day':'white-warm','flow-evening':'white-warm','flow':'white-warm','cloud':'white-warm','cloud-studio':'pink','hearty':'white-warm','hearty-life':'pink','rainbow':'blue','rainbow-2':'blue','rainbow-3':'blue','rainbow-4':'blue'};let userCur=-1;
 const GLB=new Set(['cloud', 'napkins', 'cup', 'flow-day', 'hearty', 'hs-arch', 'hs-archmini', 'hs-box', 'hs-classic', 'hs-hex', 'hs-mini', 'hs-trio', 'lit-blob', 'lit-click', 'lit-edge', 'lit-megapuff', 'lit-puff', 'lit-spike', 'lit-spin', 'lit-twist', 'mountain', 'phone-heart', 'phone-monstera', 'planti-arch', 'planti-gali', 'planti-holy', 'rainbow', 'sign-duo', 'sign-sticky', 'sign-trio', 'special-anubi', 'special-koi', 'things']);
 const dimsOf=it=>!live(it)?[]:(it.dim||(DIMS.has(it.img)?[it.img]:[]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -335,7 +336,7 @@ function paint(c,k=0){if(k)pick2=c;else pick=c;const mv=VM.querySelector('model-
 function refreshCta(){const it=list[cur],cta=VB.querySelector('.cta');if(!it||!cta||it.build||!live(it))return;let ex=it.x;if(mode==='3d'&&has3d(it)&&pick){ex=it.parts&&pick2?'צבע '+it.parts[0]+': '+pick.name+'\nצבע '+it.parts[1]+': '+pick2.name:'צבע: '+pick.name}cta.href=wa(it.o||it.n,ex,qty)}
 function setQty(d){qty=Math.min(99,Math.max(1,qty+d));const o=document.getElementById('qtyn');if(o)o.textContent=qty;refreshCta()}
 function setMode(m){mode=m;show(cur,pic,true)}
-function show(i,p=0,keep){const nm=!keep;if(nm){cur=(i+list.length)%list.length;mode='img';qty=1}pic=p;const it=list[cur],ps=pics(it);
+function show(i,p=0,keep){const nm=!keep;if(nm){cur=(i+list.length)%list.length;mode='img';qty=1;userCur=-1}pic=p;const it=list[cur],ps=pics(it);
  if(nm){history.state&&history.state.pv||history.pushState({pv:1},'');gc('/מוצר/'+it.img,'צפייה: '+(it.cat.id==='lighters'?'לייטרס ':'')+it.n)}
  const d3=mode==='3d'&&has3d(it);
  if(d3&&!COLS){fetch('colors.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[{id:'orange',name:'כתום',hex:'#ff7a1a',stock:true}]).then(j=>{COLS=j;show(cur,pic,true)});return}
@@ -343,7 +344,7 @@ function show(i,p=0,keep){const nm=!keep;if(nm){cur=(i+list.length)%list.length;
  document.getElementById('vmode').style.display=has3d(it)?'':'none';
   if(d3){VM.innerHTML=`<model-viewer src="models/${g3(it)}.glb" camera-controls auto-rotate shadow-intensity="1" exposure="1.05" camera-orbit="30deg 70deg auto" interaction-prompt="none" alt="${esc(it.n)} בתלת־ממד"></model-viewer><div class="mvload" id="mvload" role="status">טוען תלת־ממד…</div>`;
   const ld=document.getElementById('mvload');
-  loadMV().then(()=>{const mv=VM.querySelector('model-viewer');if(!mv)return;mv.addEventListener('load',()=>{ld.hidden=true;const d0=COLS.find(c=>c.stock)||COLS[0];paint(pick||d0);if(it.parts)paint(pick2||COLS.filter(c=>c.stock)[1]||d0,1)});mv.addEventListener('error',()=>{ld.textContent='לא הצלחנו לטעון את התלת־ממד. נסו שוב או חזרו לתמונות.'})}).catch(()=>{ld.textContent='לא הצלחנו לטעון את התלת־ממד. נסו שוב או חזרו לתמונות.'})}
+  loadMV().then(()=>{const mv=VM.querySelector('model-viewer');if(!mv)return;mv.addEventListener('load',()=>{ld.hidden=true;const d0=COLS.find(c=>c.stock)||COLS[0];if(userCur!==cur){const dv=[].concat(DEFC[ps[pic]]||[]).map(id=>COLS.find(c=>c.id===id)).filter(Boolean);pick=dv[0]||null;pick2=dv[1]||null}paint(pick||d0);if(it.parts)paint(pick2||COLS.filter(c=>c.stock)[1]||d0,1)});mv.addEventListener('error',()=>{ld.textContent='לא הצלחנו לטעון את התלת־ממד. נסו שוב או חזרו לתמונות.'})}).catch(()=>{ld.textContent='לא הצלחנו לטעון את התלת־ממד. נסו שוב או חזרו לתמונות.'})}
  else{VM.innerHTML='<img id="vimg" alt="">';VI=document.getElementById('vimg');VI.src=`img/${ps[pic]}.webp`;VI.classList.toggle('soon',!live(it));VI.alt=it.n;}
  VB.style.setProperty('--c',it.cat.c);
  const colsHtml=d3&&COLS?`${(it.parts||[null]).map((pn,k)=>`${pn?`<div class="vpart">${esc(pn)}</div>`:''}<div class="vcols" data-k="${k}">${COLS.map(c=>`<button type="button" data-id="${c.id}" class="${c.stock?'':'out'}" style="background:${c.hex}" aria-pressed="false" aria-label="${esc((pn?pn+': ':'')+c.name+(c.stock?'':' · אזל זמנית'))}"></button>`).join('')}</div><div class="vcoln" id="vcoln${k}"></div>`).join('')}<div class="vhint">גררו כדי לסובב · הצבעים להמחשה בלבד</div>`:'';
@@ -376,7 +377,7 @@ function dimClose(){DV.classList.remove('open');V.inert=false;const b=document.g
 
 document.getElementById('dclose').onclick=dimClose;
 DV.addEventListener('click',e=>{if(e.target===DV)dimClose()});
-VB.addEventListener('click',e=>{if(e.target.closest('#shr')){shareIt();return}const qb=e.target.closest('[data-q]');if(qb){setQty(+qb.dataset.q);return}const pb=e.target.closest('[data-pk]');if(pb){PK=pb.dataset.pk;VB.querySelectorAll('[data-pk]').forEach(b=>b.setAttribute('aria-pressed',b===pb));refreshCta();return}if(e.target.closest('#dimbtn')){dimOpen();return}const t=e.target.closest('[data-p]');if(t){show(cur,+t.dataset.p,true);return}const c=e.target.closest('.vcols button');if(c)paint(COLS.find(x=>x.id===c.dataset.id),+c.parentNode.dataset.k||0)});
+VB.addEventListener('click',e=>{if(e.target.closest('#shr')){shareIt();return}const qb=e.target.closest('[data-q]');if(qb){setQty(+qb.dataset.q);return}const pb=e.target.closest('[data-pk]');if(pb){PK=pb.dataset.pk;VB.querySelectorAll('[data-pk]').forEach(b=>b.setAttribute('aria-pressed',b===pb));refreshCta();return}if(e.target.closest('#dimbtn')){dimOpen();return}const t=e.target.closest('[data-p]');if(t){show(cur,+t.dataset.p,true);return}const c=e.target.closest('.vcols button');if(c){userCur=cur}if(c)paint(COLS.find(x=>x.id===c.dataset.id),+c.parentNode.dataset.k||0)});
 document.getElementById('vclose').onclick=()=>close();
 document.getElementById('vprev').onclick=()=>show(cur-1);
 document.getElementById('vnext').onclick=()=>show(cur+1);
