@@ -114,6 +114,9 @@ footer img{width:44px}
 .nav a[aria-current]{background:var(--c);color:#0b0a0a}
 body:not([data-view=cat]) .nav{display:none}
 .cat-ic{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 3px var(--c);display:block}.cat-ic img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .steps{margin:0;font-size:clamp(17px,2.4vw,22px);font-weight:700}.hero .steps2{margin:0;font-size:15px}body[data-view=cat] .hero .steps,body[data-view=cat] .hero .steps2{display:none}
+.srch{display:flex;justify-content:center;margin:22px 0 4px}.srch input{width:min(420px,100%);font:inherit;font-size:16px;padding:12px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink)}.srch input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.nores{text-align:center;padding:30px 0}
+.shr{all:unset;cursor:pointer;font-size:15px;text-decoration:underline;text-underline-offset:3px;align-self:center;min-height:44px;display:inline-flex;align-items:center;padding:0 6px}.shr:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 body[data-view=cat] .hero{padding:14px 0}
 body[data-view=cat] .hero h1{font-size:clamp(20px,2.6vw,24px)}body[data-view=cat] .hero .wrap{flex-direction:row;justify-content:center}
 body[data-view=cat] .hero img{width:64px}
@@ -176,6 +179,8 @@ footer nav a{color:var(--ink);text-underline-offset:3px;display:inline-block;pad
 <body>
 <header class="hero"><div class="wrap"><a href="#" aria-label="דף הבית"><img src="img/logotype.webp" alt="זיצר אובג׳קטס"></a>
   <h1>אובג׳קטס עם אופי.</h1>
+  <p class="steps">בוחרים מוצר <span aria-hidden="true">·</span> בוחרים צבע <span aria-hidden="true">·</span> שולחים בוואטסאפ</p>
+  <p class="steps2">מודפס בהזמנה אישית · מוכן לאיסוף תוך עד 5 ימים</p>
 </div></header>
 <nav class="nav" aria-label="ניווט"><div class="wrap navw"><div class="chips" id="chips"></div></div></nav>
 <main class="wrap" id="main"></main>
@@ -196,6 +201,7 @@ footer nav a{color:var(--ink);text-underline-offset:3px;display:inline-block;pad
 const PHONE='972507442704';
 const PKS=['קריית אתא','קדימה־צורן','הרצליה'];let PK='';
 const wa=(item,extra,q)=>`https://api.whatsapp.com/send?phone=${PHONE}&text=`+encodeURIComponent(`היי זיצר! ראיתי את הקטלוג ובא לי להזמין ${item}.\n${extra&&extra.includes('צבע')?'':'צבע: ______\n'}${extra?extra+'\n':''}כמות: ${q||'______'}\nאיסוף מ: ${PK||'______'}\nתודה!`);
+const waSoon=n=>`https://api.whatsapp.com/send?phone=${PHONE}&text=`+encodeURIComponent(`היי זיצר! אשמח שתעדכנו אותי כש${n} יוצא.\nתודה!`);
 const LIT='תוספת שם (+5 ₪): כן / לא\nלולאת מחזיק מפתחות (+5 ₪): כן / לא';
 // מקור: לשונית "מחירון מוצרים" · תמונות: 06 - קטלוג מוצרים
 const CATS=[
@@ -243,12 +249,16 @@ const card=it=>`<article class="card" style="--c:${it.cat.c}">
  <button class="pic${!live(it)?' soon':''}" data-i="${it.i}" aria-label="תמונה מלאה: ${esc(it.n)}"><img loading="lazy" src="img/${it.img}.webp" alt="${esc(it.n)}">${!live(it)?`<span class="badge">בקרוב</span>`:''}${it.more&&live(it)?`<span class="gal" aria-hidden="true">${'<i></i>'.repeat(it.more.length+1)}</span>`:''}</button>
  <div class="meta"><div class="row"><span class="name">${esc(it.n)}</span><span class="price">${it.was?`<s>${it.was} ₪</s>`:''}${it.p} ₪</span></div>
  ${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}
- <a class="cta" href="${it.build||wa(it.o||it.n,it.x)}"${it.build?'':' target="_blank" rel="noopener"'}>${it.build?'בונים קיצ׳יין ‹':'בא לי כזה ‹'}</a></div></article>`;
+ <a class="cta" href="${it.build||(live(it)?wa(it.o||it.n,it.x):waSoon(it.o||it.n))}"${it.build?'':' target="_blank" rel="noopener"'}>${it.build?'בונים קיצ׳יין ‹':live(it)?'בא לי כזה ‹':'עדכנו אותי ‹'}</a></div></article>`;
 const fromPrice=c=>Math.min(...c.shown.map(i=>i.p));
 function home(){
  document.getElementById('chips').innerHTML=shown.map(c=>`<a href="#${c.id}" style="--c:${c.c}">${esc(c.name)}</a>`).join('');
  document.getElementById('main').innerHTML=`<div class="fams">${shown.map(c=>`<a class="fam" href="#${c.id}" style="--c:${c.c}">
-  <span class="fam-img"><img loading="lazy" src="img/${c.cover}.webp" alt=""></span><span class="fam-l"><i><img loading="lazy" src="img/${c.ic?'ic/'+c.id:c.cover}.webp" alt=""></i><span><b>${esc(c.name)}</b><small>מ־${fromPrice(c)} ₪</small></span></span></a>`).join('')}</div>`+CUSTOM;
+  <span class="fam-img"><img loading="lazy" src="img/${c.cover}.webp" alt=""></span><span class="fam-l"><i><img loading="lazy" src="img/${c.ic?'ic/'+c.id:c.cover}.webp" alt=""></i><span><b>${esc(c.name)}</b><small>מ־${fromPrice(c)} ₪</small></span></span></a>`).join('')}</div><div id="sres"></div>`+CUSTOM;
+ const fm=document.querySelector('#main .fams');fm.insertAdjacentHTML('beforebegin','<div class="srch" role="search"><input type="search" id="q" placeholder="חיפוש מוצר" aria-label="חיפוש מוצר" autocomplete="off"></div>');
+ document.getElementById('q').addEventListener('input',e=>{const q=e.target.value.trim(),R=document.getElementById('sres');if(!q){R.innerHTML='';fm.hidden=false;return}
+  const n=x=>x.replace(/[׳'"״\-־ ]/g,'').toLowerCase(),qq=n(q),hits=list.filter(it=>n(it.n+' '+it.cat.name+' '+(it.o||'')+' '+(it.sub||'')).includes(qq));fm.hidden=true;
+  R.innerHTML=hits.length?`<section class="cat" aria-label="תוצאות חיפוש"><div class="grid">${hits.map(card).join('')}</div></section>`:`<p class="nores" role="status">לא נמצאו מוצרים. נסו מילה אחרת, או כתבו לנו בוואטסאפ.</p>`});
  document.title='זיצר אובג׳קטס | קטלוג';document.body.dataset.view='home';}
 function cat(c){
  document.getElementById('chips').innerHTML=`<a href="#" class="back">כל המוצרים ›</a>`+shown.map(x=>`<a href="#${x.id}" style="--c:${x.c}"${x===c?' aria-current="page"':''}>${esc(x.name)}</a>`).join('');
@@ -271,7 +281,7 @@ const has3d=it=>live(it)&&GLB.has(g3(it));
 function loadMV(){return mvP||(mvP=new Promise((r,j)=>{const sc=document.createElement('script');sc.src='js/model-viewer.min.js';sc.onload=r;sc.onerror=j;document.head.appendChild(sc)}))}
 function paint(c,k=0){if(k)pick2=c;else pick=c;const mv=VM.querySelector('model-viewer'),ms=mv&&mv.model&&mv.model.materials,m=ms&&(ms[k]||(k?null:ms[0]));if(m){const p=m.pbrMetallicRoughness;p.setBaseColorFactor(c.hex);p.setMetallicFactor(0);p.setRoughnessFactor(.55)}
  const n=document.getElementById('vcoln'+k);if(n)n.textContent=c.name+(c.stock?'':' · אזל זמנית');document.querySelectorAll('.vcols[data-k="'+k+'"] button').forEach(b=>{const on=b.dataset.id===c.id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});refreshCta()}
-function refreshCta(){const it=list[cur],cta=VB.querySelector('.cta');if(!it||!cta||it.build)return;let ex=it.x;if(mode==='3d'&&has3d(it)&&pick){ex=it.parts&&pick2?'צבע '+it.parts[0]+': '+pick.name+'\nצבע '+it.parts[1]+': '+pick2.name:'צבע: '+pick.name}cta.href=wa(it.o||it.n,ex,qty)}
+function refreshCta(){const it=list[cur],cta=VB.querySelector('.cta');if(!it||!cta||it.build||!live(it))return;let ex=it.x;if(mode==='3d'&&has3d(it)&&pick){ex=it.parts&&pick2?'צבע '+it.parts[0]+': '+pick.name+'\nצבע '+it.parts[1]+': '+pick2.name:'צבע: '+pick.name}cta.href=wa(it.o||it.n,ex,qty)}
 function setQty(d){qty=Math.min(99,Math.max(1,qty+d));const o=document.getElementById('qtyn');if(o)o.textContent=qty;refreshCta()}
 function setMode(m){mode=m;show(cur,pic,true)}
 function show(i,p=0,keep){const nm=!keep;if(nm){cur=(i+list.length)%list.length;mode='img';qty=1}pic=p;const it=list[cur],ps=pics(it);
@@ -291,8 +301,9 @@ function show(i,p=0,keep){const nm=!keep;if(nm){cur=(i+list.length)%list.length;
  ${colsHtml}
  ${!d3&&ps.length>1?`<div class="thumbs">${ps.map((s,k)=>`<button data-p="${k}" aria-current="${k===pic}" aria-label="תמונה ${k+1}"><img src="img/${s}.webp" alt=""></button>`).join('')}</div>`:''}
  ${dimsOf(it).length?`<button class="dimbtn" id="dimbtn" type="button">מידות מוצר ‹</button>`:''}
- ${it.build?'':`<div class="qty" role="group" aria-label="כמות"><button type="button" data-q="-1" aria-label="פחות">−</button><span id="qtyn" aria-live="polite">${qty}</span><button type="button" data-q="1" aria-label="יותר">+</button><span class="qtl">כמות</span></div><div class="pk" role="group" aria-label="נקודת איסוף"><span class="qtl">איפה תאספו?</span>${PKS.map(x=>`<button type="button" data-pk="${x}" aria-pressed="${PK===x}">${x}</button>`).join('')}</div>`}
- <a class="cta" href="${it.build||wa(it.o||it.n,it.x,qty)}"${it.build?'':' target="_blank" rel="noopener"'}>${it.build?'בונים קיצ׳יין ‹':'בא לי כזה ‹'}</a>
+ ${it.build||!live(it)?'':`<div class="qty" role="group" aria-label="כמות"><button type="button" data-q="-1" aria-label="פחות">−</button><span id="qtyn" aria-live="polite">${qty}</span><button type="button" data-q="1" aria-label="יותר">+</button><span class="qtl">כמות</span></div><div class="pk" role="group" aria-label="נקודת איסוף"><span class="qtl">איפה תאספו?</span>${PKS.map(x=>`<button type="button" data-pk="${x}" aria-pressed="${PK===x}">${x}</button>`).join('')}</div>`}
+ <a class="cta" href="${it.build||(live(it)?wa(it.o||it.n,it.x,qty):waSoon(it.o||it.n))}"${it.build?'':' target="_blank" rel="noopener"'}>${it.build?'בונים קיצ׳יין ‹':live(it)?'בא לי כזה ‹':'עדכנו אותי כשזה יוצא ‹'}</a>
+ <button type="button" class="shr" id="shr">שיתוף המוצר</button><span class="vinfo" id="shrok" role="status"></span>
  <p class="vinfo" style="margin-bottom:8px">הצבעים בתמונות להמחשה בלבד, ועשויים להיות שונים מעט במוצר עצמו.</p>
  <p class="vinfo">איסוף עצמי בתיאום · מוכן תוך עד 5 ימים · <a href="shipping.html">איסוף, תשלום והחזרות</a></p>`;
  if(!V.classList.contains('open')){last=document.activeElement;V.classList.add('open');BG.forEach(e=>e.inert=true);document.body.style.overflow='hidden';document.getElementById('vclose').focus()}
@@ -305,11 +316,14 @@ const DV=document.getElementById('dimv');
 function dimOpen(){const it=list[cur];document.getElementById('dtitle').textContent='מידות מוצר · '+it.n;
  document.getElementById('dimgs').innerHTML=dimsOf(it).map(d=>`<img src="img/dim/${d}.webp" alt="שרטוט מידות: ${esc(it.n)}">`).join('');
  DV.classList.add('open');V.inert=true;document.getElementById('dclose').focus()}
+function shareIt(){const it=list[cur],u='https://zitzerobjects.github.io/p/'+it.img+'.html',t=(it.cat.id==='lighters'?'לייטרס '+it.n:it.n)+' | זיצר אובג׳קטס';
+ if(navigator.share){navigator.share({title:t,url:u}).catch(()=>{});return}
+ const ok=document.getElementById('shrok');(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{ok.textContent='הקישור הועתק'},()=>{ok.textContent=u})}
 function dimClose(){DV.classList.remove('open');V.inert=false;const b=document.getElementById('dimbtn');b&&b.focus()}
 
 document.getElementById('dclose').onclick=dimClose;
 DV.addEventListener('click',e=>{if(e.target===DV)dimClose()});
-VB.addEventListener('click',e=>{const qb=e.target.closest('[data-q]');if(qb){setQty(+qb.dataset.q);return}const pb=e.target.closest('[data-pk]');if(pb){PK=pb.dataset.pk;VB.querySelectorAll('[data-pk]').forEach(b=>b.setAttribute('aria-pressed',b===pb));refreshCta();return}if(e.target.closest('#dimbtn')){dimOpen();return}const t=e.target.closest('[data-p]');if(t){show(cur,+t.dataset.p,true);return}const c=e.target.closest('.vcols button');if(c)paint(COLS.find(x=>x.id===c.dataset.id),+c.parentNode.dataset.k||0)});
+VB.addEventListener('click',e=>{if(e.target.closest('#shr')){shareIt();return}const qb=e.target.closest('[data-q]');if(qb){setQty(+qb.dataset.q);return}const pb=e.target.closest('[data-pk]');if(pb){PK=pb.dataset.pk;VB.querySelectorAll('[data-pk]').forEach(b=>b.setAttribute('aria-pressed',b===pb));refreshCta();return}if(e.target.closest('#dimbtn')){dimOpen();return}const t=e.target.closest('[data-p]');if(t){show(cur,+t.dataset.p,true);return}const c=e.target.closest('.vcols button');if(c)paint(COLS.find(x=>x.id===c.dataset.id),+c.parentNode.dataset.k||0)});
 document.getElementById('vclose').onclick=()=>close();
 document.getElementById('vprev').onclick=()=>show(cur-1);
 document.getElementById('vnext').onclick=()=>show(cur+1);
@@ -320,6 +334,7 @@ document.getElementById('m3d').onclick=()=>setMode('3d');
 document.addEventListener('keydown',e=>{if(DV.classList.contains('open')){if(e.key==='Escape')dimClose();return}if(!V.classList.contains('open'))return;
  if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(cur+1);else if(e.key==='ArrowRight')show(cur-1)});
 window.addEventListener('hashchange',route);route();
+(()=>{const p=new URLSearchParams(location.search).get('p');if(!p)return;const it=list.find(x=>x.img===p);history.replaceState(null,'',location.pathname+location.hash);if(it)show(it.i)})();
 // swipe: never while rotating the 3D model; on a photo with a gallery it changes the photo, elsewhere the product
 let sx=null,sy=0,st=null;V.addEventListener('touchstart',e=>{st=e.target;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 V.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy,t=st;sx=null;
