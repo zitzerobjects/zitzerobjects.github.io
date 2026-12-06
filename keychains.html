@@ -43,8 +43,10 @@ input[type=text]{font:inherit;font-size:20px;padding:10px 14px;border:1.5px soli
 .ib svg{width:100%;height:100%;fill:currentColor}.ib.on{background:#eeece4;box-shadow:0 0 0 2px var(--ink)}
 .cta{display:flex;align-items:center;justify-content:center;width:fit-content;min-width:220px;max-width:100%;margin:26px auto 0;text-align:center;background:#60eda8;color:#0b0a0a;text-decoration:none;font-size:18px;font-weight:700;padding:0 34px;min-height:52px;border-radius:999px}
 .sum{color:var(--mut);font-size:14px;margin-top:8px;text-align:center}
+.mini{display:none}
+@media(max-width:700px){.mini{position:fixed;top:0;inset-inline:0;z-index:30;height:84px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:6px 14px;transform:translateY(-110%);transition:transform .25s ease;pointer-events:none}.mini.on{transform:none}.mini svg{height:100%;width:auto;max-width:100%;display:block}}
 </style>
-<link rel="stylesheet" href="fx.css?v=2">
+<link rel="stylesheet" href="fx.css?v=3">
 <script>window.goatcounter={no_onload:true};window.gcq=[];window.gc=function(path,title,ev){var o={path:path,title:title||document.title,event:!!ev};if(window.goatcounter.count)try{window.goatcounter.count(o)}catch(e){}else gcq.push(o)};</script>
 <script data-goatcounter="https://zitzerobjects.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="gcq.forEach(function(o){try{goatcounter.count(o)}catch(e){}});gcq=[]"></script>
 </head><body>
@@ -411,6 +413,7 @@ input[type=text]{font:inherit;font-size:20px;padding:10px 14px;border:1.5px soli
 <main>
 <h1>בונים קיצ׳יין</h1>
 <p class="sub">מקלידים שם, בוחרים פונט, אייקון וצבע, ורואים הכול מיד.</p>
+<div class="mini" id="mini" aria-hidden="true"></div>
 <section class="hero"><div class="stage" id="stage"><div class="rot" id="rot"></div></div>
 <div class="price" id="pp">20 ₪</div><div class="pn" id="pd">שם בלבד</div><div class="pn" id="bk"></div>
 <input type="text" id="nm" value="זיצר אובג׳קטס" maxlength="20" aria-label="השם על הקיצ׳יין" autocomplete="off">
@@ -483,12 +486,13 @@ const mid='hm'+Math.random().toString(36).slice(2,7);const mm=mk('mask',{id:mid,
 const mr=document.createElementNS(NS,'rect');mr.setAttribute('x',-3000);mr.setAttribute('y',-3000);mr.setAttribute('width',9000);mr.setAttribute('height',9000);mr.setAttribute('fill','#fff');mm.appendChild(mr);
 const mh=document.createElementNS(NS,'circle');mh.setAttribute('cx',holeX);mh.setAttribute('cy',cy);mh.setAttribute('r',16);mh.setAttribute('fill','#000');mm.appendChild(mh);
 gb.setAttribute('mask','url(#'+mid+')');
-const bx=g.getBBox();s.setAttribute('viewBox',(bx.x-P-6)+' '+(bx.y-P-6)+' '+(bx.width+2*P+12)+' '+(bx.height+2*P+12));rot.innerHTML='';rot.style.aspectRatio=(bx.width+2*P+12)+'/'+(bx.height+2*P+12);const D1=16,D2=8;
+const bx=g.getBBox();s.setAttribute('viewBox',(bx.x-P-6)+' '+(bx.y-P-6)+' '+(bx.width+2*P+12)+' '+(bx.height+2*P+12));rot.innerHTML='';rot.style.aspectRatio=(bx.width+2*P+12)+'/'+(bx.height+2*P+12);const D1=16,D2=8;{const mn=document.getElementById('mini');mn.innerHTML='';const mc=s.cloneNode(true);mn.appendChild(mc)}
 const part=(keep,drop)=>{const c=s.cloneNode(true);const cg=c.firstChild;[...cg.children].forEach((x,k)=>{if(k===drop)cg.removeChild(x)});c.setAttribute('class','ly');return c};
 for(let i=D1;i>=0;i--){const c=part(0,1);c.style.transform='translateZ(-'+i*0.9+'px)';c.style.filter='brightness('+(0.72+0.28*(D1-i)/D1)+')';rot.appendChild(c)}
 for(let j=1;j<=D2;j++){const c=part(1,0);c.style.transform='translateZ('+j*0.9+'px)';c.style.filter='brightness('+(0.7+0.3*j/D2)+')';rot.appendChild(c)}
 if(st.ph&&st.bk){const bs=part(0,1);const cg=bs.firstChild;const bxm=bx.x+bx.width/2;const tt=document.createElementNS(NS,'text');tt.setAttribute('font-family',ff);tt.setAttribute('font-size',FS*0.55);tt.setAttribute('text-anchor','middle');tt.setAttribute('x',0);tt.setAttribute('y',0);tt.setAttribute('fill',tx);tt.setAttribute('direction','rtl');tt.setAttribute('transform','translate('+(2*bxm)+','+(cy+FS*0.18)+') scale(-1,1) translate('+bxm+',0)');tt.textContent=st.bk;cg.appendChild(tt);bs.style.transform='translateZ(-'+(D1*0.9+0.6)+'px)';rot.appendChild(bs)}
 }
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){document.getElementById('mini').classList.toggle('on',!es[0].isIntersecting&&es[0].boundingClientRect.top<0)}).observe(document.getElementById('stage'));
 const stg=$('stage'),rt=$('rot');let ry=-18,rx=8,drag=null,auto=true;
 function tr(){rt.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)'}tr();
 stg.style.touchAction='pan-y';stg.style.cursor='grab';stg.style.userSelect='none';
@@ -498,5 +502,5 @@ const end=()=>{drag=null;stg.style.cursor='grab'};stg.addEventListener('pointeru
 let tk=0;setInterval(()=>{if(auto){tk+=0.03;ry=Math.sin(tk)*28;rx=8+Math.cos(tk*0.8)*5;tr()}},30);
 if(document.fonts)document.fonts.addEventListener('loadingdone',()=>up());
 draw();up();
-</script><script src="fx.js?v=2" defer></script>
+</script><script src="fx.js?v=3" defer></script>
 </body></html>

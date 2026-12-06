@@ -1,10 +1,13 @@
 /* Zitzer FX: playful, "printed layer by layer" motion. Everything is off for prefers-reduced-motion. */
 @media (min-width:640px){.menu ul{justify-content:center}.menu .mt{margin-inline-start:0}}
 @media (prefers-reduced-motion:no-preference){
-/* buttons: pastel colour cycle on hover (mint, lilac, pink, lime), no black */
-.custom a,.btn,a.cta,button.cta,.kcb-go,.menu a.talk,.backpill,.vtop button,.nav .back,.dimbtn,.tg,.totop,.fab{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
-.custom a:hover,.btn:hover,a.cta:hover,button.cta:hover,.kcb-go:hover,.menu a.talk:hover,.backpill:hover,.vtop button:hover,.nav .back:hover,.dimbtn:hover,.tg:hover,.fab:hover{transform:translateY(-2px) scale(1.05);animation:cyc 2.8s linear infinite;color:#0b0a0a}
-.btn:active,a.cta:active,button.cta:active,.kcb-go:active,.menu a.talk:active,.backpill:active,.vtop button:active,.nav .back:active,.dimbtn:active,.tg:active,.fab:active{transform:translateY(1px) scale(.97)}
+/* buttons: static = black outline + own colour; hover = tilt, layered shadow, pastel colour cycle; click = back to static */
+.custom a,.btn,a.cta,button.cta,.kcb-go,.menu a.talk,.backpill,.vtop button,.nav .back,.dimbtn,.tg,.fab{border:2px solid #0b0a0a;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease}
+@media (hover:hover){
+.custom a:hover,.btn:hover,a.cta:hover,button.cta:hover,.kcb-go:hover,.menu a.talk:hover,.backpill:hover,.vtop button:hover,.nav .back:hover,.dimbtn:hover,.tg:hover,.fab:hover{transform:scale(1.06) rotate(-2deg);box-shadow:0 3px 0 #0b0a0a,0 6px 0 rgba(11,10,10,.35);animation:cyc 2.8s linear infinite;color:#0b0a0a}
+.kcb:hover .kcb-go{transform:scale(1.06) rotate(-2deg);box-shadow:0 3px 0 #0b0a0a,0 6px 0 rgba(11,10,10,.35);animation:cyc 2.8s linear infinite;color:#0b0a0a}
+}
+.custom a:active,.btn:active,a.cta:active,button.cta:active,.kcb-go:active,.menu a.talk:active,.backpill:active,.vtop button:active,.nav .back:active,.dimbtn:active,.tg:active,.fab:active,.kcb:active .kcb-go{transform:translateY(3px) scale(.98)!important;box-shadow:none!important;animation:none!important}
 @keyframes cyc{0%,100%{background-color:#60eda8}25%{background-color:#ac9afc}50%{background-color:#fe9fbe}75%{background-color:#effb8d}}
 .kcb-go{animation:nudge 2.8s ease-in-out infinite}
 @keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateX(-5px) rotate(-1.5deg)}90%{transform:translateX(2px)}}
