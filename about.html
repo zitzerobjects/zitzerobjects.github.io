@@ -17,19 +17,19 @@
 @font-face{font-family:Rubik;font-weight:800;font-display:swap;src:url(fonts/rubik-hebrew-800-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:Rubik;font-weight:800;font-display:swap;src:url(fonts/rubik-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
 *{box-sizing:border-box}
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf5,#141311);--ink:light-dark(#0b0a0a,#f4f2ec);--mute:light-dark(#6b6864,#a9a59d);--lime:#effb8d;--lilac:#ac9afc;--mint:#60eda8;--pink:#fe9fbe;--peach:#ffbaa2}
+:root{color-scheme:light dark;--bg:light-dark(#f6e7d6,#141311);--ink:light-dark(#0b0a0a,#f4f2ec);--mute:light-dark(#6b6864,#a9a59d);--lime:#effb8d;--lilac:#ac9afc;--mint:#60eda8;--pink:#fe9fbe;--peach:#ffbaa2}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 Rubik,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .back{display:inline-block;margin:16px 18px;font-weight:700;font-size:15px;text-decoration:none;position:absolute;inset-block-start:0;inset-inline-start:0;z-index:2}
 .back:focus-visible,.btn:focus-visible{outline:3px solid #0b0a0a;outline-offset:3px}
-.hero{text-align:center;padding:76px 20px 8px;position:relative}
+.hero{text-align:center;padding:76px 20px 0;position:relative}
 .hero img{width:64px;display:block;margin:0 auto 22px}
 .hero h1{font-size:clamp(44px,11vw,88px);line-height:1.04;font-weight:800;margin:0 0 14px;letter-spacing:-.01em}
-.hero p{font-size:clamp(19px,3.4vw,26px);margin:0 auto;max-width:560px;line-height:1.4;font-weight:500}
+.hd{display:grid;width:fit-content;max-width:100%;margin:0 auto}.hd h1{margin:0 0 18px}.hd .lead{width:0;min-width:100%;margin:0 0 22px;font-size:clamp(17px,2.6vw,22px);line-height:1.5;font-weight:700}.sq{text-decoration:underline wavy #ff2e2d;text-decoration-thickness:2px;text-underline-offset:7px;text-decoration-skip-ink:none}.hero p{font-size:clamp(19px,3.4vw,26px);margin:0 auto;max-width:560px;line-height:1.4;font-weight:500}
 .story{max-width:640px;margin:0 auto;padding:44px 22px 0}
 .story p{margin:0 0 20px;font-size:clamp(19px,2.8vw,22px);line-height:1.65}
 .story .lead{font-size:clamp(22px,3.4vw,28px);font-weight:700;line-height:1.4}
-.story .born{font-weight:800;font-size:clamp(24px,4vw,32px);line-height:1.3;margin-top:30px}
+.born{text-align:center;margin:34px 22px 0}.born span{display:inline-block;background:var(--mint);color:#0b0a0a;font-weight:800;font-size:clamp(22px,4.6vw,34px);line-height:1.25;padding:12px 28px;border-radius:22px}
 .reel{overflow:hidden;margin:44px 0 0;direction:ltr}
 .track{display:flex;gap:clamp(10px,2vw,16px);width:max-content;padding-inline-end:clamp(10px,2vw,16px);animation:slide 60s linear infinite}
 .reel:hover .track{animation-play-state:paused}
@@ -49,18 +49,18 @@ footer a{margin:0 8px}
 <header class="hero">
 <a class="back" href="./">‹ חזרה לקטלוג</a>
 <img src="img/logo.webp" alt="">
-<h1>היי, נייס טו מיט!</h1>
-<p>אנחנו עומרי וטל, הזוג שמאחורי זיצר אובג׳קטס.</p>
+<div class="hd"><h1>היי, נייס טו מיט!</h1>
+<p class="lead">אנחנו מעצבים ומייצרים אובג׳קטים בהדפסת <span style="white-space:nowrap">תלת־ממד</span>, שמשלבים צבע, אופי ושימושיות.</p></div>
+<p>אנחנו עומרי וטל, הזוג שמאחורי <b class="sq" style="white-space:nowrap">זיצר אובג׳קטס</b>.</p>
 </header>
 <main>
 <section class="story">
-<p class="lead">אנחנו מעצבים ומייצרים אובג׳קטים בהדפסת <span style="white-space:nowrap">תלת־ממד</span>, שמשלבים צבע, אופי ושימושיות.</p>
 <p>התחלנו מצורך פשוט. בבית היו דברים קטנים ויומיומיים שחיפשנו להם פתרון, וכל מה שמצאנו בחוץ היה סטוק, בלי קשר אלינו. אז החלטנו ליצור בעצמנו.</p>
 <p>מהר מאוד זה הפסיק להיות רק פתרון. הוספנו צבע, סגנון ואופי, עד שכל אובג׳קט הרגיש שלנו.</p>
-<p class="born">ככה נולד זיצר אובג׳קטס.</p>
 </section>
+<div class="born"><span>ככה נולד זיצר אובג׳קטס.</span></div>
 <div class="reel"><div class="track"><img src="img/cup-life.webp" alt="" loading="lazy"><img src="img/planti-arch-life.webp" alt="" loading="lazy"><img src="img/things-life.webp" alt="" loading="lazy"><img src="img/hearty-life.webp" alt="" loading="lazy"><img src="img/napkins-life.webp" alt="" loading="lazy"><img src="img/mountain-life.webp" alt="" loading="lazy"><img src="img/sign-duo-life.webp" alt="" loading="lazy"><img src="img/phone-heart-life.webp" alt="" loading="lazy"><img src="img/planti-gali-life.webp" alt="" loading="lazy"><img src="img/sign-sticky-life.webp" alt="" loading="lazy"><span style="display:contents" aria-hidden="true"><img src="img/cup-life.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/planti-arch-life.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/things-life.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/hearty-life.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/napkins-life.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/mountain-life.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/sign-duo-life.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/phone-heart-life.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/planti-gali-life.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/sign-sticky-life.webp" alt="" loading="lazy" aria-hidden="true"></span></div></div>
-<p class="punch">כי גם לדברים הקטנים מגיעה אישיות גדולה.</p>
+<p class="punch">כי גם לדברים הקטנים מגיעה <span class="sq">אישיות גדולה</span>.</p>
 <div class="cta">
 <a class="btn main" href="./">לקטלוג</a>
 <a class="btn" href="https://api.whatsapp.com/send?phone=972507442704" target="_blank" rel="noopener">נשמח לשמוע מכם בוואטסאפ</a>
