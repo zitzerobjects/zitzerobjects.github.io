@@ -60,7 +60,7 @@ a{color:inherit}
 .cat-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:16px}
 .cat h2{margin:0;font-size:clamp(28px,4.4vw,40px);line-height:1.05;font-weight:800}
 .cat h2::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--c);margin-inline-end:.3em;vertical-align:.08em}
-.cat .note{color:var(--mute);font-size:15px}
+.cat .note{color:var(--mute);font-size:15px}.cat .fine{color:var(--mute);font-size:13px;text-align:center;margin:18px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:clamp(10px,1.6vw,18px)}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
@@ -207,7 +207,7 @@ const waSoon=n=>`https://api.whatsapp.com/send?phone=${PHONE}&text=`+encodeURICo
 const LIT='תוספת שם (+5 ₪): כן / לא\nלולאת מחזיק מפתחות (+5 ₪): כן / לא';
 // מקור: לשונית "מחירון מוצרים" · תמונות: 06 - קטלוג מוצרים
 const CATS=[
- {id:'lighters',cover:'lighters',name:'לייטרס',c:'var(--orange)',ic:1,note:'מתאים למצית CP12 · המחיר לכיסוי בלבד — המצית אינה כלולה',addons:['תוספת שם +5 ₪','תוספת לולאה +5 ₪'],items:[
+ {id:'lighters',cover:'lighters',name:'לייטרס',c:'var(--orange)',ic:1,note:'המחיר לכיסוי בלבד — המצית אינה כלולה',fine:'הכיסויים מתאימים למצית CP12',addons:['תוספת שם +5 ₪','תוספת לולאה +5 ₪'],items:[
   {n:'טוויסט',p:15,img:'lit-twist',o:'לייטר טוויסט',x:LIT},{n:'ספין',p:15,img:'lit-spin',o:'לייטר ספין',x:LIT},
   {n:'ספייק',p:15,img:'lit-spike',o:'לייטר ספייק',x:LIT},{n:'קליק',p:15,img:'lit-click',o:'לייטר קליק',x:LIT},
   {n:'פאף',p:15,img:'lit-puff',o:'לייטר פאף',x:LIT},{n:'אדג׳',p:15,img:'lit-edge',o:'לייטר אדג׳',x:LIT},
@@ -267,7 +267,7 @@ function cat(c){
  document.getElementById('main').innerHTML=`<section class="cat" style="--c:${c.c}">
  <div class="cat-head">${c.ic?`<i class="cat-ic"><img src="img/ic/${c.id}.webp" alt=""></i>`:''}<h2>${esc(c.name)}</h2>${c.note?`<span class="note">${esc(c.note)}</span>`:''}</div>
  <div class="grid">${c.shown.map(card).join('')}</div>
- ${c.addons?`<div class="addons">${c.addons.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`:''}</section>`+(c.id==='home-objects'?CUSTOM:'');
+ ${c.addons?`<div class="addons">${c.addons.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`:''}${c.fine?`<p class="fine">${esc(c.fine)}</p>`:''}</section>`+(c.id==='home-objects'?CUSTOM:'');
  document.title=c.name+' | זיצר אובג׳קטס';document.body.dataset.view='cat';}
 function route(){if(V.classList.contains('open'))close(true);
  const id=location.hash.slice(1),c=shown.find(x=>x.id===id);c?cat(c):home();gc(c?'/'+c.id:'/',c?c.name:'דף הבית');
