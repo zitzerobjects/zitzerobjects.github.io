@@ -23,7 +23,7 @@ a{color:inherit}
 .back{display:inline-block;margin:16px 18px;font-weight:700;font-size:15px;text-decoration:none;position:absolute;inset-block-start:0;inset-inline-start:0;z-index:2}
 .back:focus-visible,.btn:focus-visible{outline:3px solid #0b0a0a;outline-offset:3px}
 .hero{text-align:center;padding:76px 20px 0;position:relative}
-.hero img{width:64px;display:block;margin:0 auto 22px}
+
 .hero h1{font-size:clamp(44px,11vw,88px);line-height:1.04;font-weight:800;margin:0 0 14px;letter-spacing:-.01em}
 .hd{display:grid;width:fit-content;max-width:100%;margin:0 auto}.hd h1{margin:0 0 18px}.hd .lead{width:0;min-width:100%;margin:0 0 22px;font-size:clamp(17px,2.6vw,22px);line-height:1.5;font-weight:700}.sq{text-decoration:underline wavy #ff2e2d;text-decoration-thickness:2px;text-underline-offset:7px;text-decoration-skip-ink:none}.hero p{font-size:clamp(19px,3.4vw,26px);margin:0 auto;max-width:560px;line-height:1.4;font-weight:500}
 .story{max-width:640px;margin:0 auto;padding:44px 22px 0}
@@ -43,12 +43,32 @@ a{color:inherit}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:0 20px 36px}
 footer a{margin:0 8px}
 @media (max-width:520px){.pics figure:nth-child(2){transform:none}}
+
+.fl{display:block;width:100%;height:100%}
+.deco{position:absolute;pointer-events:none}
+.born{position:relative;display:flex;justify-content:center}
+.born .f1{width:clamp(70px,12vw,96px);height:clamp(70px,12vw,96px);inset-inline-start:calc(50% - 290px);inset-block-start:-30px;color:var(--mint);transform:rotate(-14deg)}
+.punch{position:relative}
+.f2{width:clamp(44px,8vw,64px);height:clamp(44px,8vw,64px);color:var(--lilac);inset-inline-end:max(14px,calc(50% - 340px));inset-block-start:-34px;transform:rotate(12deg)}
+.tag{display:flex;align-items:center;gap:14px;max-width:560px;margin:34px auto 0;padding:0 22px;font-size:17px}
+.tag i{flex:1;height:1px;background:var(--ink);opacity:.45}
+.tag .fm{width:44px;height:44px;position:relative;color:var(--mint);flex:none}
+.tag .fm svg{position:absolute;inset:0;width:100%;height:100%}
+.stamp{position:relative;width:clamp(120px,30vw,150px);aspect-ratio:600/590;margin:0 auto 22px}
+.stamp .ring,.stamp .core{position:absolute;display:block}
+.stamp .ring{inset:0;width:100%;height:100%;animation:spin 36s linear infinite}
+.stamp .core{left:17%;top:16.3%;width:63.7%;height:auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-color-scheme:dark){.stamp img{filter:invert(1)}}
+@media (prefers-reduced-motion:reduce){.stamp .ring{animation:none}}
+@media (max-width:520px){.born .f1{inset-inline-start:6px;inset-block-start:-44px}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="fl" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="50.0" cy="23.0" r="21"/><circle cx="71.1" cy="33.2" r="21"/><circle cx="76.3" cy="56.0" r="21"/><circle cx="61.7" cy="74.3" r="21"/><circle cx="38.3" cy="74.3" r="21"/><circle cx="23.7" cy="56.0" r="21"/><circle cx="28.9" cy="33.2" r="21"/><circle cx="50" cy="50" r="30"/></g></symbol><symbol id="face" viewBox="0 0 100 100"><g fill="none" stroke="#0b0a0a" stroke-width="5.5" stroke-linecap="round"><path d="M38 52c3 12 20 16 27-1 2-5 2-10 0-15"/><path d="M38 40l1 4"/><path d="M50 33l5-3"/></g></symbol></svg>
 <header class="hero">
 <a class="back" href="./">‹ חזרה לקטלוג</a>
-<img src="img/logo.webp" alt="">
+<div class="stamp" role="img" aria-label="זיצר אובג׳קטס"><img class="ring" src="img/logo-ring.webp" alt=""><img class="core" src="img/logo.webp" alt=""></div>
 <div class="hd"><h1>היי, נייס טו מיט!</h1>
 <p class="lead">אנחנו מעצבים ומייצרים אובג׳קטים בהדפסת <span style="white-space:nowrap">תלת־ממד</span>, שמשלבים צבע, אופי ושימושיות.</p></div>
 <p>אנחנו עומרי וטל, הזוג שמאחורי <b class="sq" style="white-space:nowrap">זיצר אובג׳קטס</b>.</p>
@@ -58,9 +78,10 @@ footer a{margin:0 8px}
 <p>התחלנו מצורך פשוט. בבית היו דברים קטנים ויומיומיים שחיפשנו להם פתרון, וכל מה שמצאנו בחוץ היה סטוק, בלי קשר אלינו. אז החלטנו ליצור בעצמנו.</p>
 <p>מהר מאוד זה הפסיק להיות רק פתרון. הוספנו צבע, סגנון ואופי, עד שכל אובג׳קט הרגיש שלנו.</p>
 </section>
-<div class="born"><span>ככה נולד זיצר אובג׳קטס.</span></div>
+<div class="born"><svg class="deco f1" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl" class="fl"/><use href="#face"/></svg><span>ככה נולד זיצר אובג׳קטס.</span></div>
 <div class="reel"><div class="track"><img src="img/cup-life.webp" alt="" loading="lazy"><img src="img/planti-arch-life.webp" alt="" loading="lazy"><img src="img/things-life.webp" alt="" loading="lazy"><img src="img/hearty-life.webp" alt="" loading="lazy"><img src="img/napkins-life.webp" alt="" loading="lazy"><img src="img/mountain-life.webp" alt="" loading="lazy"><img src="img/sign-duo-life.webp" alt="" loading="lazy"><img src="img/phone-heart-life.webp" alt="" loading="lazy"><img src="img/planti-gali-life.webp" alt="" loading="lazy"><img src="img/sign-sticky-life.webp" alt="" loading="lazy"><span style="display:contents" aria-hidden="true"><img src="img/cup-life.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/planti-arch-life.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/things-life.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/hearty-life.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/napkins-life.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/mountain-life.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/sign-duo-life.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/phone-heart-life.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/planti-gali-life.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/sign-sticky-life.webp" alt="" loading="lazy" aria-hidden="true"></span></div></div>
-<p class="punch">כי גם לדברים הקטנים מגיעה <span class="sq">אישיות גדולה</span>.</p>
+<p class="punch"><svg class="deco f2" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl"/></svg>כי גם לדברים הקטנים מגיעה <span class="sq">אישיות גדולה</span>.</p>
+<div class="tag"><span>נעים לגעת</span><i></i><span class="fm"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#fl"/></svg><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#face"/></svg></span></div>
 <div class="cta">
 <a class="btn main" href="./">לקטלוג</a>
 <a class="btn" href="https://api.whatsapp.com/send?phone=972507442704" target="_blank" rel="noopener">נשמח לשמוע מכם בוואטסאפ</a>
