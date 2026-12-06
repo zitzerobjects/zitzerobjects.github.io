@@ -151,8 +151,8 @@ body[data-view=cat] .stamp{width:64px}body[data-view=cat] .fl{display:none}
 .garr:focus-visible{outline:3px solid var(--ink)}
 #vprev{inset-inline-start:4px}#vnext{inset-inline-end:4px}
 .vmedia{touch-action:pan-y}
-.vmode{position:absolute;bottom:14px;inset-inline-start:60px;display:flex;gap:6px;background:rgba(255,255,255,.9);padding:5px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.15);z-index:2}
-.vmode button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.vmode{position:absolute;bottom:14px;inset-inline-start:max(10px,calc(50% - 110px));display:flex;gap:6px;background:rgba(255,255,255,.9);padding:5px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.15);z-index:2}
+.vmode button{all:unset;cursor:pointer;min-width:40px;height:40px;padding:0 14px;box-sizing:border-box;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:500;white-space:nowrap}
 .vmode button{color:#0b0a0a}.vmode button[aria-pressed=true]{background:#60eda8;color:#0b0a0a;font-weight:700}.vmode button:focus-visible{outline:3px solid var(--ink)}
 .vmode svg{width:22px;height:22px}
 .view .bar{background:#fff;color:var(--ink);padding:14px max(4vw,16px) 40px;display:grid;gap:12px;max-width:640px;width:100%;margin:0 auto}
@@ -240,7 +240,7 @@ footer nav a{color:var(--ink);text-underline-offset:3px;display:inline-block;pad
   <div class="vtop"><button id="vclose" type="button">‹ חזרה</button></div>
   <div class="vstage"><div class="vmedia" id="vmedia"><img id="vimg" alt=""></div>
    <button class="garr" id="vprev" type="button" aria-label="המוצר הקודם"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="garr" id="vnext" type="button" aria-label="המוצר הבא"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-   <div class="vmode" id="vmode"><button id="mimg" type="button" aria-label="תמונות" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></button><button id="m3d" type="button" aria-label="תלת־ממד" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12l8.5-4.7M12 12L3.5 7.3M12 12v9.5"/></svg></button></div></div>
+   <div class="vmode" id="vmode"><button id="mimg" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><span>תמונות</span></button><button id="m3d" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12l8.5-4.7M12 12L3.5 7.3M12 12v9.5"/></svg><span>סובבו ב-3D</span></button></div></div>
   <div class="bar" id="vbar"></div>
 </div>
 
@@ -339,7 +339,7 @@ function setMode(m){mode=m;show(cur,pic,true)}
 function show(i,p=0,keep){const nm=!keep;if(nm){cur=(i+list.length)%list.length;mode='img';qty=1;userCur=-1}pic=p;const it=list[cur],ps=pics(it);
  if(nm){history.state&&history.state.pv||history.pushState({pv:1},'');gc('/מוצר/'+it.img,'צפייה: '+(it.cat.id==='lighters'?'לייטרס ':'')+it.n)}
  const d3=mode==='3d'&&has3d(it);
- if(d3&&!COLS){fetch('colors.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[{id:'orange',name:'כתום',hex:'#ff7a1a',stock:true}]).then(j=>{COLS=j;show(cur,pic,true)});return}
+ if(has3d(it)&&!COLS){fetch('colors.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[{id:'orange',name:'כתום',hex:'#ff7a1a',stock:true}]).then(j=>{COLS=j;show(cur,pic,true)});return}
  document.getElementById('mimg').setAttribute('aria-pressed',!d3);document.getElementById('m3d').setAttribute('aria-pressed',d3);
  document.getElementById('vmode').style.display=has3d(it)?'':'none';
   if(d3){VM.innerHTML=`<model-viewer src="models/${g3(it)}.glb" camera-controls auto-rotate shadow-intensity="1" exposure="1.05" camera-orbit="30deg 70deg auto" interaction-prompt="none" alt="${esc(it.n)} בתלת־ממד"></model-viewer><div class="mvload" id="mvload" role="status">טוען תלת־ממד…</div>`;
@@ -347,7 +347,7 @@ function show(i,p=0,keep){const nm=!keep;if(nm){cur=(i+list.length)%list.length;
   loadMV().then(()=>{const mv=VM.querySelector('model-viewer');if(!mv)return;mv.addEventListener('load',()=>{ld.hidden=true;const d0=COLS.find(c=>c.stock)||COLS[0];if(userCur!==cur){const dv=[].concat(DEFC[ps[pic]]||[]).map(id=>COLS.find(c=>c.id===id)).filter(Boolean);pick=dv[0]||null;pick2=dv[1]||null}paint(pick||d0);if(it.parts)paint(pick2||COLS.filter(c=>c.stock)[1]||d0,1)});mv.addEventListener('error',()=>{ld.textContent='לא הצלחנו לטעון את התלת־ממד. נסו שוב או חזרו לתמונות.'})}).catch(()=>{ld.textContent='לא הצלחנו לטעון את התלת־ממד. נסו שוב או חזרו לתמונות.'})}
  else{VM.innerHTML='<img id="vimg" alt="">';VI=document.getElementById('vimg');VI.src=`img/${ps[pic]}.webp`;VI.classList.toggle('soon',!live(it));VI.alt=it.n;}
  VB.style.setProperty('--c',it.cat.c);
- const colsHtml=d3&&COLS?`${(it.parts||[null]).map((pn,k)=>`${pn?`<div class="vpart">${esc(pn)}</div>`:''}<div class="vcols" data-k="${k}">${COLS.map(c=>`<button type="button" data-id="${c.id}" class="${c.stock?'':'out'}" style="background:${c.hex}" aria-pressed="false" aria-label="${esc((pn?pn+': ':'')+c.name+(c.stock?'':' · אזל זמנית'))}"></button>`).join('')}</div><div class="vcoln" id="vcoln${k}"></div>`).join('')}<div class="vhint">גררו כדי לסובב · הצבעים להמחשה בלבד</div>`:'';
+ const colsHtml=has3d(it)&&COLS?`${(it.parts||[null]).map((pn,k)=>`${pn?`<div class="vpart">${esc(pn)}</div>`:''}<div class="vcols" data-k="${k}">${COLS.map(c=>`<button type="button" data-id="${c.id}" class="${c.stock?'':'out'}" style="background:${c.hex}" aria-pressed="false" aria-label="${esc((pn?pn+': ':'')+c.name+(c.stock?'':' · אזל זמנית'))}"></button>`).join('')}</div><div class="vcoln" id="vcoln${k}"></div>`).join('')}<div class="vhint">${d3?'גררו כדי לסובב · הצבעים להמחשה בלבד':'בחרו צבע כדי לראות את המוצר בתלת־ממד · הצבעים להמחשה בלבד'}</div>`:'';
  VB.innerHTML=`<div class="row"><h2 class="name" id="vname">${esc(it.cat.id==='lighters'?'לייטרס '+it.n:it.n)}</h2><span class="price">${it.was?`<s>${it.was} ₪</s>`:''}${it.p} ₪</span></div>
  ${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}${it.cat.note?`<div class="sub">${esc(it.cat.note)}</div>`:''}
  ${colsHtml}
@@ -377,7 +377,7 @@ function dimClose(){DV.classList.remove('open');V.inert=false;const b=document.g
 
 document.getElementById('dclose').onclick=dimClose;
 DV.addEventListener('click',e=>{if(e.target===DV)dimClose()});
-VB.addEventListener('click',e=>{if(e.target.closest('#shr')){shareIt();return}const qb=e.target.closest('[data-q]');if(qb){setQty(+qb.dataset.q);return}const pb=e.target.closest('[data-pk]');if(pb){PK=pb.dataset.pk;VB.querySelectorAll('[data-pk]').forEach(b=>b.setAttribute('aria-pressed',b===pb));refreshCta();return}if(e.target.closest('#dimbtn')){dimOpen();return}const t=e.target.closest('[data-p]');if(t){show(cur,+t.dataset.p,true);return}const c=e.target.closest('.vcols button');if(c){userCur=cur}if(c)paint(COLS.find(x=>x.id===c.dataset.id),+c.parentNode.dataset.k||0)});
+VB.addEventListener('click',e=>{if(e.target.closest('#shr')){shareIt();return}const qb=e.target.closest('[data-q]');if(qb){setQty(+qb.dataset.q);return}const pb=e.target.closest('[data-pk]');if(pb){PK=pb.dataset.pk;VB.querySelectorAll('[data-pk]').forEach(b=>b.setAttribute('aria-pressed',b===pb));refreshCta();return}if(e.target.closest('#dimbtn')){dimOpen();return}const t=e.target.closest('[data-p]');if(t){show(cur,+t.dataset.p,true);return}const c=e.target.closest('.vcols button');if(c){userCur=cur;paint(COLS.find(x=>x.id===c.dataset.id),+c.parentNode.dataset.k||0);if(mode!=='3d'&&has3d(list[cur]))setMode('3d')}});
 document.getElementById('vclose').onclick=()=>close();
 document.getElementById('vprev').onclick=()=>show(cur-1);
 document.getElementById('vnext').onclick=()=>show(cur+1);
