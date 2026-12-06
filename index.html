@@ -296,7 +296,7 @@ const shown=CATS.filter(c=>c.shown.length);
 const CUSTOM=`<section class="custom"><div><h2>יש לכם רעיון אחר?</h2><p>מוצר בהתאמה אישית, בצבעים ובגודל שלכם.</p></div>
  <a href="https://api.whatsapp.com/send?phone=${PHONE}&text=${encodeURIComponent('היי זיצר! יש לי רעיון למוצר בהתאמה אישית.\nמה הייתי רוצה להכין: ______\nצבעים: ______\nכמות: ______\nפרטים נוספים: ______\nאשמח לשמוע אם אפשר ומה העלות.')}" target="_blank" rel="noopener">בואו נכין משהו משלכם ‹</a></section>`;
 const card=it=>`<article class="card${it.was?' feat':''}" style="--c:${it.cat.c}">
- <button class="pic${!live(it)?' soon':''}" data-i="${it.i}" aria-label="תמונה מלאה: ${esc(it.n)}"><img loading="lazy" src="img/${it.img}.webp" alt="${esc(it.n)}">${!live(it)?`<span class="badge">בקרוב</span>`:''}${it.was?`<span class="sbadge">סט · חוסכים ${it.was-it.p} ₪</span>`:''}${it.more&&live(it)?`<span class="gal" aria-hidden="true">${'<i></i>'.repeat(it.more.length+1)}</span>`:''}</button>
+ <button class="pic${!live(it)?' soon':''}" data-i="${it.i}" aria-label="תמונה מלאה: ${esc(it.n)}"><img loading="lazy" src="img/${it.img}.webp" alt="${esc(it.n)}">${!live(it)?`<span class="badge">בקרוב</span>`:''}${it.more&&live(it)?`<span class="gal" aria-hidden="true">${'<i></i>'.repeat(it.more.length+1)}</span>`:''}</button>
  <div class="meta"><div class="row"><span class="name">${esc(it.n)}</span><span class="price">${it.was?`<s>${it.was} ₪</s>`:''}${it.p} ₪</span></div>
  ${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}
  <a class="cta" href="${it.build||(live(it)?wa(it.o||it.n,it.x):waSoon(it.o||it.n))}"${it.build?'':' target="_blank" rel="noopener"'}>${it.build?'בונים קיצ׳יין ‹':live(it)?'בא לי כזה ‹':'עדכנו אותי ‹'}</a></div></article>`;
