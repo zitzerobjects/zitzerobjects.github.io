@@ -175,6 +175,8 @@ footer nav a{color:var(--ink);text-underline-offset:3px;display:inline-block;pad
 .fab{position:fixed;inset-inline-start:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;background:#0b7a3e;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}.fab,.fab span{color:#fff!important;opacity:1!important}.fab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .soc{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 </style>
+<script>window.goatcounter={no_onload:true};window.gcq=[];window.gc=function(path,title,ev){var o={path:path,title:title||document.title,event:!!ev};if(window.goatcounter.count)try{window.goatcounter.count(o)}catch(e){}else gcq.push(o)};</script>
+<script data-goatcounter="https://zitzerobjects.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="gcq.forEach(function(o){try{goatcounter.count(o)}catch(e){}});gcq=[]"></script>
 </head>
 <body>
 <header class="hero"><div class="wrap"><a href="#" aria-label="דף הבית"><img src="img/logotype.webp" alt="זיצר אובג׳קטס"></a>
@@ -205,7 +207,7 @@ const waSoon=n=>`https://api.whatsapp.com/send?phone=${PHONE}&text=`+encodeURICo
 const LIT='תוספת שם (+5 ₪): כן / לא\nלולאת מחזיק מפתחות (+5 ₪): כן / לא';
 // מקור: לשונית "מחירון מוצרים" · תמונות: 06 - קטלוג מוצרים
 const CATS=[
- {id:'lighters',cover:'lighters',name:'לייטרס',c:'var(--orange)',ic:1,note:'המחיר לכיסוי בלבד — המצית אינה כלולה',addons:['תוספת שם +5 ₪','תוספת לולאה +5 ₪'],items:[
+ {id:'lighters',cover:'lighters',name:'לייטרס',c:'var(--orange)',ic:1,note:'מתאים למצית CP12 · המחיר לכיסוי בלבד — המצית אינה כלולה',addons:['תוספת שם +5 ₪','תוספת לולאה +5 ₪'],items:[
   {n:'טוויסט',p:15,img:'lit-twist',o:'לייטר טוויסט',x:LIT},{n:'ספין',p:15,img:'lit-spin',o:'לייטר ספין',x:LIT},
   {n:'ספייק',p:15,img:'lit-spike',o:'לייטר ספייק',x:LIT},{n:'קליק',p:15,img:'lit-click',o:'לייטר קליק',x:LIT},
   {n:'פאף',p:15,img:'lit-puff',o:'לייטר פאף',x:LIT},{n:'אדג׳',p:15,img:'lit-edge',o:'לייטר אדג׳',x:LIT},
@@ -268,7 +270,7 @@ function cat(c){
  ${c.addons?`<div class="addons">${c.addons.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`:''}</section>`+(c.id==='home-objects'?CUSTOM:'');
  document.title=c.name+' | זיצר אובג׳קטס';document.body.dataset.view='cat';}
 function route(){if(V.classList.contains('open'))close(true);
- const id=location.hash.slice(1),c=shown.find(x=>x.id===id);c?cat(c):home();
+ const id=location.hash.slice(1),c=shown.find(x=>x.id===id);c?cat(c):home();gc(c?'/'+c.id:'/',c?c.name:'דף הבית');
  const a=document.querySelector('.nav [aria-current]');a&&a.scrollIntoView({inline:'center',block:'nearest'});
  window.scrollTo(0,0);}
 // viewer (full product page)
@@ -285,7 +287,7 @@ function refreshCta(){const it=list[cur],cta=VB.querySelector('.cta');if(!it||!c
 function setQty(d){qty=Math.min(99,Math.max(1,qty+d));const o=document.getElementById('qtyn');if(o)o.textContent=qty;refreshCta()}
 function setMode(m){mode=m;show(cur,pic,true)}
 function show(i,p=0,keep){const nm=!keep;if(nm){cur=(i+list.length)%list.length;mode='img';qty=1}pic=p;const it=list[cur],ps=pics(it);
- if(nm){history.state&&history.state.pv||history.pushState({pv:1},'')}
+ if(nm){history.state&&history.state.pv||history.pushState({pv:1},'');gc('/מוצר/'+it.img,'צפייה: '+(it.cat.id==='lighters'?'לייטרס ':'')+it.n)}
  const d3=mode==='3d'&&has3d(it);
  if(d3&&!COLS){fetch('colors.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[{id:'orange',name:'כתום',hex:'#ff7a1a',stock:true}]).then(j=>{COLS=j;show(cur,pic,true)});return}
  document.getElementById('mimg').setAttribute('aria-pressed',!d3);document.getElementById('m3d').setAttribute('aria-pressed',d3);
@@ -312,6 +314,8 @@ function close(nf,fromPop){if(V.classList.contains('open')){V.classList.remove('
  if(!fromPop&&history.state&&history.state.pv)history.back();if(!nf&&last)last.focus()}
 window.addEventListener('popstate',()=>{if(V.classList.contains('open'))close(true,true)});
 document.getElementById('main').addEventListener('click',e=>{const b=e.target.closest('button.pic');if(b)show(+b.dataset.i)});
+document.addEventListener('click',e=>{const a=e.target.closest('a.cta');if(!a)return;let it=null;if(a.closest('#vbar'))it=list[cur];else{const pc=a.closest('article')&&a.closest('article').querySelector('button.pic');if(pc)it=list[+pc.dataset.i]}
+ if(!it)return;const k=it.build?'בונה':live(it)?'בא לי כזה':'עדכנו אותי';gc('/לחיצה/'+k+'/'+it.img,k+': '+(it.cat.id==='lighters'?'לייטרס ':'')+it.n,true)},true);
 const DV=document.getElementById('dimv');
 function dimOpen(){const it=list[cur];document.getElementById('dtitle').textContent='מידות מוצר · '+it.n;
  document.getElementById('dimgs').innerHTML=dimsOf(it).map(d=>`<img src="img/dim/${d}.webp" alt="שרטוט מידות: ${esc(it.n)}">`).join('');
