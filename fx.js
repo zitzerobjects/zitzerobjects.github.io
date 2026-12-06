@@ -1,3 +1,4 @@
+(function(){var s=document.querySelector('.stamp');if(!s)return;var C=['#ac9afc','#60eda8','#ff2e2d'],k=-1;function go(){var n;do{n=Math.floor(Math.random()*3)}while(n===k);k=n;s.style.setProperty('--lc',C[n])}s.addEventListener('pointerenter',go);s.addEventListener('click',go)})();
 (function(){
 if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
 var d=document,h=d.documentElement;h.classList.add('fx');

@@ -1,14 +1,15 @@
 /* Zitzer FX: playful, "printed layer by layer" motion. Everything is off for prefers-reduced-motion. */
 @media (min-width:640px){.menu ul{justify-content:center}.menu .mt{margin-inline-start:0}}
 @media (prefers-reduced-motion:no-preference){
-.btn,.cta,.kcb-go,.menu a.talk,.backpill,.totop,.fab,.shr{transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease}
-.btn:hover,.cta:hover,.kcb-go:hover,.menu a.talk:hover,.backpill:hover,.fab:hover{transform:scale(1.06) rotate(-2deg);box-shadow:0 3px 0 var(--ink,#0b0a0a),0 6px 0 rgba(11,10,10,.35)}
-.btn:active,.cta:active,.kcb-go:active,.menu a.talk:active,.backpill:active,.fab:active{transform:translateY(3px) scale(.98);box-shadow:none}
-.kcb:hover .kcb-go{transform:scale(1.06) rotate(-2deg);box-shadow:0 3px 0 #60eda8,0 6px 0 rgba(11,10,10,.4)}
+/* buttons: pastel colour cycle on hover (mint, lilac, pink, lime), no black */
+.custom a,.btn,a.cta,button.cta,.kcb-go,.menu a.talk,.backpill,.vtop button,.nav .back,.dimbtn,.tg,.totop,.fab{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.custom a:hover,.btn:hover,a.cta:hover,button.cta:hover,.kcb-go:hover,.menu a.talk:hover,.backpill:hover,.vtop button:hover,.nav .back:hover,.dimbtn:hover,.tg:hover,.fab:hover{transform:translateY(-2px) scale(1.05);animation:cyc 2.8s linear infinite;color:#0b0a0a}
+.btn:active,a.cta:active,button.cta:active,.kcb-go:active,.menu a.talk:active,.backpill:active,.vtop button:active,.nav .back:active,.dimbtn:active,.tg:active,.fab:active{transform:translateY(1px) scale(.97)}
+@keyframes cyc{0%,100%{background-color:#60eda8}25%{background-color:#ac9afc}50%{background-color:#fe9fbe}75%{background-color:#effb8d}}
 .kcb-go{animation:nudge 2.8s ease-in-out infinite}
 @keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateX(-5px) rotate(-1.5deg)}90%{transform:translateX(2px)}}
 .fx .fxp{clip-path:inset(100% -40px -40px -40px)}
-.fx .fxp.in{animation:print .9s steps(9,end) forwards}
+.fx .fxp.in{animation:print 1.9s steps(16,end) forwards}
 @keyframes print{from{clip-path:inset(100% -40px -40px -40px)}to{clip-path:inset(-40px)}}
 .fx .fxr{opacity:0;transform:translateY(22px) scale(.97)}
 .fx .fxr.in{opacity:1;transform:none;transition:opacity .5s ease var(--d,0s),transform .65s cubic-bezier(.34,1.56,.64,1) var(--d,0s)}
@@ -27,3 +28,10 @@
 .hl-c{background:#fe9fbe}
 .hl-w{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4c3-4 6-4 9 0s6 4 9 0 4-3 6-1' fill='none' stroke='%23ff2e2d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left bottom/24px 8px;padding-bottom:.28em}
 }
+
+/* base look shared by all non-index pages */
+.btn.main,.btn{background:#60eda8;color:#0b0a0a;border-color:#0b0a0a}
+.stamp .ring,.stamp .core{position:absolute;display:block;background-color:var(--lc,var(--ink,#0b0a0a));-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:background-color .35s}
+.stamp .ring{--m:url(img/logo-ring.webp)}.stamp .core{--m:url(img/logo.webp);aspect-ratio:586/600;height:auto}
+.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.1;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.hbg{display:none}}
