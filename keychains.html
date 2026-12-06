@@ -468,9 +468,9 @@ let x=0;const wText=bb.width||40;
 const hx=wText+(hasI?IS+14:0)+P+22;
 const items=[];
 let cx=0;
-if(hasI){items.push(['i',cx]);cx+=IS+14}
+if(hasI){items.push(['i',cx]);cx+=IS+4}
 items.push(['t',cx]);cx+=wText;
-const holeX=cx+P+40,holeY=-FS*0.3;
+const holeX=cx+P+22,holeY=-FS*0.3;
 const cy=-FS*0.3;
 items.forEach(([k,xx])=>{
  if(k==='t'){const a=text(gb,body,1);a.setAttribute('transform','translate('+(xx-bb.x)+',0)');const b=text(gf,tx,0);b.setAttribute('transform','translate('+(xx-bb.x)+',0)')}
@@ -480,7 +480,7 @@ items.forEach(([k,xx])=>{
 });
 const band=document.createElementNS(NS,'rect');band.setAttribute('x',0);band.setAttribute('y',cy-FS*0.32);band.setAttribute('width',cx);band.setAttribute('height',FS*0.64);band.setAttribute('fill',body);gb.appendChild(band);
 const c1=document.createElementNS(NS,'circle');c1.setAttribute('cx',holeX);c1.setAttribute('cy',cy);c1.setAttribute("r",38);c1.setAttribute('fill',body);gb.appendChild(c1);
-const rail=document.createElementNS(NS,'rect');rail.setAttribute('x',cx-6);rail.setAttribute("y",cy-24);rail.setAttribute('width',holeX-cx+8);rail.setAttribute("height",48);rail.setAttribute('fill',body);gb.appendChild(rail);
+const rail=document.createElementNS(NS,'rect');rail.setAttribute('x',cx-6);rail.setAttribute("y",cy-24);rail.setAttribute('width',holeX-cx+8);rail.setAttribute("height",48);rail.setAttribute('fill',body);/*rail removed: hole fused to outline*/
 const h=document.createElementNS(NS,'circle');h.setAttribute('cx',holeX);h.setAttribute('cy',cy);h.setAttribute('r',16);h.setAttribute('fill','#fff');gb.appendChild(h);
 const bx=g.getBBox();s.setAttribute('viewBox',(bx.x-P-6)+' '+(bx.y-P-6)+' '+(bx.width+2*P+12)+' '+(bx.height+2*P+12));rot.innerHTML='';const D1=16,D2=8;
 const part=(keep,drop)=>{const c=s.cloneNode(true);const cg=c.firstChild;[...cg.children].forEach((x,k)=>{if(k===drop)cg.removeChild(x)});c.setAttribute('class','ly');return c};
