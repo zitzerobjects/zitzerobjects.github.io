@@ -68,6 +68,7 @@ a{color:inherit}
 .card button.pic:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 .card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
 .card:hover .pic img{transform:scale(1.03)}
+.card.feat{grid-column:span 2;border:2px solid #0b0a0a;background:var(--c)}.card.feat .pic{aspect-ratio:4/3}.card.feat .name{font-size:1.25em;font-weight:700}.card.feat .price{font-size:1.2em;font-weight:700}.card.feat .price s{opacity:.55;font-weight:400}.sbadge{position:absolute;top:12px;inset-inline-start:12px;background:#0b0a0a;color:#effb8d;font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px;z-index:2}
 .badge{position:absolute;top:10px;inset-inline-start:10px;background:#c81e1e;color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
 .meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
 .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px}
@@ -262,7 +263,7 @@ const CATS=[
   {n:'ספיישל אנובי',p:19,img:'special-anubi',o:'לייטר ספיישל אנובי',from:'2026-12-25'}]},
  {id:'monstera',cover:'set-monstera',name:'מונסטרה קלאב',c:'var(--lime)',ic:1,items:[
   {n:'מקום למפיות',p:39,img:'napkins',more:['napkins-life']},{n:'מקום לכוס',p:45,img:'cup-life',more:['cup-studio'],dim:['cup'],glb:'cup',parts:['מעמד','תחתיות'],x:'צבע המעמד: ______\nצבע התחתיות: ______'},{n:'מקום לדברים',p:45,img:'things',more:['things-life','things-studio'],dim:['things']},
-  {n:'סט מונסטרה קלאב',p:119,was:135,img:'set-monstera',sub:'מקום למפיות + מקום לכוס + מקום לדברים'}]},
+  {n:'סט מונסטרה קלאב',p:119,was:129,img:'set-monstera',sub:'מקום למפיות + מקום לכוס + מקום לדברים'}]},
  {id:'home',cover:'hs-classic',name:'הום סטיישן',c:'var(--lilac)',ic:1,items:[
   {n:'הום סטיישן קלאסיק',p:59,img:'hs-classic',o:'הום סטיישן קלאסיק'},{n:'הום סטיישן מיני',p:39,img:'hs-mini',o:'הום סטיישן מיני'},
   {n:'הום סטיישן בוקס',p:79,img:'hs-box',o:'הום סטיישן בוקס'},{n:'הום סטיישן משושה',p:69,img:'hs-hex',o:'הום סטיישן משושה'},
@@ -294,8 +295,8 @@ CATS.forEach(c=>{c.shown=c.items.filter(it=>preview||live(it));c.shown.forEach(i
 const shown=CATS.filter(c=>c.shown.length);
 const CUSTOM=`<section class="custom"><div><h2>יש לכם רעיון אחר?</h2><p>מוצר בהתאמה אישית, בצבעים ובגודל שלכם.</p></div>
  <a href="https://api.whatsapp.com/send?phone=${PHONE}&text=${encodeURIComponent('היי זיצר! יש לי רעיון למוצר בהתאמה אישית.\nמה הייתי רוצה להכין: ______\nצבעים: ______\nכמות: ______\nפרטים נוספים: ______\nאשמח לשמוע אם אפשר ומה העלות.')}" target="_blank" rel="noopener">בואו נכין משהו משלכם ‹</a></section>`;
-const card=it=>`<article class="card" style="--c:${it.cat.c}">
- <button class="pic${!live(it)?' soon':''}" data-i="${it.i}" aria-label="תמונה מלאה: ${esc(it.n)}"><img loading="lazy" src="img/${it.img}.webp" alt="${esc(it.n)}">${!live(it)?`<span class="badge">בקרוב</span>`:''}${it.more&&live(it)?`<span class="gal" aria-hidden="true">${'<i></i>'.repeat(it.more.length+1)}</span>`:''}</button>
+const card=it=>`<article class="card${it.was?' feat':''}" style="--c:${it.cat.c}">
+ <button class="pic${!live(it)?' soon':''}" data-i="${it.i}" aria-label="תמונה מלאה: ${esc(it.n)}"><img loading="lazy" src="img/${it.img}.webp" alt="${esc(it.n)}">${!live(it)?`<span class="badge">בקרוב</span>`:''}${it.was?`<span class="sbadge">סט · חוסכים ${it.was-it.p} ₪</span>`:''}${it.more&&live(it)?`<span class="gal" aria-hidden="true">${'<i></i>'.repeat(it.more.length+1)}</span>`:''}</button>
  <div class="meta"><div class="row"><span class="name">${esc(it.n)}</span><span class="price">${it.was?`<s>${it.was} ₪</s>`:''}${it.p} ₪</span></div>
  ${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}
  <a class="cta" href="${it.build||(live(it)?wa(it.o||it.n,it.x):waSoon(it.o||it.n))}"${it.build?'':' target="_blank" rel="noopener"'}>${it.build?'בונים קיצ׳יין ‹':live(it)?'בא לי כזה ‹':'עדכנו אותי ‹'}</a></div></article>`;
