@@ -44,6 +44,7 @@ a{color:inherit}
 .totop svg{width:22px;height:22px}
 @media (prefers-reduced-motion:reduce){.totop,.menu a.talk{transition:none}}
 </style>
+<link rel="stylesheet" href="fx.css">
 </head>
 <body>
 <nav class="menu" aria-label="תפריט ראשי"><ul><li><a class="mlogo" href="./" aria-label="זיצר אובג׳קטס, לקטלוג"><img src="img/logo.webp" alt=""></a></li><li><a href="./">קטלוג</a></li><li><a href="about.html">מי אנחנו</a></li><li><a href="faq.html"><span class="long">שאלות ותשובות</span><span class="short">שאלות</span></a></li><li class="mt"><a class="talk" href="https://api.whatsapp.com/send?phone=972507442704&amp;text=%D7%94%D7%99%D7%99%20%D7%96%D7%99%D7%A6%D7%A8!%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%3A%20" target="_blank" rel="noopener">דברו איתנו</a></li></ul></nav>
@@ -107,5 +108,6 @@ a{color:inherit}
 <p>זיצר אובג׳קטס<br>מייל: <a href="mailto:zitzerobjects@gmail.com">zitzerobjects@gmail.com</a><br>וואטסאפ: <a href="https://api.whatsapp.com/send?phone=972507442704">050-7442704</a></p>
 </main>
 <button type="button" class="totop" id="totop" aria-label="חזרה למעלה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><script>(function(){var b=document.getElementById('totop');if(!b)return;var t=0;function f(){b.classList.toggle('on',(window.scrollY||document.documentElement.scrollTop)>500)}addEventListener('scroll',function(){if(!t){t=1;requestAnimationFrame(function(){t=0;f()})}},{passive:true});b.addEventListener('click',function(){var r=matchMedia('(prefers-reduced-motion:reduce)').matches;scrollTo({top:0,behavior:r?'auto':'smooth'})});f()})()</script>
+<script src="fx.js" defer></script>
 </body>
 </html>

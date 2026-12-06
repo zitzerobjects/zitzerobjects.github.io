@@ -1,0 +1,29 @@
+/* Zitzer FX: playful, "printed layer by layer" motion. Everything is off for prefers-reduced-motion. */
+@media (min-width:640px){.menu ul{justify-content:center}.menu .mt{margin-inline-start:0}}
+@media (prefers-reduced-motion:no-preference){
+.btn,.cta,.kcb-go,.menu a.talk,.backpill,.totop,.fab,.shr{transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease}
+.btn:hover,.cta:hover,.kcb-go:hover,.menu a.talk:hover,.backpill:hover,.fab:hover{transform:scale(1.06) rotate(-2deg);box-shadow:0 3px 0 var(--ink,#0b0a0a),0 6px 0 rgba(11,10,10,.35)}
+.btn:active,.cta:active,.kcb-go:active,.menu a.talk:active,.backpill:active,.fab:active{transform:translateY(3px) scale(.98);box-shadow:none}
+.kcb:hover .kcb-go{transform:scale(1.06) rotate(-2deg);box-shadow:0 3px 0 #60eda8,0 6px 0 rgba(11,10,10,.4)}
+.kcb-go{animation:nudge 2.8s ease-in-out infinite}
+@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateX(-5px) rotate(-1.5deg)}90%{transform:translateX(2px)}}
+.fx .fxp{clip-path:inset(100% -40px -40px -40px)}
+.fx .fxp.in{animation:print .9s steps(9,end) forwards}
+@keyframes print{from{clip-path:inset(100% -40px -40px -40px)}to{clip-path:inset(-40px)}}
+.fx .fxr{opacity:0;transform:translateY(22px) scale(.97)}
+.fx .fxr.in{opacity:1;transform:none;transition:opacity .5s ease var(--d,0s),transform .65s cubic-bezier(.34,1.56,.64,1) var(--d,0s)}
+/* hero highlights, a different motion for each word */
+.hl{font-weight:800;position:relative;display:inline-block;padding:0 .18em;border-radius:.25em}
+.hl-m{background:linear-gradient(#ac9afc,#ac9afc) no-repeat right center/0% 88%;animation:sweep 6s ease-in-out .4s infinite}
+@keyframes sweep{0%{background-size:0% 88%}18%,82%{background-size:100% 88%}100%{background-size:0% 88%}}
+.hl-c{animation:hue 5s steps(1,end) infinite}
+@keyframes hue{0%{background:#fe9fbe}25%{background:#ac9afc}50%{background:#60eda8}75%{background:#ffbaa2}}
+.hl-w{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4c3-4 6-4 9 0s6 4 9 0 4-3 6-1' fill='none' stroke='%23ff2e2d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left bottom/24px 8px;padding-bottom:.28em;animation:flow 1.2s linear infinite,hop 3.4s ease-in-out infinite}
+@keyframes flow{to{background-position-x:24px}}
+@keyframes hop{0%,80%,100%{transform:none}88%{transform:translateY(-5px) rotate(-3deg)}94%{transform:translateY(0)}}
+}
+@media (prefers-reduced-motion:reduce){
+.hl-m{background:linear-gradient(#ac9afc,#ac9afc) no-repeat right center/100% 88%}
+.hl-c{background:#fe9fbe}
+.hl-w{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4c3-4 6-4 9 0s6 4 9 0 4-3 6-1' fill='none' stroke='%23ff2e2d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left bottom/24px 8px;padding-bottom:.28em}
+}
