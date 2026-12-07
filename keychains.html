@@ -1,5 +1,5 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>בונה קיצ׳יין | זיצר אובג׳קטס</title>
+<title>בונה קיצ׳יין | זיצר אובג׳קטס</title><link rel="canonical" href="https://zitzerobjects.github.io/keychains.html"><meta name="description" content="בונים קיצ׳יין משלכם: כותבים שם, בוחרים גופן, צבע ואייקון ורואים תצוגה חיה. מחזיקי מפתחות מודפסים בתלת־ממד מזיצר אובג׳קטס."><meta property="og:title" content="בונה קיצ׳יין | זיצר אובג׳קטס"><meta property="og:description" content="בונים קיצ׳יין משלכם: כותבים שם, בוחרים גופן, צבע ואייקון ורואים תצוגה חיה. מחזיקי מפתחות מודפסים בתלת־ממד מזיצר אובג׳קטס."><meta property="og:image" content="https://zitzerobjects.github.io/img/og.jpg"><meta property="og:url" content="https://zitzerobjects.github.io/keychains.html"><meta property="og:type" content="website"><meta property="og:locale" content="he_IL">
 <style>
 @font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(fonts/rubik-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(fonts/rubik-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -45,6 +45,8 @@ input[type=text]{font:inherit;font-size:20px;padding:10px 14px;border:1.5px soli
 .sum{color:var(--mut);font-size:14px;margin-top:8px;text-align:center}
 .mini{position:fixed;top:0;inset-inline:0;z-index:30;height:84px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:6px 14px;transform:translateY(-110%);transition:transform .25s ease;pointer-events:none}@media(min-width:901px){.mini{display:none!important}}
 .mini.on{transform:none}.mini svg{height:100%;width:auto;max-width:100%;display:block}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 20px 90px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+footer a{display:inline-block;padding:10px 8px;color:inherit;text-underline-offset:3px}
 </style>
 <link rel="stylesheet" href="fx.css?v=5">
 <script>window.goatcounter={no_onload:true};window.gcq=[];window.gc=function(path,title,ev){var o={path:path,title:title||document.title,event:!!ev};if(window.goatcounter.count)try{window.goatcounter.count(o)}catch(e){}else gcq.push(o)};</script>
@@ -493,7 +495,7 @@ for(let j=1;j<=D2;j++){const c=part(1,0);c.style.transform='translateZ('+j*0.9+'
 if(st.ph&&st.bk){const bs=part(0,1);const cg=bs.firstChild;const bxm=bx.x+bx.width/2;const tt=document.createElementNS(NS,'text');tt.setAttribute('font-family',ff);tt.setAttribute('font-size',FS*0.55);tt.setAttribute('text-anchor','middle');tt.setAttribute('x',0);tt.setAttribute('y',0);tt.setAttribute('fill',tx);tt.setAttribute('direction','rtl');tt.setAttribute('transform','translate('+(2*bxm)+','+(cy+FS*0.18)+') scale(-1,1) translate('+bxm+',0)');tt.textContent=st.bk;cg.appendChild(tt);bs.style.transform='translateZ(-'+(D1*0.9+0.6)+'px)';rot.appendChild(bs)}
 }
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){document.getElementById('mini').classList.toggle('on',!es[0].isIntersecting&&es[0].boundingClientRect.top<0)}).observe(document.getElementById('stage'));
-const stg=$('stage'),rt=$('rot');let ry=-18,rx=8,drag=null,auto=true;
+const stg=$('stage'),rt=$('rot');let ry=-18,rx=8,drag=null,auto=!matchMedia("(prefers-reduced-motion:reduce)").matches;
 function tr(){rt.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)'}tr();
 stg.style.touchAction='pan-y';stg.style.cursor='grab';stg.style.userSelect='none';
 stg.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,ry,rx];auto=false;stg.setPointerCapture(e.pointerId);stg.style.cursor='grabbing'});
@@ -502,5 +504,6 @@ const end=()=>{drag=null;stg.style.cursor='grab'};stg.addEventListener('pointeru
 let tk=0;setInterval(()=>{if(auto){tk+=0.03;ry=Math.sin(tk)*28;rx=8+Math.cos(tk*0.8)*5;tr()}},30);
 if(document.fonts)document.fonts.addEventListener('loadingdone',()=>up());
 draw();up();
-</script><script src="fx.js?v=3" defer></script>
+</script><footer><a href="shipping.html">איסוף, תשלום והחזרות</a><a href="privacy.html">מדיניות פרטיות</a><a href="accessibility.html">הצהרת נגישות</a></footer>
+<script src="fx.js?v=3" defer></script>
 </body></html>

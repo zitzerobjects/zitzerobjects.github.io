@@ -371,11 +371,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('a.cta');if(!a)re
 const DV=document.getElementById('dimv');
 function dimOpen(){const it=list[cur];document.getElementById('dtitle').textContent='מידות מוצר · '+it.n;
  document.getElementById('dimgs').innerHTML=dimsOf(it).map(d=>`<img src="img/dim/${d}.webp" alt="שרטוט מידות: ${esc(it.n)}">`).join('');
- DV.classList.add('open');V.inert=true;document.getElementById('dclose').focus()}
+ DV.classList.add('open');V.inert=true;var fb=document.getElementById('fab');if(fb)fb.inert=true;document.getElementById('dclose').focus()}
 function shareIt(){const it=list[cur],u='https://zitzerobjects.github.io/p/'+it.img+'.html',t=(it.cat.id==='lighters'?'לייטרס '+it.n:it.n)+' | זיצר אובג׳קטס';
  if(navigator.share){navigator.share({title:t,url:u}).catch(()=>{});return}
  const ok=document.getElementById('shrok');(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{ok.textContent='הקישור הועתק'},()=>{ok.textContent=u})}
-function dimClose(){DV.classList.remove('open');V.inert=false;const b=document.getElementById('dimbtn');b&&b.focus()}
+function dimClose(){DV.classList.remove('open');V.inert=false;var fb=document.getElementById('fab');if(fb)fb.inert=false;const b=document.getElementById('dimbtn');b&&b.focus()}
 
 document.getElementById('dclose').onclick=dimClose;
 DV.addEventListener('click',e=>{if(e.target===DV)dimClose()});

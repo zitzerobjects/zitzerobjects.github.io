@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>לקוחות מספרים | זיצר אובג׳קטס</title>
+<title>לקוחות מספרים | זיצר אובג׳קטס</title><link rel="canonical" href="https://zitzerobjects.github.io/customers.html">
 <meta name="description" content="מי שלקחו אובג׳קטס הביתה, מראים לכם איך זה נראה אצלם. אפשר לשתף גם אתם.">
 <meta property="og:title" content="לקוחות מספרים | זיצר אובג׳קטס"><meta property="og:description" content="מי שלקחו אובג׳קטס הביתה, מראים לכם איך זה נראה אצלם."><meta property="og:image" content="https://zitzerobjects.github.io/img/og.jpg"><meta property="og:locale" content="he_IL">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -40,8 +40,8 @@ a{color:inherit}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:44px 20px 70px}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid var(--ink)}
 .btn.main{color:#0b0a0a}
-footer{text-align:center;color:var(--mute);font-size:14px;padding:0 20px 36px}
-footer a{margin:0 8px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:0 20px 36px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+footer a{display:inline-block;padding:10px 8px;color:inherit;text-underline-offset:3px}
 @media (max-width:520px){.pics figure:nth-child(2){transform:none}}
 
 .fl{display:block;width:100%;height:100%}
@@ -171,7 +171,7 @@ form input:focus-visible,form select:focus-visible,form textarea:focus-visible{o
 <button type="submit" class="btn main" style="font:inherit;font-weight:700;cursor:pointer;justify-content:center">שליחה בוואטסאפ</button>
 <p class="nt">ההודעה נשלחת אלינו בוואטסאפ. אם יש לכם תמונה, צרפו אותה שם בצ׳אט. אחרי אישור היא תתפרסם בעמוד.</p>
 </form><div id="ok" hidden style="padding:6px 18px 22px;text-align:center"><p style="font-size:17px;line-height:1.5;margin:10px 0 16px">נפתח וואטסאפ עם ההודעה שלכם.<span id="okp"> אל תשכחו לצרף שם את התמונה: לחצו על הסיכה בצ׳אט ובחרו אותה מהגלריה.</span></p><button type="button" class="btn main" data-x style="font:inherit;font-weight:700;cursor:pointer">סגירה</button></div></dialog>
-<footer><a href="shipping.html">איסוף, תשלום והחזרות</a><a href="privacy.html">מדיניות פרטיות</a></footer>
+<footer><a href="shipping.html">איסוף, תשלום והחזרות</a><a href="privacy.html">מדיניות פרטיות</a><a href="accessibility.html">הצהרת נגישות</a></footer>
 <script>
 var STORIES=[{img:'stories/s01.webp',vid:'stories/s01.mp4',user:'lia_halinov',alt:'מנורת הרים אצל לקוחה'},{img:'stories/s02.webp',vid:'stories/s02.mp4',user:'tal.zitzer.firer',alt:'בקבוק עם קיצ׳יין בשם'},{img:'stories/s03.webp',vid:'stories/s03.mp4',user:'cnaan_yarn',alt:'קיצ׳יין עגול בהתאמה אישית'},{img:'stories/s04.webp',vid:'stories/s04.mp4',user:'lioragold10',alt:'דמות רוח לבנה ביד'},{img:'stories/s05.webp',vid:'stories/s05.mp4',user:'miri_tzirinsky',alt:'כיסוי ללייטר עם שם'},{img:'stories/s06.webp',vid:'stories/s06.mp4',user:'racheli_scientist',alt:'מעמד לעט בצורת חתול'},{img:'stories/s07.webp',vid:'stories/s07.mp4',user:'yiftachz',alt:'השלטון והמארגן על שולחן הסלון'},{img:'stories/s08.webp',vid:'stories/s08.mp4',user:'',alt:'קיצ׳יין ירוק על תיק'},{img:'stories/s09.webp',vid:'stories/s09.mp4',user:'cnaan_yarn',alt:'קיצ׳יינז בצורת כיפות'},{img:'stories/s10.webp',vid:'stories/s10.mp4',user:'cnaan_yarn',alt:'קיצ׳יין ליד כיפה סרוגה'},{img:'stories/s11.webp',vid:'stories/s11.mp4',user:'cnaan_yarn',alt:'קיצ׳יין ליד כיפה סרוגה'},{img:'stories/s12.webp',vid:'stories/s12.mp4',user:'sharon_zahavi1234',alt:'מעמד טלפון ושלט שם על שולחן עבודה'}];
 var REVIEWS=[];
@@ -182,11 +182,11 @@ function esc(t){var d=document.createElement('div');d.textContent=t;return d.inn
 
 if(!STORIES.length)$('em').hidden=false;
 var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.4}):null;
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting&&!RM&&!paused){v.play().catch(function(){})}else{v.pause()}})},{threshold:.4}):null;
 function mk(s,clone){var b=document.createElement('button');b.type='button';b.className='sc';if(clone){b.setAttribute('aria-hidden','true');b.tabIndex=-1}else b.setAttribute('aria-label',s.user?'סטורי של '+s.user:'סטורי של לקוח');var alt=esc(s.alt||'מוצר של זיצר אובג׳קטס אצל לקוח');var m=s.vid?'<video muted loop playsinline preload="none" poster="'+esc(s.img)+'" src="'+esc(s.vid)+'" aria-label="'+alt+'"></video>':'<img src="'+esc(s.img)+'" alt="'+alt+'" loading="lazy">';b.innerHTML='<div class="ph">'+m+(s.user?'<span class="who">@'+esc(s.user)+'</span>':'')+'</div>';var v=b.querySelector('video');if(v&&io)io.observe(v);b.onclick=function(){var lv=$('lbv'),li=$('lbi');if(s.vid){li.hidden=true;lv.hidden=false;lv.src=s.vid;lv.poster=s.img;lv.play().catch(function(){})}else{lv.hidden=true;lv.pause();li.hidden=false;li.src=s.img;li.alt=s.alt||''}$('lbu').textContent=s.user?'@'+s.user:'';$('lb').showModal()};return b}
 var tr=$('tr'),reel=$('sg'),COPIES=3;for(var c=0;c<COPIES;c++)STORIES.forEach(function(s){tr.appendChild(mk(s,c>0))});
 if(!STORIES.length){$('nvl').hidden=true;$('nvr').hidden=true;$('pb').hidden=true}
-$('pb').onclick=function(){paused=!paused;this.textContent=paused?'המשך':'השהיה';this.setAttribute('aria-pressed',paused)};
+$('pb').onclick=function(){paused=!paused;this.textContent=paused?'המשך':'השהיה';this.setAttribute('aria-pressed',paused);document.querySelectorAll('.reel video').forEach(function(v){if(paused)v.pause();else if(!RM){var r=v.getBoundingClientRect();if(r.right>0&&r.left<innerWidth)v.play().catch(function(){})}})};
 var pos=0,last=0,hold=0,SPEED=RM?60:95,S=0,paused=false;
 function setup(){S=tr.scrollWidth/COPIES;pos=S;reel.scrollLeft=pos}
 function step(n){return (tr.firstChild?tr.firstChild.offsetWidth+14:260)*n}
@@ -214,5 +214,7 @@ window.open('https://api.whatsapp.com/send?phone='+PHONE+'&text='+encodeURICompo
 })();
 </script>
 <script src="fx.js?v=3" defer></script>
+<script>window.goatcounter={no_onload:true};window.gcq=[];window.gc=function(path,title,ev){var o={path:path,title:title||document.title,event:!!ev};if(window.goatcounter.count)try{window.goatcounter.count(o)}catch(e){}else gcq.push(o)};</script>
+<script data-goatcounter="https://zitzerobjects.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="gcq.forEach(function(o){try{goatcounter.count(o)}catch(e){}});gcq=[]"></script>
 </body>
 </html>
