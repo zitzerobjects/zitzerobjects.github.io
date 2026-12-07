@@ -40,3 +40,5 @@
 @media (prefers-reduced-motion:reduce){.hbg{display:none}}
 .menu a.talk{background:var(--mint,#60eda8);color:#0b0a0a;font-weight:700;padding:9px 16px;border-radius:999px;text-decoration:none}
 .menu a.talk:hover{text-decoration:none}
+@media (max-width:639px){.menu ul{gap:clamp(7px,2.2vw,14px)!important;padding:0 10px!important;justify-content:space-between}.menu a{font-size:14.5px!important;white-space:nowrap}.menu a.talk{padding:7px 11px!important;font-size:14px!important}.menu .mlogo img{width:26px}}
+@media (max-width:380px){.menu .mlogo{display:none}}
