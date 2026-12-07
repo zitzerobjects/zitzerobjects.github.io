@@ -38,3 +38,5 @@
 .stamp .ring{--m:url(img/logo-ring.webp)}.stamp .core{--m:url(img/logo.webp);aspect-ratio:586/600;height:auto}
 .hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.1;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.hbg{display:none}}
+.menu a.talk{background:var(--mint,#60eda8);color:#0b0a0a;font-weight:700;padding:9px 16px;border-radius:999px;text-decoration:none}
+.menu a.talk:hover{text-decoration:none}
