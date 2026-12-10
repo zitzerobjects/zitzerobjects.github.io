@@ -303,7 +303,7 @@ const card=it=>`<article class="card${it.was?' feat':''}" style="--c:${it.cat.c}
  <div class="meta"><div class="row"><span class="name">${esc(it.n)}</span><span class="price">${it.was?`<s>${it.was} ₪</s>`:''}${it.p} ₪</span></div>
  ${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}
  <a class="cta" href="${it.build||(live(it)?wa(it.o||it.n,it.x):waSoon(it.o||it.n))}"${it.build?'':' target="_blank" rel="noopener"'}>${it.build?'בונים קיצ׳יין ‹':live(it)?'בא לי כזה ‹':'עדכנו אותי ‹'}</a></div></article>`;
-const fromPrice=c=>Math.min(...c.shown.map(i=>i.p));
+const fromPrice=c=>{const l=c.shown.filter(live);return Math.min(...(l.length?l:c.shown).map(i=>i.p))};
 function home(){
  document.getElementById('chips').innerHTML=shown.map(c=>`<a href="#${c.id}" style="--c:${c.c}">${esc(c.name)}</a>`).join('');
  document.getElementById('main').innerHTML=`<div class="fams">${shown.map(c=>`<a class="fam${c.items.some(live)?'':' fsoon'}" href="#${c.id}" style="--c:${c.c}">
