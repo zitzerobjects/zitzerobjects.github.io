@@ -108,6 +108,7 @@ footer img{width:44px}
 .fam-l{position:relative;z-index:1;align-self:center;margin-top:-30px;background:var(--c);border-radius:999px;padding:6px;padding-inline-end:20px;display:flex;align-items:center;gap:10px;box-shadow:0 0 0 4px var(--bg),0 10px 22px -10px rgba(0,0,0,.45);transition:transform .25s ease;max-width:calc(100% - 16px)}
 .fam:hover .fam-l{transform:translateY(-4px)}
 .fam-l i{flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;border:2.5px solid #fff;display:block;position:relative}
+.fsoon .fam-img img,.fam.fsoon:hover .fam-img img{filter:blur(18px);transform:scale(1.12)}.fsoon .fam-l i img,.fam.fsoon:hover .fam-l i img{filter:blur(6px);transform:scale(1.15)}
 .fam-l i img{transition:none}.fam:hover .fam-l i img{transform:none}
 .fam-l span{display:flex;flex-direction:column;line-height:1.15}
 .fam-l b{font-size:clamp(15px,1.9vw,18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fam-l small{font-size:12.5px;white-space:nowrap}
@@ -308,7 +309,7 @@ const card=it=>`<article class="card${it.was?' feat':''}" style="--c:${it.cat.c}
 const fromPrice=c=>Math.min(...c.shown.map(i=>i.p));
 function home(){
  document.getElementById('chips').innerHTML=shown.map(c=>`<a href="#${c.id}" style="--c:${c.c}">${esc(c.name)}</a>`).join('');
- document.getElementById('main').innerHTML=`<div class="fams">${shown.map(c=>`<a class="fam" href="#${c.id}" style="--c:${c.c}">
+ document.getElementById('main').innerHTML=`<div class="fams">${shown.map(c=>`<a class="fam${c.items.some(live)?'':' fsoon'}" href="#${c.id}" style="--c:${c.c}">
   <span class="fam-img"><img loading="lazy" src="img/${c.cover}.webp" alt=""></span><span class="fam-l"><i><img loading="lazy" src="img/${c.ic?'ic/'+c.id:c.cover}.webp" alt=""></i><span><b>${esc(c.name)}</b><small>מ־${fromPrice(c)} ₪</small></span></span></a>`).join('')}</div><div id="sres"></div>`+CUSTOM;
  const fm=document.querySelector('#main .fams');fm.insertAdjacentHTML('beforebegin','<div class="srch" role="search"><input type="search" id="q" placeholder="חיפוש מוצר" aria-label="חיפוש מוצר" autocomplete="off"></div><a class="kcb" id="kcb" href="keychains.html"><span class="kcb-img"><img src="img/keychains-clean.webp" alt=""></span><span class="kcb-t"><b>בונים קיצ׳יין משלכם</b><small>בוחרים שם, אייקון, פונט וצבעים, ורואים איך זה נראה.</small></span><span class="kcb-go">מתחילים ‹</span></a>');
  document.getElementById('q').addEventListener('input',e=>{const q=e.target.value.trim(),R=document.getElementById('sres');const kb=document.getElementById('kcb');if(kb)kb.hidden=!!q;if(!q){R.innerHTML='';fm.hidden=false;return}
